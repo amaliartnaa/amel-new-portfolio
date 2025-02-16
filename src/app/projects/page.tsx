@@ -1,14 +1,16 @@
 import React from 'react';
 
 import Navbar from '@/components/Navbar';
-
-import ComingSoon from '@/app/coming-soon';
+// import ComingSoon from '@/app/coming-soon';
+import Project from '@/components/Project';
 
 export default function page() {
   return (
     <>
       <Navbar />
-      <ComingSoon />
+      <main className='bg-black text-white flex flex-col justify-center items-start px-24 pb-16'>
+        <Project />
+      </main>
     </>
   );
 }

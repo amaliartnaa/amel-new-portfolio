@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 
 import { Avatar, AvatarImage } from '@/components/ui/avatar';
@@ -10,6 +11,7 @@ const experiences = [
     timeline: 'Nov 2024 - Present',
     location: 'Surabaya, Indonesia',
     logo: '/images/avalon.jpg',
+    linkedin: 'https://www.linkedin.com/company/avalon-ai/',
     tasks: [
       'Contributor in a collaborative project with Matahari to develop an AI-based fashion and beauty application (on-going)',
       'Integrasi frontend dengan backend API.',
@@ -22,6 +24,7 @@ const experiences = [
     timeline: 'Jun 2024 - Present',
     location: 'Surabaya, Indonesia',
     logo: '/images/betau.jpg',
+    linkedin: 'https://www.linkedin.com/company/beta-u/',
     tasks: [
       '[Tugas pertama yang dilakukan]',
       '[Tugas kedua yang dilakukan]',
@@ -50,7 +53,16 @@ export default function Experience() {
                 </Avatar>
                 <div className='flex flex-col justify-start'>
                   <h3 className='text-xl font-semibold'>
-                    {exp.role} @ {exp.company}
+                    {exp.role} @{' '}
+                    <Link
+                      href={exp.linkedin}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='underline'
+                      style={{ cursor: "url('/images/new-tab.png'), pointer" }}
+                    >
+                      {exp.company}
+                    </Link>
                   </h3>
                   <p className='text-neutral-400'>{exp.location}</p>
                   <CardContent className='p-0 mt-5'>
