@@ -11,10 +11,10 @@ export default function Home() {
   const router = useRouter();
 
   return (
-    <section className='w-full h-screen bg-black text-white flex flex-row justify-between items-center p-32'>
-      <div className='flex flex-col gap-9'>
+    <section className='w-full h-screen bg-black text-white flex flex-row justify-between items-center p-6 md:p-32'>
+      <div className='flex flex-col gap-12 md:gap-9'>
         <div className='justify-between gap-4'>
-          <h1 className='text-7xl font-bold'>I'm Amel</h1>
+          <h1 className='text-5xl md:text-7xl font-bold'>I'm Amel</h1>
           <p className='mt-4 text-lg'>
             A curious learner, aspiring Software Engineer from Indonesia
           </p>
