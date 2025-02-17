@@ -1,3 +1,6 @@
+'use client';
+
+import { motion } from 'motion/react';
 import Image from 'next/image';
 import React from 'react';
 import { MdOutlineNavigateNext } from 'react-icons/md';
@@ -32,80 +35,120 @@ const projects = [
     tech: ['Next.js', 'Tailwind CSS', 'Typescript'],
     link: '',
     image: ['/images/projects/anjemin.png', '/images/projects/anjemin-2.png'],
-    imageSize: { width: 140, height: 90 },
+    imageSize: { width: 170, height: 100 },
   },
 ];
 
 export default function Project() {
   return (
     <section className='w-full mt-40'>
-      <h2 className='text-4xl font-bold mb-8'>My Projects</h2>
+      <motion.h2
+        className='text-4xl font-bold mb-8'
+        initial={{ opacity: 0, x: -50 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, ease: 'easeOut' }}
+      >
+        My Projects
+      </motion.h2>
       <div className='flex flex-col gap-6'>
         {projects.map((project, index) => (
-          <div key={index} className='flex flex-row gap-10 items-center'>
-            <Card
-              key={index}
-              className='bg-black text-white border border-neutral-800 p-4 flex w-[890px]'
+          <div key={index} className='flex flex-row lg:gap-10 items-center'>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: index * 0.2 }}
+              className='flex w-full'
             >
-              <div className='flex flex-col gap-8 p-4 flex-1'>
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
-                <div className='flex flex-row justify-center items-center gap-4'>
-                  {Array.isArray(project.image) ? (
-                    project.image.map((image, index) => (
-                      <Image
-                        key={index}
-                        src={image}
-                        width={project.imageSize.width}
-                        height={project.imageSize.height}
-                        alt={project.name}
-                        className='flex lg:hidden'
-                      />
-                    ))
-                  ) : (
-                    <Image
-                      src={project.image}
-                      width={project.imageSize.width}
-                      height={project.imageSize.height}
-                      alt={project.name}
-                      className='flex lg:hidden'
-                    />
-                  )}
+              <Card
+                key={index}
+                className='bg-black text-white border border-neutral-800 p-4 flex w-full'
+              >
+                <div className='flex flex-col gap-8 p-4 flex-1'>
+                  <h3>{project.name}</h3>
+                  <p>{project.description}</p>
+                  <div className='flex flex-row justify-center items-center gap-4'>
+                    {Array.isArray(project.image) ? (
+                      project.image.map((image, index) => (
+                        <motion.div
+                          key={index}
+                          initial={{ x: -100, opacity: 0 }}
+                          animate={{ x: 0, opacity: 1 }}
+                          transition={{ duration: 0.5 }}
+                        >
+                          <Image
+                            key={index}
+                            src={image}
+                            width={project.imageSize.width}
+                            height={project.imageSize.height}
+                            alt={project.name}
+                            className='flex lg:hidden'
+                          />
+                        </motion.div>
+                      ))
+                    ) : (
+                      <motion.div
+                        initial={{ x: 100, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <Image
+                          src={project.image}
+                          width={project.imageSize.width}
+                          height={project.imageSize.height}
+                          alt={project.name}
+                          className='flex lg:hidden'
+                        />
+                      </motion.div>
+                    )}
+                  </div>
+                  <div className='flex flex-wrap gap-2'>
+                    {project.tech.map((tech, i) => (
+                      <Badge key={i} variant='secondary'>
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+                  <Button
+                    variant='outline'
+                    className='bg-black hover:bg-neutral-950 hover:text-white border-neutral-700 w-36 h-12 rounded-xl'
+                  >
+                    View Project <MdOutlineNavigateNext size={22} />
+                  </Button>
                 </div>
-                <div className='flex flex-wrap gap-2'>
-                  {project.tech.map((tech, i) => (
-                    <Badge key={i} variant='secondary'>
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-                <Button
-                  variant='outline'
-                  className='bg-black hover:bg-neutral-950 hover:text-white border-neutral-700 w-36 h-12 rounded-xl'
-                >
-                  View Project <MdOutlineNavigateNext size={22} />
-                </Button>
-              </div>
-            </Card>
+              </Card>
+            </motion.div>
             {Array.isArray(project.image) ? (
               project.image.map((image, index) => (
-                <Image
+                <motion.div
                   key={index}
-                  src={image}
+                  initial={{ opacity: 0, x: 100 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <Image
+                    key={index}
+                    src={image}
+                    width={project.imageSize.width}
+                    height={project.imageSize.height}
+                    alt={project.name}
+                    className='hidden lg:flex'
+                  />
+                </motion.div>
+              ))
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, x: 100 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+              >
+                <Image
+                  src={project.image}
                   width={project.imageSize.width}
                   height={project.imageSize.height}
                   alt={project.name}
                   className='hidden lg:flex'
                 />
-              ))
-            ) : (
-              <Image
-                src={project.image}
-                width={project.imageSize.width}
-                height={project.imageSize.height}
-                alt={project.name}
-                className='hidden lg:flex'
-              />
+              </motion.div>
             )}
           </div>
         ))}

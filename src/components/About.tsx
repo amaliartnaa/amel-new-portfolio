@@ -35,10 +35,20 @@ export default function About() {
   return (
     <>
       <section className='w-full min-h-screen bg-black text-white flex flex-col justify-center items-start gap-8 mt-10'>
-        <div className='max-w-3xl space-y-4'>
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className='max-w-3xl space-y-4'
+        >
           <h1 className='text-5xl font-bold'>Ratna Amalia Azzahra</h1>
-        </div>
-        <div className='max-w-3xl space-y-4 text-neutral-400'>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.2, duration: 0.8, ease: 'easeOut' }}
+          className='max-w-3xl space-y-4 text-neutral-400'
+        >
           <p>
             Hello! You can call me{' '}
             <span className='font-bold text-white'>Amel</span>. I'm currently
@@ -59,30 +69,42 @@ export default function About() {
             Over time, I’ve developed a strong preference for certain tech
             stacks, which have become my go-to tools:
           </p>
-        </div>
-        <div className='flex flex-row gap-6'>
-          <RiNextjsFill
-            size={35}
-            className='text-white hover:text-gray-500 hover:scale-110 transition-all duration-200'
-          />
-          <BiLogoTypescript
-            size={35}
-            className='text-white hover:text-blue-500 hover:scale-110 transition-all duration-200'
-          />
-          <RiReactjsFill
-            size={35}
-            className='text-white hover:text-cyan-500 hover:scale-110 transition-all duration-200'
-          />
-          <RiTailwindCssFill
-            size={35}
-            className='text-white hover:text-cyan-300  hover:scale-110 transition-all duration-200'
-          />
-          <SiExpress
-            size={35}
-            className='text-white hover:text-gray-500  hover:scale-110 transition-all duration-200'
-          />
-        </div>
-        <div
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ staggerChildren: 0.2 }}
+          className='flex flex-row gap-6'
+        >
+          {[
+            { Icon: RiNextjsFill, color: 'gray-500' },
+            { Icon: BiLogoTypescript, color: 'blue-500' },
+            { Icon: RiReactjsFill, color: 'cyan-500' },
+            { Icon: RiTailwindCssFill, color: 'cyan-300' },
+            { Icon: SiExpress, color: 'gray-500' },
+          ].map(({ Icon, color }, index) => (
+            <motion.div
+              key={index}
+              initial={{ y: -100, rotate: -20, opacity: 0 }}
+              animate={{ y: 0, rotate: 0, opacity: 1 }}
+              transition={{
+                type: 'spring',
+                stiffness: 120,
+                damping: 10,
+                delay: index * 0.1,
+              }}
+            >
+              <Icon
+                size={35}
+                className={`text-white hover:text-${color} hover:scale-110 transition-all duration-200`}
+              />
+            </motion.div>
+          ))}
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
           className={`flex items-center gap-2 md:mt-10 transition-opacity duration-300 ${
             isExperienceVisible ? 'opacity-0' : 'opacity-100'
           }`}
@@ -96,9 +118,8 @@ export default function About() {
           >
             <FaRegHandPointDown size={20} className='text-white' />
           </motion.div>
-        </div>
+        </motion.div>
       </section>
-
       <div ref={experienceRef} className='h-[1vh] w-full bg-transparent'></div>
     </>
   );
