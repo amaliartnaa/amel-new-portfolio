@@ -46,13 +46,13 @@ export default function Experience() {
         {experiences.map((exp, index) => (
           <Card
             key={index}
-            className='bg-neutral-900 text-white border border-neutral-800 p-5 flex flex-row justify-between items-center gap-6'
+            className='bg-neutral-900 text-white border border-neutral-800 p-5 flex flex-col lg:flex-row justify-between lg:items-center gap-6'
           >
             <div className='flex flex-row gap-6'>
-              <Avatar className='w-16 h-16'>
+              <Avatar className='h-12 w-12 lg:w-16 lg:h-16'>
                 <AvatarImage src={exp.logo} />
               </Avatar>
-              <div className='flex flex-col'>
+              <div className='flex flex-col lg:gap-0 gap-2 '>
                 <h3 className='text-xl font-semibold'>
                   {exp.role} @{' '}
                   <Link
@@ -69,8 +69,8 @@ export default function Experience() {
                 <p className='text-neutral-500 text-sm mt-1'>{exp.timeline}</p>
               </div>
             </div>
-            <div className='flex flex-col items-end gap-3'>
-              <div className='flex gap-2'>
+            <div className='flex flex-col lg:items-end gap-3'>
+              <div className='flex flex-wrap gap-2'>
                 {exp.tech.map((item, i) => (
                   <Badge
                     key={i}

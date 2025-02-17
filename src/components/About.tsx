@@ -83,7 +83,7 @@ export default function About() {
           />
         </div>
         <div
-          className={`flex items-center gap-2 mt-10 transition-opacity duration-300 ${
+          className={`flex items-center gap-2 md:mt-10 transition-opacity duration-300 ${
             isExperienceVisible ? 'opacity-0' : 'opacity-100'
           }`}
         >
