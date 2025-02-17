@@ -50,7 +50,29 @@ export default function Project() {
               <div className='flex flex-col gap-8 p-4 flex-1'>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
-                <div className='flex flex-row gap-2'>
+                <div className='flex flex-row justify-center items-center gap-4'>
+                  {Array.isArray(project.image) ? (
+                    project.image.map((image, index) => (
+                      <Image
+                        key={index}
+                        src={image}
+                        width={project.imageSize.width}
+                        height={project.imageSize.height}
+                        alt={project.name}
+                        className='flex lg:hidden'
+                      />
+                    ))
+                  ) : (
+                    <Image
+                      src={project.image}
+                      width={project.imageSize.width}
+                      height={project.imageSize.height}
+                      alt={project.name}
+                      className='flex lg:hidden'
+                    />
+                  )}
+                </div>
+                <div className='flex flex-wrap gap-2'>
                   {project.tech.map((tech, i) => (
                     <Badge key={i} variant='secondary'>
                       {tech}
@@ -73,6 +95,7 @@ export default function Project() {
                   width={project.imageSize.width}
                   height={project.imageSize.height}
                   alt={project.name}
+                  className='hidden lg:flex'
                 />
               ))
             ) : (
@@ -81,6 +104,7 @@ export default function Project() {
                 width={project.imageSize.width}
                 height={project.imageSize.height}
                 alt={project.name}
+                className='hidden lg:flex'
               />
             )}
           </div>
