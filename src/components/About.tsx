@@ -96,7 +96,17 @@ export default function About() {
             >
               <Icon
                 size={35}
-                className={`text-white hover:text-${color} hover:scale-110 transition-all duration-200`}
+                className={`text-white hover:scale-110 transition-all duration-200 ${
+                  color === 'gray-500'
+                    ? 'hover:text-gray-500'
+                    : color === 'blue-500'
+                    ? 'hover:text-blue-500'
+                    : color === 'cyan-500'
+                    ? 'hover:text-cyan-500'
+                    : color === 'cyan-300'
+                    ? 'hover:text-cyan-300'
+                    : 'hover:text-gray-500'
+                }`}
               />
             </motion.div>
           ))}
