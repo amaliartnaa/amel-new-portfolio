@@ -6,6 +6,7 @@ import { BiLogoTypescript } from 'react-icons/bi';
 import { FaRegHandPointDown } from 'react-icons/fa';
 import { RiNextjsFill, RiReactjsFill, RiTailwindCssFill } from 'react-icons/ri';
 import { SiExpress } from 'react-icons/si';
+import { TbBrandPrisma } from 'react-icons/tb';
 
 export default function About() {
   const [isExperienceVisible, setIsExperienceVisible] = useState(false);
@@ -82,6 +83,7 @@ export default function About() {
             { Icon: RiReactjsFill, color: 'cyan-500' },
             { Icon: RiTailwindCssFill, color: 'cyan-300' },
             { Icon: SiExpress, color: 'gray-500' },
+            { Icon: TbBrandPrisma, color: 'teal-500' },
           ].map(({ Icon, color }, index) => (
             <motion.div
               key={index}
@@ -105,6 +107,8 @@ export default function About() {
                     ? 'hover:text-cyan-500'
                     : color === 'cyan-300'
                     ? 'hover:text-cyan-300'
+                    : color === 'teal-500'
+                    ? 'hover:text-teal-500'
                     : 'hover:text-gray-500'
                 }`}
               />
