@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 import React from 'react';
 
+import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import Project from '@/components/Project';
 
@@ -43,6 +44,7 @@ export default function Page() {
         ))}
         <Project />
       </main>
+      <Footer />
     </>
   );
 }

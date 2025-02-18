@@ -5,6 +5,7 @@ import React from 'react';
 
 import About from '@/components/About';
 import Experience from '@/components/Experience';
+import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 
 const stars = Array.from({ length: 20 }).map((_, i) => ({
@@ -45,6 +46,7 @@ export default function Page() {
         <About />
         <Experience />
       </main>
+      <Footer />
     </>
   );
 }
