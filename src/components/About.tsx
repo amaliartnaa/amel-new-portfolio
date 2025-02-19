@@ -42,7 +42,9 @@ export default function About() {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className='max-w-3xl space-y-4'
         >
-          <h1 className='text-5xl font-bold'>Ratna Amalia Azzahra</h1>
+          <h1 className='text-4xl sm:text-5xl font-bold'>
+            Ratna Amalia Azzahra
+          </h1>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, x: -50 }}

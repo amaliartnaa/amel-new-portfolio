@@ -20,7 +20,7 @@ export default function Page() {
   return (
     <>
       <Navbar />
-      <main className='relative bg-black text-white flex flex-col justify-center items-start px-10 lg:px-24 pb-16 min-h-screen overflow-hidden'>
+      <main className='relative bg-black text-white flex flex-col justify-center items-start px-10 pt-16 sm:pt-0 lg:px-24 pb-16 min-h-screen overflow-hidden'>
         {stars.map((star) => (
           <motion.div
             key={star.id}
