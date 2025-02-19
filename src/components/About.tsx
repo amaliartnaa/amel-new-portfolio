@@ -75,7 +75,7 @@ export default function About() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ staggerChildren: 0.2 }}
-          className='flex flex-row gap-6'
+          className='flex flex-wrap gap-6'
         >
           {[
             { Icon: RiNextjsFill, color: 'gray-500' },
