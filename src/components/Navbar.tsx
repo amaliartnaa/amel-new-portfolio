@@ -69,7 +69,7 @@ export default function Navbar() {
               </div>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className=' bg-neutral-900/95 text-white mt-6 p-3 rounded-lg border border-neutral-700 backdrop-blur-md space-y-2'>
+          <DropdownMenuContent className=' bg-neutral-900/95 text-white mt-6 p-3 rounded-lg border border-neutral-700 mr-2 backdrop-blur-md space-y-2'>
             {menuItems.map((item, index) => (
               <DropdownMenuItem
                 key={index}
