@@ -1,10 +1,10 @@
 'use client';
 
-import { GithubIcon, InstagramIcon, LinkedinIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React from 'react';
+import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 
 import { Button } from '@/components/ui/button';
 
@@ -50,21 +50,21 @@ export default function Home() {
             target='_blank'
             rel='noopener noreferrer'
           >
-            <GithubIcon size={25} className='text-white cursor-pointer' />
+            <FaGithub size={25} className='text-white cursor-pointer' />
           </Link>
           <Link
             href='https://instagram.com/amaliartnaa'
             target='_blank'
             rel='noopener noreferrer'
           >
-            <InstagramIcon size={25} className='text-white cursor-pointer' />
+            <FaInstagram size={25} className='text-white cursor-pointer' />
           </Link>
           <Link
             href='https://linkedin.com/in/amaliartnaa'
             target='_blank'
             rel='noopener noreferrer'
           >
-            <LinkedinIcon size={25} className='text-white cursor-pointer' />
+            <FaLinkedin size={25} className='text-white cursor-pointer' />
           </Link>
         </motion.div>
       </div>
