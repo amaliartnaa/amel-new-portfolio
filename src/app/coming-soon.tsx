@@ -15,7 +15,6 @@ const stars = Array.from({ length: 20 }).map((_, i) => ({
 export default function ComingSoon() {
   return (
     <main className='relative flex flex-col items-center justify-center min-h-screen bg-black text-white px-6 overflow-hidden'>
-      {/* Bintang Animasi */}
       {stars.map((star) => (
         <motion.div
           key={star.id}
