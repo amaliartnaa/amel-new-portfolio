@@ -1,10 +1,11 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import React, { useEffect, useRef, useState } from 'react';
 import { BiLogoTypescript } from 'react-icons/bi';
 import { FaRegHandPointDown } from 'react-icons/fa';
-import { RiNextjsFill, RiReactjsFill, RiTailwindCssFill } from 'react-icons/ri';
+import { RiReactjsFill } from 'react-icons/ri';
+import { SiNextdotjs, SiTailwindcss } from 'react-icons/si';
 import { SiExpress } from 'react-icons/si';
 import { TbBrandPrisma } from 'react-icons/tb';
 
@@ -80,10 +81,10 @@ export default function About() {
           className='flex flex-wrap gap-6'
         >
           {[
-            { Icon: RiNextjsFill, color: 'gray-500' },
+            { Icon: SiNextdotjs, color: 'gray-500' },
             { Icon: BiLogoTypescript, color: 'blue-500' },
             { Icon: RiReactjsFill, color: 'cyan-500' },
-            { Icon: RiTailwindCssFill, color: 'cyan-300' },
+            { Icon: SiTailwindcss, color: 'cyan-300' },
             { Icon: SiExpress, color: 'gray-500' },
             { Icon: TbBrandPrisma, color: 'teal-500' },
           ].map(({ Icon, color }, index) => (

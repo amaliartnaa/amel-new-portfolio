@@ -1,8 +1,7 @@
 'use client';
 
-import { motion } from 'motion/react';
-import React from 'react';
-import { RxRocket } from 'react-icons/rx';
+import { motion } from 'framer-motion';
+import { GoRocket } from 'react-icons/go';
 
 const stars = Array.from({ length: 20 }).map((_, i) => ({
   id: i,
@@ -52,7 +51,7 @@ export default function ComingSoon() {
             ease: 'easeInOut',
           }}
         >
-          <RxRocket size={40} />
+          <GoRocket size={40} />
         </motion.div>
       </div>
       <p className='text-neutral-400 text-sm text-center sm:text-lg mt-4'>
