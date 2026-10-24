@@ -4,7 +4,15 @@
   transform-origin: 50% 90%;
 }
 
-.paused {
+.blink {
+  /* Isolate the eye area so the rest of the original sprite stays still. */
+  clip-path: inset(29% 47% 63% 35%);
+  opacity: 0;
+  animation: pixel-blink 6.4s steps(1, end) infinite;
+}
+
+.paused,
+.paused .blink {
   animation-play-state: paused;
 }
 
@@ -18,8 +26,26 @@
   }
 }
 
+@keyframes pixel-blink {
+  0%,
+  42%,
+  46%,
+  100% {
+    opacity: 0;
+  }
+  43%,
+  45% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .character {
+  .character,
+  .blink {
     animation: none;
+  }
+
+  .blink {
+    opacity: 0;
   }
 }

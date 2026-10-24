@@ -16,17 +16,30 @@ export default function AboutAvatar() {
           aria-hidden='true'
           className='absolute inset-8 -z-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(200,130,152,0.12),transparent_70%)]'
         />
-        <Image
-          src='/images/about/amel-pixel.png'
-          alt='A pixel-art Amel wearing a pink pashmina and a white blouse'
-          width={1254}
-          height={1254}
-          sizes='(min-width: 1280px) 360px, 320px'
-          priority
-          className={`h-full w-full object-contain ${styles.character} ${
+        <div
+          className={`relative h-full w-full ${styles.character} ${
             paused ? styles.paused : ''
           }`}
-        />
+        >
+          <Image
+            src='/images/about/amel-pixel.png'
+            alt='A pixel-art Amel wearing a pink pashmina and a white blouse'
+            width={1254}
+            height={1254}
+            sizes='(min-width: 1280px) 360px, 320px'
+            priority
+            className='h-full w-full object-contain'
+          />
+          <Image
+            src='/images/about/amel-pixel-blink.png'
+            alt=''
+            aria-hidden='true'
+            fill
+            sizes='(min-width: 1280px) 360px, 320px'
+            priority
+            className={`object-contain ${styles.blink}`}
+          />
+        </div>
       </div>
       <figcaption className='mt-2 flex items-center justify-center gap-3 text-xs text-neutral-500'>
         <span>Its me:p.</span>
