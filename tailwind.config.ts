@@ -48,9 +48,25 @@ export default {
         twinkle: {
           '50%': { opacity: '0.2', transform: 'translateY(-2px)' },
         },
+        'shooting-star': {
+          '0%': {
+            opacity: '0',
+            transform: 'translate3d(0, 0, 0) rotate(-35deg)',
+          },
+          '1%': { opacity: '1' },
+          '6%': {
+            opacity: '0',
+            transform: 'translate3d(-50vw, 35vw, 0) rotate(-35deg)',
+          },
+          '100%': {
+            opacity: '0',
+            transform: 'translate3d(-50vw, 35vw, 0) rotate(-35deg)',
+          },
+        },
       },
       animation: {
         twinkle: 'twinkle 3s ease-in-out infinite',
+        'shooting-star': 'shooting-star 30s linear infinite',
       },
       borderRadius: {
         lg: 'var(--radius)',

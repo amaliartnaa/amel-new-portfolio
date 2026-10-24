@@ -36,7 +36,7 @@ export default function About() {
 
   return (
     <>
-      <section className='w-full min-h-screen bg-black text-white flex flex-col justify-center items-start gap-8 mt-10'>
+      <section className='w-full min-h-screen text-white flex flex-col justify-center items-start gap-8 mt-10'>
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}

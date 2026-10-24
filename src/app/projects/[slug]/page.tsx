@@ -1,0 +1,373 @@
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { FaGithub } from 'react-icons/fa';
+
+import { projectStories } from '@/data/project-stories';
+import { personalProjects } from '@/data/projects';
+
+import Footer from '@/components/Footer';
+import Navbar from '@/components/Navbar';
+import StarField from '@/components/StarField';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+
+import { siteConfig } from '@/constant/config';
+
+type PageProps = { params: { slug: string } };
+
+export function generateStaticParams() {
+  return personalProjects.map(({ slug }) => ({ slug }));
+}
+
+function getProject(slug: string) {
+  const project = personalProjects.find((item) => item.slug === slug);
+  const story = projectStories.find((item) => item.slug === slug);
+  if (!project || !story) notFound();
+  return { project, story };
+}
+
+export function generateMetadata({ params }: PageProps): Metadata {
+  const { project, story } = getProject(params.slug);
+  const title = `${project.name} — Behind the Project`;
+  const url = `${siteConfig.url}/projects/${project.slug}/`;
+  return {
+    title,
+    description: story.intro,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: story.intro,
+      url,
+      type: 'article',
+      images: [
+        { url: project.image, width: 1280, height: 900, alt: project.imageAlt },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: story.intro,
+      images: [project.image],
+    },
+  };
+}
+
+const sections = [
+  { id: 'overview', label: 'The idea' },
+  { id: 'process', label: 'Building it' },
+  { id: 'decisions', label: 'Key decisions' },
+  { id: 'gallery', label: 'A closer look' },
+  { id: 'learnings', label: 'Looking back' },
+];
+
+export default function ProjectStoryPage({ params }: PageProps) {
+  const { project, story } = getProject(params.slug);
+  const navigationSections = story.requestFlow
+    ? [
+        sections[0],
+        { id: 'backend-ai', label: 'Backend & AI' },
+        ...sections.slice(1),
+      ]
+    : sections;
+  const nextProject = personalProjects.find(
+    (item) => item.slug !== project.slug
+  );
+
+  return (
+    <>
+      <Navbar />
+      <main className='relative overflow-hidden'>
+        <StarField />
+        <article className='relative mx-auto max-w-6xl px-6 pb-24 pt-32 sm:px-10 lg:pt-40'>
+          <Link
+            href='/projects/#personal'
+            className='inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white'
+          >
+            <ArrowLeft size={16} aria-hidden='true' /> All personal projects
+          </Link>
+
+          <header className='mt-10'>
+            <p className='text-xs font-medium uppercase tracking-[0.2em] text-neutral-500'>
+              Personal project · Behind the Project
+            </p>
+            <h1 className='mt-5 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl'>
+              {project.name}
+            </h1>
+            <p className='mt-6 max-w-3xl text-lg leading-relaxed text-neutral-400 sm:text-xl'>
+              {story.intro}
+            </p>
+            <div className='mt-7 flex flex-wrap gap-2'>
+              {(story.featuredTech ?? project.tech).map((tech) => (
+                <Badge key={tech} variant='secondary'>
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+            <div className='mt-8 flex flex-wrap gap-3'>
+              {project.website && (
+                <Button asChild>
+                  <a
+                    href={project.website}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                  >
+                    Visit Website <ExternalLink size={16} aria-hidden='true' />
+                  </a>
+                </Button>
+              )}
+              <Button asChild variant='outline'>
+                <a
+                  href={project.repository}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                >
+                  <FaGithub aria-hidden='true' /> GitHub
+                  {project.isPrivate ? ' (private)' : ''}
+                </a>
+              </Button>
+            </div>
+          </header>
+
+          <figure className='mt-12'>
+            <div className='overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900'>
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                width={1280}
+                height={900}
+                sizes='(min-width: 1152px) 1072px, 100vw'
+                priority
+                className='h-auto w-full'
+              />
+            </div>
+            <figcaption className='mt-3 text-sm leading-relaxed text-neutral-500'>
+              The live {project.name} homepage.
+            </figcaption>
+          </figure>
+
+          <dl className='mt-12 grid gap-6 border-y border-neutral-800 py-8 sm:grid-cols-3'>
+            {[
+              ['Context', story.context],
+              ['Scope', story.scope],
+              ['Focus', story.focus],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className='text-xs uppercase tracking-widest text-neutral-500'>
+                  {label}
+                </dt>
+                <dd className='mt-2 text-sm text-neutral-200'>{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className='mt-16 grid gap-12 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-16'>
+            <aside className='h-fit lg:sticky lg:top-28'>
+              <nav
+                aria-label='On this project page'
+                className='flex flex-wrap gap-x-5 gap-y-3 lg:flex-col'
+              >
+                {navigationSections.map(({ id, label }) => (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    className='text-sm text-neutral-400 transition-colors hover:text-white'
+                  >
+                    {label}
+                  </a>
+                ))}
+              </nav>
+            </aside>
+
+            <div className='min-w-0 space-y-20'>
+              <section id='overview' className='scroll-mt-28'>
+                <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                  01 / The idea
+                </p>
+                <h2 className='mt-3 text-3xl font-semibold'>
+                  What this project is about
+                </h2>
+                <div className='mt-6 space-y-5 text-base leading-8 text-neutral-400'>
+                  {story.overview.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+
+              {story.requestFlow && (
+                <section
+                  id='backend-ai'
+                  className='scroll-mt-28 rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:p-8'
+                >
+                  <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                    Backend & AI / Request flow
+                  </p>
+                  <h2 className='mt-3 text-3xl font-semibold'>
+                    {story.requestFlow.title}
+                  </h2>
+                  <p className='mt-5 leading-8 text-neutral-400'>
+                    {story.requestFlow.description}
+                  </p>
+                  <ol className='mt-8 space-y-4'>
+                    {story.requestFlow.steps.map((step, index) => (
+                      <li
+                        key={step.title}
+                        className='grid grid-cols-[28px_minmax(0,1fr)] gap-4 border-t border-neutral-800 pt-5'
+                      >
+                        <span className='pt-1 font-mono text-xs text-neutral-500'>
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <div>
+                          <h3 className='text-base font-semibold'>
+                            {step.title}
+                          </h3>
+                          <p className='mt-2 text-sm leading-7 text-neutral-400'>
+                            {step.body}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
+              <section id='process' className='scroll-mt-28'>
+                <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                  02 / Building it
+                </p>
+                <h2 className='mt-3 text-3xl font-semibold'>
+                  {story.processTitle ?? 'From interface to application'}
+                </h2>
+                <ol className='mt-8 space-y-8 border-l border-neutral-800 pl-6'>
+                  {story.process.map((step, index) => (
+                    <li key={step.title} className='relative'>
+                      <span
+                        className='absolute -left-[29px] top-2 h-2 w-2 rounded-full bg-neutral-500'
+                        aria-hidden='true'
+                      />
+                      <p className='text-xs text-neutral-500'>
+                        Step {String(index + 1).padStart(2, '0')}
+                      </p>
+                      <h3 className='mt-2 text-lg font-semibold'>
+                        {step.title}
+                      </h3>
+                      <p className='mt-3 leading-8 text-neutral-400'>
+                        {step.body}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <section id='decisions' className='scroll-mt-28'>
+                <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                  03 / Key decisions
+                </p>
+                <h2 className='mt-3 text-3xl font-semibold'>
+                  {story.decisionsTitle ?? 'The choices behind the features'}
+                </h2>
+                <div className='mt-8 space-y-4'>
+                  {story.decisions.map((decision) => (
+                    <div
+                      key={decision.title}
+                      className='rounded-2xl border border-neutral-800 bg-neutral-950 p-6'
+                    >
+                      <h3 className='text-lg font-semibold'>
+                        {decision.title}
+                      </h3>
+                      <p className='mt-3 leading-8 text-neutral-400'>
+                        {decision.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section id='gallery' className='scroll-mt-28'>
+                <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                  04 / A closer look
+                </p>
+                <h2 className='mt-3 text-3xl font-semibold'>
+                  {story.galleryTitle ?? 'Inside the experience'}
+                </h2>
+                <div className='mt-8 space-y-10'>
+                  {story.gallery.map((image) => (
+                    <figure
+                      key={image.src}
+                      className={
+                        image.width < image.height ? 'max-w-md' : undefined
+                      }
+                    >
+                      <a
+                        href={image.src}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        aria-label={`Open full screenshot: ${image.alt}`}
+                        className='block overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 transition-colors hover:border-neutral-500'
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.width}
+                          height={image.height}
+                          sizes='(min-width: 1152px) 828px, 100vw'
+                          className='h-auto w-full'
+                        />
+                      </a>
+                      <figcaption className='mt-4 text-sm leading-7 text-neutral-400'>
+                        {image.caption}{' '}
+                        <span className='text-neutral-500'>
+                          Select the image to view it in full.
+                        </span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+
+              <section id='learnings' className='scroll-mt-28'>
+                <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                  05 / Looking back
+                </p>
+                <h2 className='mt-3 text-3xl font-semibold'>
+                  {story.takeawaysTitle ?? 'What the work brings together'}
+                </h2>
+                <div className='mt-6 space-y-5 leading-8 text-neutral-400'>
+                  {story.takeaways.map((takeaway) => (
+                    <p key={takeaway}>{takeaway}</p>
+                  ))}
+                </div>
+                <div className='mt-8 rounded-2xl border border-neutral-800 p-6'>
+                  <h3 className='text-lg font-semibold'>Possible next steps</h3>
+                  <ul className='mt-4 list-disc space-y-3 pl-5 leading-7 text-neutral-400'>
+                    {story.nextSteps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          {nextProject && (
+            <div className='mt-20 border-t border-neutral-800 pt-10'>
+              <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                Another project, another story
+              </p>
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className='mt-4 inline-flex items-center gap-3 text-2xl font-semibold transition-colors hover:text-neutral-300'
+              >
+                {nextProject.name}
+                <ArrowRight size={24} aria-hidden='true' />
+              </Link>
+            </div>
+          )}
+        </article>
+      </main>
+      <Footer />
+    </>
+  );
+}
