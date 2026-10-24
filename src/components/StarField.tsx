@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 // Seeded positions keep server rendering and browser hydration identical.
 function seededValue(seed: number) {
   let mixed = Math.imul(seed ^ (seed >>> 16), 0x45d9f3b);
@@ -15,9 +17,51 @@ const stars = Array.from({ length: 120 }, (_, index) => ({
 }));
 
 const shootingStars = [
-  { x: '85%', y: '8%', delay: '3s' },
-  { x: '65%', y: '22%', delay: '13s' },
-  { x: '95%', y: '36%', delay: '23s' },
+  {
+    x: '38%',
+    y: '7%',
+    delay: '2s',
+    angle: '-28deg',
+    travelX: '-32vw',
+    travelY: '17vw',
+    width: '6rem',
+  },
+  {
+    x: '94%',
+    y: '18%',
+    delay: '8s',
+    angle: '-40deg',
+    travelX: '-42vw',
+    travelY: '35vw',
+    width: '9rem',
+  },
+  {
+    x: '67%',
+    y: '39%',
+    delay: '14s',
+    angle: '-32deg',
+    travelX: '-38vw',
+    travelY: '24vw',
+    width: '7rem',
+  },
+  {
+    x: '31%',
+    y: '55%',
+    delay: '20s',
+    angle: '-45deg',
+    travelX: '-28vw',
+    travelY: '28vw',
+    width: '5rem',
+  },
+  {
+    x: '88%',
+    y: '72%',
+    delay: '26s',
+    angle: '-24deg',
+    travelX: '-40vw',
+    travelY: '18vw',
+    width: '8rem',
+  },
 ];
 
 export default function StarField() {
@@ -46,12 +90,18 @@ export default function StarField() {
       {shootingStars.map((star) => (
         <span
           key={star.delay}
-          className='absolute h-px w-24 rounded-full bg-gradient-to-r from-white via-white/50 to-transparent opacity-0 motion-safe:animate-shooting-star sm:w-40'
-          style={{
-            left: star.x,
-            top: star.y,
-            animationDelay: star.delay,
-          }}
+          className='absolute h-px rounded-full bg-gradient-to-r from-white via-white/50 to-transparent opacity-0 motion-safe:animate-shooting-star'
+          style={
+            {
+              left: star.x,
+              top: star.y,
+              width: star.width,
+              animationDelay: star.delay,
+              '--shooting-angle': star.angle,
+              '--shooting-x': star.travelX,
+              '--shooting-y': star.travelY,
+            } as CSSProperties
+          }
         >
           <span className='absolute -top-px left-0 h-[3px] w-[3px] rounded-full bg-white shadow-[0_0_8px_2px_rgba(255,255,255,0.6)]' />
         </span>

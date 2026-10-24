@@ -51,16 +51,19 @@ export default {
         'shooting-star': {
           '0%': {
             opacity: '0',
-            transform: 'translate3d(0, 0, 0) rotate(-35deg)',
+            transform:
+              'translate3d(0, 0, 0) rotate(var(--shooting-angle, -35deg))',
           },
           '1%': { opacity: '1' },
           '6%': {
             opacity: '0',
-            transform: 'translate3d(-50vw, 35vw, 0) rotate(-35deg)',
+            transform:
+              'translate3d(var(--shooting-x, -50vw), var(--shooting-y, 35vw), 0) rotate(var(--shooting-angle, -35deg))',
           },
           '100%': {
             opacity: '0',
-            transform: 'translate3d(-50vw, 35vw, 0) rotate(-35deg)',
+            transform:
+              'translate3d(var(--shooting-x, -50vw), var(--shooting-y, 35vw), 0) rotate(var(--shooting-angle, -35deg))',
           },
         },
       },

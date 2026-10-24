@@ -5,9 +5,20 @@ import React, { useEffect, useRef, useState } from 'react';
 import { BiLogoTypescript } from 'react-icons/bi';
 import { FaRegHandPointDown } from 'react-icons/fa';
 import { RiReactjsFill } from 'react-icons/ri';
-import { SiNextdotjs, SiTailwindcss } from 'react-icons/si';
-import { SiExpress } from 'react-icons/si';
+import { SiExpress, SiGo, SiNextdotjs, SiTailwindcss } from 'react-icons/si';
 import { TbBrandPrisma } from 'react-icons/tb';
+
+import AboutAvatar from '@/components/AboutAvatar';
+
+const skills = [
+  { name: 'Next.js', Icon: SiNextdotjs, color: 'text-neutral-200' },
+  { name: 'TypeScript', Icon: BiLogoTypescript, color: 'text-blue-400' },
+  { name: 'React', Icon: RiReactjsFill, color: 'text-sky-300' },
+  { name: 'Tailwind CSS', Icon: SiTailwindcss, color: 'text-cyan-300' },
+  { name: 'Express', Icon: SiExpress, color: 'text-neutral-300' },
+  { name: 'Prisma', Icon: TbBrandPrisma, color: 'text-teal-300' },
+  { name: 'Go', Icon: SiGo, color: 'text-cyan-400' },
+];
 
 export default function About() {
   const [isExperienceVisible, setIsExperienceVisible] = useState(false);
@@ -36,88 +47,70 @@ export default function About() {
 
   return (
     <>
-      <section className='w-full min-h-screen text-white flex flex-col justify-center items-start gap-8 mt-10'>
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className='max-w-3xl space-y-4'
-        >
-          <h1 className='text-4xl sm:text-5xl font-bold'>
-            Ratna Amalia Azzahra
-          </h1>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2, duration: 0.8, ease: 'easeOut' }}
-          className='max-w-3xl space-y-4 text-neutral-400'
-        >
-          <p>
-            Hello! You can call me{' '}
-            <span className='font-bold text-white'>Amel</span>. I'm currently
-            studying Information Systems at the Institut Teknologi Sepuluh
-            Nopember (ITS) in Surabaya, Indonesia.
-          </p>
-          <p>
-            At first, I wasn’t sure which area of technology I wanted to focus
-            on. But in 2023, I discovered my passion for web development,
-            particularly frontend development. While pursuing my degree and
-            sharpening my software development skills, I’ve also been actively
-            involved in extracurricular activities, including student
-            organizations and event committees. Through these experiences, I’ve
-            had the opportunity to contribute by building websites needed for
-            the committees I was part of.
-          </p>
-          <p>
-            Over time, I’ve developed a strong preference for certain tech
-            stacks, which have become my go-to tools:
-          </p>
-        </motion.div>
-        <motion.div
+      <section className='relative w-full min-h-screen text-white flex flex-col justify-center items-start gap-8 py-16 lg:py-24'>
+        <div className='grid w-full items-center gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_360px]'>
+          <div className='space-y-8'>
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              className='max-w-3xl space-y-4'
+            >
+              <h1 className='text-4xl sm:text-5xl font-bold'>
+                Ratna Amalia Azzahra
+              </h1>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2, duration: 0.8, ease: 'easeOut' }}
+              className='max-w-3xl space-y-4 text-neutral-400'
+            >
+              <p>
+                Hello! You can call me{' '}
+                <span className='font-bold text-white'>Amel</span>. I'm
+                currently studying Information Systems at the Institut Teknologi
+                Sepuluh Nopember (ITS) in Surabaya, Indonesia.
+              </p>
+              <p>
+                At first, I wasn’t sure which area of technology I wanted to
+                focus on. But in 2023, I discovered my passion for web
+                development, particularly frontend development. While pursuing
+                my degree and sharpening my software development skills, I’ve
+                also been actively involved in extracurricular activities,
+                including student organizations and event committees. Through
+                these experiences, I’ve had the opportunity to contribute by
+                building websites needed for the committees I was part of.
+              </p>
+              <p>
+                Over time, I’ve developed a strong preference for certain tech
+                stacks, which have become my go-to tools:
+              </p>
+            </motion.div>
+          </div>
+          <AboutAvatar />
+        </div>
+        <motion.ul
+          aria-label='Technical skills'
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ staggerChildren: 0.2 }}
-          className='flex flex-wrap gap-6'
+          transition={{ duration: 0.5 }}
+          className='grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4'
         >
-          {[
-            { Icon: SiNextdotjs, color: 'gray-500' },
-            { Icon: BiLogoTypescript, color: 'blue-500' },
-            { Icon: RiReactjsFill, color: 'cyan-500' },
-            { Icon: SiTailwindcss, color: 'cyan-300' },
-            { Icon: SiExpress, color: 'gray-500' },
-            { Icon: TbBrandPrisma, color: 'teal-500' },
-          ].map(({ Icon, color }, index) => (
-            <motion.div
-              key={index}
-              initial={{ y: -100, rotate: -20, opacity: 0 }}
-              animate={{ y: 0, rotate: 0, opacity: 1 }}
-              transition={{
-                type: 'spring',
-                stiffness: 120,
-                damping: 10,
-                delay: index * 0.1,
-              }}
+          {skills.map(({ name, Icon, color }) => (
+            <li
+              key={name}
+              className='group flex flex-col items-start gap-3 rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-4 transition-colors duration-200 hover:border-[#c9bb94]/50 hover:bg-neutral-900/80 sm:flex-row sm:items-center'
             >
-              <Icon
-                size={35}
-                className={`text-white hover:scale-110 transition-all duration-200 ${
-                  color === 'gray-500'
-                    ? 'hover:text-gray-500'
-                    : color === 'blue-500'
-                    ? 'hover:text-blue-500'
-                    : color === 'cyan-500'
-                    ? 'hover:text-cyan-500'
-                    : color === 'cyan-300'
-                    ? 'hover:text-cyan-300'
-                    : color === 'teal-500'
-                    ? 'hover:text-teal-500'
-                    : 'hover:text-gray-500'
-                }`}
-              />
-            </motion.div>
+              <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-800 bg-black/40'>
+                <Icon size={28} aria-hidden='true' className={color} />
+              </span>
+              <span className='text-sm font-medium leading-snug text-neutral-300 transition-colors group-hover:text-white'>
+                {name}
+              </span>
+            </li>
           ))}
-        </motion.div>
+        </motion.ul>
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
@@ -127,7 +120,7 @@ export default function About() {
           }`}
         >
           <p className='text-neutral-500 text-md'>
-            Scroll down for look my experiences
+            Scroll down to explore my experience
           </p>
           <motion.div
             animate={{ y: [0, 10, 0] }}

@@ -1,0 +1,25 @@
+.character {
+  image-rendering: pixelated;
+  animation: pixel-idle 3.2s steps(4, end) infinite;
+  transform-origin: 50% 90%;
+}
+
+.paused {
+  animation-play-state: paused;
+}
+
+@keyframes pixel-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character {
+    animation: none;
+  }
+}

@@ -41,7 +41,7 @@ export default function Navbar() {
       name: 'Blog',
       icon: <LuPenTool />,
       link: '/blog',
-      description: 'Articles, thoughts, and my writings',
+      description: 'Notes on books, everyday life, and passing thoughts',
     },
   ];
 
@@ -71,7 +71,7 @@ export default function Navbar() {
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align='end'
-            className=' bg-neutral-900/95 text-white mt-6 p-3 rounded-lg border border-neutral-700 mr-2 backdrop-blur-md space-y-2'
+            className='w-80 max-w-[calc(100vw-2rem)] bg-neutral-900/95 text-white mt-6 p-3 rounded-lg border border-neutral-700 mr-2 backdrop-blur-md space-y-2'
           >
             {menuItems.map((item, index) => (
               <DropdownMenuItem
@@ -83,10 +83,10 @@ export default function Navbar() {
                   href={item.link}
                   className='flex flex-row bg-black hover:rounded-lg items-center'
                 >
-                  <div className='w-14 h-12 bg-neutral-900 text-white flex items-center justify-center rounded-lg'>
+                  <div className='w-14 h-12 shrink-0 bg-neutral-900 text-white flex items-center justify-center rounded-lg'>
                     {React.cloneElement(item.icon, { size: 20 })}
                   </div>
-                  <div className='flex flex-col p-2 rounded-lg w-full gap-2'>
+                  <div className='flex min-w-0 flex-col p-2 rounded-lg w-full gap-2'>
                     <p className='font-medium text-white'>{item.name}</p>
                     <p className='text-xs text-neutral-400'>
                       {item.description}

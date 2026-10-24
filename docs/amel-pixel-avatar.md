@@ -1,0 +1,9 @@
+# Amel pixel avatar
+
+Asset: `public/images/about/amel-pixel.png` (1254 × 1254 PNG with alpha).
+
+Generated with the built-in imagegen tool, using the user's outfit photo and retro sprite reference. The face is a cartoon interpretation because the reference face is covered. The portfolio uses a stepped vertical idle animation; the PNG itself is one static sprite. Animation can be paused and respects reduced-motion preferences.
+
+## Final generation prompt
+
+Use case: stylized-concept. Create ONE new tiny retro RPG pixel-art full-body female character sprite on a truly transparent background for a portfolio. Image 1 is ONLY clothing reference: CENTRAL woman with dusty pink pashmina hijab draped across her chest and shoulders and a white long-sleeved button blouse. Image 2 is the essential STYLE reference: tiny classic JRPG standing character sprites with oversized heads, short bodies, black/dark stepped outlines, sparse big pixel clusters, about 40 by 64 logical pixels per character, crisp hard square edges and extremely limited flat palette. Match this chunky low-resolution sprite style closely, NOT a detailed high-resolution illustration. One character only, fully visible from top of hijab to bottom of shoes, standing in a relaxed slightly three-quarter pose, arms relaxed, friendly small dark pixel eyes and tiny smile, warm tan face, no hair. Clothing: dusty pastel pink pashmina, a few light pink pixel accents suggesting pattern, loose modest white long-sleeve blouse, simple long cream skirt and small dark shoes. Face in clothing photo obscured: invent a simplified face. Center the full body on a square transparent canvas occupying about 80 percent of height, with empty margins, no background, shadow, scene, text, other characters, interface, heart stickers or props. IMPORTANT genuine large pixel blocks, 16-bit game sprite, simple readable chibi silhouette, no smooth anti-aliased illustration. Single sprite, not a sheet.

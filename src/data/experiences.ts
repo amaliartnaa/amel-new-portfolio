@@ -23,6 +23,7 @@ export const experiences: Experience[] = [
     location: 'Karawang Regency, West Java, Indonesia',
     workArrangement: 'On-site',
     initials: 'TM',
+    logo: '/images/experiences/tmmin.png',
     linkedin: 'https://www.linkedin.com/company/toyota-indonesia-tmmin/home/',
     descriptions: [],
     tech: ['Microsoft Power BI'],
@@ -35,6 +36,7 @@ export const experiences: Experience[] = [
     location: 'Surabaya, East Java, Indonesia',
     workArrangement: 'On-site',
     initials: 'SG',
+    logo: '/images/experiences/satoria.png',
     linkedin: 'https://www.linkedin.com/company/89793617/',
     descriptions: [
       'Developed a full-stack Satoria Career Website using Next.js, TypeScript, and Laravel, covering the end-to-end recruitment workflow across 7 HRD process stages, from candidate registration and screening to multi-stage evaluation and employee data synchronization with the company’s HRMS.',
