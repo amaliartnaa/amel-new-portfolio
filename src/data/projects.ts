@@ -10,6 +10,34 @@ export type PersonalProject = {
   imageAlt: string;
 };
 
+type InternshipProject = {
+  name: string;
+  company: string;
+  role: string;
+  timeline: string;
+  description: string;
+  tech: string[];
+  image: string;
+  imageAlt: string;
+  imageSize: { width: number; height: number };
+};
+
+export const internshipProjects: InternshipProject[] = [
+  {
+    name: 'Satoria Career Website',
+    company: 'Satoria Group',
+    role: 'Information Technology Developer',
+    timeline: 'Aug 2025 – Dec 2025',
+    description:
+      'A full-stack recruitment platform developed during my internship at Satoria Group. The website supports seven HR process stages, from candidate registration and screening to multi-stage evaluation and employee data synchronization with the company’s HRMS. I developed responsive interfaces and integrated frontend components with backend APIs throughout an agile development cycle with the IT and HR teams.',
+    tech: ['Next.js', 'TypeScript', 'Laravel'],
+    image: '/images/projects/satoria-career.png',
+    imageAlt:
+      'Satoria Career Website homepage with job navigation and the headline Level Up Your Career with Satoria Group',
+    imageSize: { width: 1600, height: 764 },
+  },
+];
+
 export const personalProjects: PersonalProject[] = [
   {
     slug: 'antara-halaman',

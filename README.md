@@ -38,13 +38,13 @@ python3 -m http.server 3000 --directory out
 - Work experience data: `src/data/experiences.ts`
 - Work experience layout: `src/components/Experience.tsx`
 - Project cards and tabs: `src/components/Project.tsx`
-- Personal project metadata: `src/data/projects.ts`
+- Personal and internship project metadata: `src/data/projects.ts`
 - Behind the Project content and screenshots: `src/data/project-stories.ts`
 - Project story page layout: `src/app/projects/[slug]/page.tsx`
 - Site metadata and URL: `src/constant/config.ts`
 - Sitemap URL: `next-sitemap.config.js`
 
-The Personal tab includes Antara Halaman (private GitHub repository and live demo) and SEA Catering (public repository and live demo), with screenshots of both websites. Contributor projects currently show descriptions and screenshots without destination links. The `/blog/` route is Amel's Notes, an English-language Substack reading archive connected to https://marionettevsky.substack.com. It is included in the sitemap and can be indexed.
+The Personal tab includes Antara Halaman (private GitHub repository and live demo) and SEA Catering (public repository and live demo), with screenshots of both websites. Contributor projects currently show descriptions and screenshots without destination links. The Internship tab includes the Satoria Career Website, with its internship role, period, tech stack, and supplied homepage screenshot. Link directly to this tab with `/projects/#internship`. The `/blog/` route is Amel's Notes, an English-language Substack reading archive connected to https://marionettevsky.substack.com. It is included in the sitemap and can be indexed.
 
 The site uses a dark palette, a local Inter font, a custom RA favicon, and a shared star background. Update `src/styles/globals.css` for the color tokens and `public/favicon/icon.svg` for the favicon.
 

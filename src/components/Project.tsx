@@ -6,8 +6,9 @@ import Link from 'next/link';
 import React from 'react';
 import { FaGithub } from 'react-icons/fa';
 
-import { personalProjects } from '@/data/projects';
+import { internshipProjects, personalProjects } from '@/data/projects';
 
+import LaptopPreview from '@/components/LaptopPreview';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -17,35 +18,38 @@ const projects = [
     name: 'ISE! 2024',
     description:
       'A website for Information System Expo 2024, an annual event organized by the Information Systems Department of Institut Teknologi Sepuluh Nopember.',
-    tech: ['Next.js', 'Tailwind CSS', 'Typescript'],
+    tech: ['Next.js', 'Tailwind CSS', 'TypeScript'],
     image: '/images/projects/ise.png',
-    imageSize: { width: 400, height: 300 },
+    imageSize: { width: 1380, height: 793 },
   },
   {
     name: 'AMPP ITS SC',
     description:
       'A website for the branding needs of AMPP ITS Student Chapter. This is my first collaborative project using Next.js',
-    tech: ['Next.js', 'Tailwind CSS', 'Typescript'],
+    tech: ['Next.js', 'Tailwind CSS', 'TypeScript'],
     image: '/images/projects/ampp.png',
-    imageSize: { width: 400, height: 300 },
+    imageSize: { width: 1380, height: 793 },
   },
   {
     name: 'Anjemin',
     description:
       'A progressive web app that provides pickup, drop-off, and logistics services for students.',
-    tech: ['Next.js', 'Tailwind CSS', 'Typescript'],
+    tech: ['Next.js', 'Tailwind CSS', 'TypeScript'],
     image: ['/images/projects/anjemin.png', '/images/projects/anjemin-2.png'],
-    imageSize: { width: 170, height: 100 },
+    imageSize: { width: 1308, height: 2708 },
   },
 ];
 
-const tabs = ['Personal', 'Contributor'] as const;
+const tabs = ['Personal', 'Contributor', 'Internship'] as const;
 type ProjectTab = (typeof tabs)[number];
 
 export default function Project() {
-  const [activeTab, setActiveTab] = React.useState<ProjectTab>('Contributor');
+  const [activeTab, setActiveTab] = React.useState<ProjectTab>('Personal');
   React.useEffect(() => {
-    if (window.location.hash === '#personal') setActiveTab('Personal');
+    const linkedTab = tabs.find(
+      (tab) => window.location.hash === `#${tab.toLowerCase()}`
+    );
+    if (linkedTab) setActiveTab(linkedTab);
   }, []);
 
   const tabId = React.useId();
@@ -90,7 +94,7 @@ export default function Project() {
       <div
         role='tablist'
         aria-label='Project categories'
-        className='mb-8 inline-flex max-w-full gap-1 rounded-xl border border-neutral-800 bg-neutral-900 p-1'
+        className='mb-8 inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-neutral-800 bg-neutral-900 p-1'
       >
         {tabs.map((tab, index) => (
           <button
@@ -106,7 +110,7 @@ export default function Project() {
             tabIndex={activeTab === tab ? 0 : -1}
             onClick={() => setActiveTab(tab)}
             onKeyDown={(event) => handleTabKeyDown(event, index)}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors sm:px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
               activeTab === tab
                 ? 'bg-white text-black'
                 : 'text-neutral-400 hover:bg-neutral-800 hover:text-white'
@@ -192,16 +196,7 @@ export default function Project() {
                   )}
                 </div>
               </div>
-              <div className='overflow-hidden rounded-xl border border-neutral-800'>
-                <Image
-                  src={project.image}
-                  width={1280}
-                  height={900}
-                  alt={project.imageAlt}
-                  className='h-auto w-full'
-                  sizes='(min-width: 1024px) 50vw, 100vw'
-                />
-              </div>
+              <LaptopPreview src={project.image} alt={project.imageAlt} />
             </Card>
           ))}
         </div>
@@ -213,109 +208,100 @@ export default function Project() {
         hidden={activeTab !== 'Contributor'}
         tabIndex={0}
       >
-        <div className='flex flex-col gap-6'>
-          {projects.map((project, index) => (
-            <div key={index} className='flex flex-row lg:gap-10 items-center'>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className='flex min-w-0 flex-1'
-              >
-                <Card
-                  key={index}
-                  className='bg-black text-white border border-neutral-800 p-4 flex w-full'
-                >
-                  <div className='flex min-w-0 flex-1 flex-col gap-8 p-2 sm:p-4'>
-                    <div className='space-y-3'>
-                      <Badge className='border-neutral-700 bg-neutral-900 text-neutral-300'>
-                        Contributor
-                      </Badge>
-                      <h2 className='text-lg font-bold md:text-2xl'>
-                        {project.name}
-                      </h2>
+        <div className='space-y-6'>
+          {projects.map((project) => (
+            <Card
+              key={project.name}
+              className='grid gap-8 border-neutral-800 bg-black p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
+            >
+              <div className='flex min-w-0 flex-col gap-6'>
+                <div className='space-y-3'>
+                  <Badge className='border-neutral-700 bg-neutral-900 text-neutral-300'>
+                    Contributor
+                  </Badge>
+                  <h2 className='text-lg font-bold md:text-2xl'>
+                    {project.name}
+                  </h2>
+                </div>
+                <p className='leading-relaxed text-neutral-300'>
+                  {project.description}
+                </p>
+                <div className='flex flex-wrap gap-2'>
+                  {project.tech.map((tech) => (
+                    <Badge key={tech} variant='secondary'>
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              <div className='flex min-w-0 items-center justify-center gap-4'>
+                {Array.isArray(project.image) ? (
+                  project.image.map((image, index) => (
+                    <div key={image} className='min-w-0 max-w-[170px] flex-1'>
+                      <Image
+                        src={image}
+                        width={project.imageSize.width}
+                        height={project.imageSize.height}
+                        alt={`${project.name} mobile preview ${index + 1}`}
+                        className='h-auto w-full'
+                        sizes='(min-width: 640px) 170px, 40vw'
+                      />
                     </div>
-                    <p>{project.description}</p>
-                    <div className='flex items-center justify-center gap-4 lg:hidden'>
-                      {Array.isArray(project.image) ? (
-                        project.image.map((image, index) => (
-                          <motion.div
-                            key={image}
-                            className='min-w-0 flex-1'
-                            initial={{ x: -100, opacity: 0 }}
-                            animate={{ x: 0, opacity: 1 }}
-                            transition={{ duration: 0.5 }}
-                          >
-                            <Image
-                              key={index}
-                              src={image}
-                              width={project.imageSize.width}
-                              height={project.imageSize.height}
-                              alt={project.name}
-                              className='h-auto w-full min-w-0'
-                            />
-                          </motion.div>
-                        ))
-                      ) : (
-                        <motion.div
-                          initial={{ x: 100, opacity: 0 }}
-                          animate={{ x: 0, opacity: 1 }}
-                          transition={{ duration: 0.5 }}
-                        >
-                          <Image
-                            src={project.image}
-                            width={project.imageSize.width}
-                            height={project.imageSize.height}
-                            alt={project.name}
-                            className='h-auto w-full min-w-0'
-                          />
-                        </motion.div>
-                      )}
-                    </div>
-                    <div className='flex flex-wrap gap-2'>
-                      {project.tech.map((tech, i) => (
-                        <Badge key={i} variant='secondary'>
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </Card>
-              </motion.div>
-              {Array.isArray(project.image) ? (
-                project.image.map((image, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: 100 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <Image
-                      key={index}
-                      src={image}
-                      width={project.imageSize.width}
-                      height={project.imageSize.height}
-                      alt={project.name}
-                      className='hidden lg:flex'
-                    />
-                  </motion.div>
-                ))
-              ) : (
-                <motion.div
-                  initial={{ opacity: 0, x: 100 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5 }}
-                >
+                  ))
+                ) : (
                   <Image
                     src={project.image}
                     width={project.imageSize.width}
                     height={project.imageSize.height}
-                    alt={project.name}
-                    className='hidden lg:flex'
+                    alt={`${project.name} website in a laptop mockup`}
+                    className='h-auto w-full'
+                    sizes='(min-width: 1024px) 50vw, 100vw'
                   />
-                </motion.div>
-              )}
-            </div>
+                )}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+      <div
+        role='tabpanel'
+        id={`${tabId}-Internship-panel`}
+        aria-labelledby={`${tabId}-Internship-tab`}
+        hidden={activeTab !== 'Internship'}
+        tabIndex={0}
+      >
+        <div className='space-y-6'>
+          {internshipProjects.map((project) => (
+            <Card
+              key={project.name}
+              className='grid gap-8 border-neutral-800 bg-black p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
+            >
+              <div className='flex min-w-0 flex-col gap-6'>
+                <div className='space-y-3'>
+                  <Badge className='border-neutral-700 bg-neutral-900 text-neutral-300'>
+                    Internship
+                  </Badge>
+                  <h2 className='text-lg font-bold md:text-2xl'>
+                    {project.name}
+                  </h2>
+                  <p className='text-sm text-neutral-400'>
+                    {project.role} · {project.company}
+                  </p>
+                  <p className='text-sm text-neutral-500'>{project.timeline}</p>
+                </div>
+                <p className='leading-relaxed text-neutral-300'>
+                  {project.description}
+                </p>
+                <div className='flex flex-wrap gap-2'>
+                  {project.tech.map((tech) => (
+                    <Badge key={tech} variant='secondary'>
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              <LaptopPreview src={project.image} alt={project.imageAlt} />
+            </Card>
           ))}
         </div>
       </div>
