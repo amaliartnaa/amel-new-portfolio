@@ -1,4 +1,4 @@
-name: Code Check
+name: Portfolio checks
 on:
   push:
     branches:
@@ -11,31 +11,34 @@ concurrency:
 
 jobs:
   lint:
-    name: ⬣ ESLint, ʦ TypeScript, 💅 Prettier, and 🃏 Test
+    name: Code quality and production build
     runs-on: ubuntu-latest
     steps:
-      - name: ⬇️ Checkout repo
+      - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: 🤌 Setup pnpm
+      - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
           usePackageManager: true
 
-      - name: ⎔ Setup node
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: 'pnpm'
 
-      - name: 📥 Download deps
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: 🔬 Lint
+      - name: Lint
         run: pnpm run lint:strict
 
-      - name: 🔎 Type check
+      - name: Type check
         run: pnpm run typecheck
 
-      - name: 💅 Prettier check
+      - name: Check formatting
         run: pnpm run format:check
+
+      - name: Build portfolio
+        run: pnpm run build

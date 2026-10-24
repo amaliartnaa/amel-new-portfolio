@@ -46,8 +46,8 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className='fixed top-4 -right-10 lg:left-1/2 transform -translate-x-1/2 w-[27%] bg-neutral-900 backdrop-blur-md shadow-lg rounded-lg lg:rounded-2xl p-3 flex justify-center items-end md:items-center z-50'>
-      <div className='hidden lg:flex space-x-10'>
+    <nav className='fixed top-4 right-4 w-auto lg:right-auto lg:left-1/2 lg:-translate-x-1/2 bg-neutral-900 backdrop-blur-md shadow-lg rounded-lg lg:rounded-2xl p-3 flex justify-center items-end md:items-center z-50'>
+      <div className='hidden lg:flex gap-10 px-4'>
         {menuItems.map((item, index) => (
           <Link
             key={index}
@@ -69,7 +69,10 @@ export default function Navbar() {
               </div>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className=' bg-neutral-900/95 text-white mt-6 p-3 rounded-lg border border-neutral-700 mr-2 backdrop-blur-md space-y-2'>
+          <DropdownMenuContent
+            align='end'
+            className=' bg-neutral-900/95 text-white mt-6 p-3 rounded-lg border border-neutral-700 mr-2 backdrop-blur-md space-y-2'
+          >
             {menuItems.map((item, index) => (
               <DropdownMenuItem
                 key={index}

@@ -14,6 +14,7 @@ export default function Footer() {
 
         <div className='flex space-x-4'>
           <a
+            aria-label='GitHub'
             href='https://github.com/amaliartnaa'
             target='_blank'
             rel='noopener noreferrer'
@@ -24,6 +25,7 @@ export default function Footer() {
             />
           </a>
           <a
+            aria-label='LinkedIn'
             href='https://linkedin.com/in/amaliartnaa'
             target='_blank'
             rel='noopener noreferrer'
@@ -34,7 +36,8 @@ export default function Footer() {
             />
           </a>
           <a
-            href='https://twitter.com/amaliartnaa'
+            aria-label='Instagram'
+            href='https://instagram.com/amaliartnaa'
             target='_blank'
             rel='noopener noreferrer'
           >

@@ -1,38 +1,44 @@
-'use client'; // Error components must be Client Components
+'use client';
 
-import * as React from 'react';
-import { RiAlarmWarningFill } from 'react-icons/ri';
+import Link from 'next/link';
+import { useEffect } from 'react';
 
-import TextButton from '@/components/buttons/TextButton';
+import StarField from '@/components/StarField';
+import { Button } from '@/components/ui/button';
 
-export default function Error({
+export default function ErrorPage({
   error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  React.useEffect(() => {
+  useEffect(() => {
     // eslint-disable-next-line no-console
     console.error(error);
   }, [error]);
 
   return (
-    <main>
-      <section className='bg-white'>
-        <div className='layout flex min-h-screen flex-col items-center justify-center text-center text-black'>
-          <RiAlarmWarningFill
-            size={60}
-            className='drop-shadow-glow animate-flicker text-red-500'
-          />
-          <h1 className='mt-8 text-4xl md:text-6xl'>
-            Oops, something went wrong!
-          </h1>
-          <TextButton variant='basic' onClick={reset} className='mt-4'>
-            Try again
-          </TextButton>
+    <main className='relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24 text-center'>
+      <StarField />
+      <div className='relative max-w-xl space-y-6'>
+        <p className='text-sm font-medium uppercase tracking-[0.3em] text-neutral-500'>
+          A small interruption
+        </p>
+        <h1 className='text-4xl font-bold sm:text-6xl'>
+          Let’s give that another try.
+        </h1>
+        <p className='leading-relaxed text-neutral-400'>
+          Something interrupted this page. You can try loading it again or
+          return to the start of my portfolio.
+        </p>
+        <div className='flex flex-wrap justify-center gap-3 pt-2'>
+          <Button onClick={reset}>Try again</Button>
+          <Button asChild variant='outline'>
+            <Link href='/'>Back to home</Link>
+          </Button>
         </div>
-      </section>
+      </div>
     </main>
   );
 }

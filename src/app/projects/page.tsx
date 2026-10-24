@@ -1,48 +1,21 @@
-'use client';
-
-import { motion } from 'motion/react';
+import type { Metadata } from 'next';
 import React from 'react';
 
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import Project from '@/components/Project';
+import StarField from '@/components/StarField';
 
-const stars = Array.from({ length: 20 }).map((_, i) => ({
-  id: i,
-  size: Math.random() * 2 + 1,
-  x: Math.random() * 100 + '%',
-  y: Math.random() * 100 + '%',
-  opacity: Math.random() * 0.5 + 0.5,
-}));
+export const metadata: Metadata = {
+  title: 'Projects',
+};
 
 export default function Page() {
   return (
     <>
       <Navbar />
       <main className='relative bg-black text-white flex flex-col justify-center items-start px-10 lg:px-24 pb-16 min-h-screen overflow-hidden'>
-        {stars.map((star) => (
-          <motion.div
-            key={star.id}
-            className='absolute bg-white rounded-full'
-            style={{
-              width: star.size + 'px',
-              height: star.size + 'px',
-              top: star.y,
-              left: star.x,
-              opacity: star.opacity,
-            }}
-            animate={{
-              opacity: [star.opacity, 0.2, star.opacity],
-              y: ['0%', '-2%', '0%'],
-            }}
-            transition={{
-              duration: Math.random() * 3 + 2,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          />
-        ))}
-        <Project />
+        <StarField /> <Project />
       </main>
       <Footer />
     </>

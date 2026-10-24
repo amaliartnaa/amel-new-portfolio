@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Ratna Amalia</title>
+  <rect width="64" height="64" rx="16" fill="#0a0a0a"/>
+  <text x="9" y="45" fill="#fafafa" font-family="Georgia, serif" font-size="36" letter-spacing="-3">ra</text>
+  <path d="m48 10 1.8 5.2L55 17l-5.2 1.8L48 24l-1.8-5.2L41 17l5.2-1.8Z" fill="#e5d8ab"/>
+</svg>

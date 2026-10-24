@@ -1,24 +1,37 @@
-import { Metadata } from 'next';
-import * as React from 'react';
-import { RiAlarmWarningFill } from 'react-icons/ri';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+import StarField from '@/components/StarField';
+import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
-  title: 'Not Found',
+  title: 'Page not found',
 };
 
 export default function NotFound() {
   return (
-    <main>
-      <section className='bg-white'>
-        <div className='layout flex min-h-screen flex-col items-center justify-center text-center text-black'>
-          <RiAlarmWarningFill
-            size={60}
-            className='drop-shadow-glow animate-flicker text-red-500'
-          />
-          <h1 className='mt-8 text-4xl md:text-6xl'>Page Not Found</h1>
-          <a href='/'>Back to home</a>
+    <main className='relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24 text-center'>
+      <StarField />
+      <div className='relative max-w-xl space-y-6'>
+        <p className='text-sm font-medium uppercase tracking-[0.3em] text-neutral-500'>
+          404 · Off the map
+        </p>
+        <h1 className='text-4xl font-bold sm:text-6xl'>
+          This page drifted away.
+        </h1>
+        <p className='leading-relaxed text-neutral-400'>
+          There’s more to explore in my corner of the web. Head back home or
+          take a look at what I’ve been building.
+        </p>
+        <div className='flex flex-wrap justify-center gap-3 pt-2'>
+          <Button asChild>
+            <Link href='/'>Back to home</Link>
+          </Button>
+          <Button asChild variant='outline'>
+            <Link href='/projects'>Explore my projects</Link>
+          </Button>
         </div>
-      </section>
+      </div>
     </main>
   );
 }
