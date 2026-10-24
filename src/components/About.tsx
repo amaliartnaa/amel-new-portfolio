@@ -48,7 +48,7 @@ export default function About() {
   return (
     <>
       <section className='relative w-full min-h-screen text-white flex flex-col justify-center items-start gap-8 py-16 lg:py-24'>
-        <div className='grid w-full items-center gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_360px]'>
+        <div className='grid w-full items-center gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_360px]'>
           <div className='space-y-8'>
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -68,19 +68,18 @@ export default function About() {
             >
               <p>
                 Hello! You can call me{' '}
-                <span className='font-bold text-white'>Amel</span>. I'm
-                currently studying Information Systems at the Institut Teknologi
-                Sepuluh Nopember (ITS) in Surabaya, Indonesia.
+                <span className='font-bold text-white'>Amel</span>. I graduated
+                in 2026 with a degree in Information Systems from Institut
+                Teknologi Sepuluh Nopember (ITS) in Surabaya, Indonesia.
               </p>
               <p>
                 At first, I wasn’t sure which area of technology I wanted to
                 focus on. But in 2023, I discovered my passion for web
-                development, particularly frontend development. While pursuing
-                my degree and sharpening my software development skills, I’ve
-                also been actively involved in extracurricular activities,
-                including student organizations and event committees. Through
-                these experiences, I’ve had the opportunity to contribute by
-                building websites needed for the committees I was part of.
+                development, particularly frontend development. During my
+                studies, I sharpened my software development skills while
+                actively participating in student organizations and event
+                committees. These experiences gave me the opportunity to build
+                websites for the committees I was part of.
               </p>
               <p>
                 Over time, I’ve developed a strong preference for certain tech
@@ -88,29 +87,31 @@ export default function About() {
               </p>
             </motion.div>
           </div>
-          <AboutAvatar />
+          <motion.ul
+            aria-label='Technical skills'
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            className='grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-2 lg:row-start-2 lg:grid-cols-4'
+          >
+            {skills.map(({ name, Icon, color }) => (
+              <li
+                key={name}
+                className='group flex flex-col items-start gap-3 rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-4 transition-colors duration-200 hover:border-[#c9bb94]/50 hover:bg-neutral-900/80 sm:flex-row sm:items-center'
+              >
+                <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-800 bg-black/40'>
+                  <Icon size={28} aria-hidden='true' className={color} />
+                </span>
+                <span className='text-sm font-medium leading-snug text-neutral-300 transition-colors group-hover:text-white'>
+                  {name}
+                </span>
+              </li>
+            ))}
+          </motion.ul>
+          <div className='lg:col-start-2 lg:row-start-1'>
+            <AboutAvatar />
+          </div>
         </div>
-        <motion.ul
-          aria-label='Technical skills'
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className='grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4'
-        >
-          {skills.map(({ name, Icon, color }) => (
-            <li
-              key={name}
-              className='group flex flex-col items-start gap-3 rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-4 transition-colors duration-200 hover:border-[#c9bb94]/50 hover:bg-neutral-900/80 sm:flex-row sm:items-center'
-            >
-              <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-800 bg-black/40'>
-                <Icon size={28} aria-hidden='true' className={color} />
-              </span>
-              <span className='text-sm font-medium leading-snug text-neutral-300 transition-colors group-hover:text-white'>
-                {name}
-              </span>
-            </li>
-          ))}
-        </motion.ul>
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
