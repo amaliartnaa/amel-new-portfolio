@@ -46,7 +46,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className='fixed top-4 right-4 w-auto lg:right-auto lg:left-1/2 lg:-translate-x-1/2 bg-neutral-900 backdrop-blur-md shadow-lg rounded-lg lg:rounded-2xl p-3 flex justify-center items-end md:items-center z-50'>
+    <nav className='fixed top-4 right-4 w-auto lg:right-auto lg:left-1/2 lg:-translate-x-1/2 lg:bg-neutral-900 lg:backdrop-blur-md lg:shadow-lg rounded-lg lg:rounded-2xl lg:p-3 flex justify-center items-end md:items-center z-50'>
       <div className='hidden lg:flex gap-10 px-4'>
         {menuItems.map((item, index) => (
           <Link

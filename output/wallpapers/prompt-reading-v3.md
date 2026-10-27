@@ -1,0 +1,9 @@
+# Reading under the stars
+
+Asset: `amel-starry-night-reading-v3.png`.
+
+Edited with the built-in imagegen tool from the darker v2 wallpaper. The character wears a long skirt and holds an open book while seated against the tree.
+
+## Final prompt
+
+Use case: precise-object-edit. Edit only the little seated woman in this existing dark pixel-art wallpaper. Two changes: (1) She must wear an unmistakable LONG FLOWING CREAM MAXI SKIRT, a single continuous wide draped fabric silhouette across both bent legs and down to her ankles, softly folded and pooled slightly on the grass. No trousers or separate pant legs. (2) She is READING A BOOK: place a clearly visible small OPEN BOOK with cream pages and a muted dark blue cover in her hands above her lap; both hands hold the book naturally and her head and eyes tilt down slightly toward its pages in a peaceful reading pose. Keep the woman sitting ON THE GROUND, back leaning against the thick tree trunk among roots, same small scale and location, same ivory-white pashmina with blue floral pattern, white long-sleeved blouse, warm tan skin and simple cute pixel face. Preserve the entire rest of the wallpaper exactly: vast BLACK sky, bright crisp ivory and icy-blue pixel stars, large dark tree, canopy, windblown grass and flowers, dark cool midnight palette, distant forest hills, landscape composition. The mood remains very dark nighttime, stars brighter than the scenery. Book pages should be visible but not glowing or lighting the whole scene. Entire image stays sharp square-cluster retro PIXEL ART with stepped edges and limited palette; no smoothing, photorealism, painterly rendering, text, borders, UI or extra characters. Preserve the landscape aspect ratio and composition. Change only the skirt, hands/book, and slight reading head angle.

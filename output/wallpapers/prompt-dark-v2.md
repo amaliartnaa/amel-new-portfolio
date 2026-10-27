@@ -1,0 +1,9 @@
+# Darker starry-night wallpaper
+
+File: `amel-starry-night-wallpaper-dark-v2.png`.
+
+Created with built-in imagegen. Actual output: 1586 × 992 pixels, despite requesting 3840 × 2400. This is not a native 4K image.
+
+## Final prompt
+
+Use case: precise-object-edit. Improve this existing pixel-art MacBook wallpaper for a sharp high-resolution desktop display. Request output 3840 x 2400 pixels (16:10) at highest available resolution. Preserve the composition exactly: enormous old tree on the left with leafy flowering canopy, ONE small woman in ivory pashmina with blue floral pattern and white blouse sitting ON THE GROUND leaning against the trunk among roots, grass and flowers in a gentle breeze, vast BLACK night sky and distant dark wooded hills on the right. Changes requested: make the entire tree, meadow, flowers, distant hills and character noticeably darker, truly midnight atmosphere; remove the strong warm golden illumination on the bark. Use deep charcoal, nearly-black forest green and very dark muted cool teal, restrained cool rim-light only enough to read the character, tree and flowers. Keep the sky pure black, not blue or gray. Make the stars much BRIGHTER and crisper, luminous ivory/white and occasional pale icy blue points, varied tiny squares plus a handful of brighter four-point pixel twinkles. The stars should be the brightest elements, beautifully visible against the black sky. No enormous soft bloom; tiny stepped pixel halos only. CRUCIAL SHARPNESS: everything is authentic crisp retro game pixel art with deliberate sharp square pixel clusters and clean stepped edges, nearest-neighbor-style high-resolution pixel scaling, no interpolation blur, no antialiasing, no smooth painting, no photographic textures, no artificial sharpening halos. Keep original character design and scenery, no extra people, no buildings, no moon, no text, no border or mockup. Full finished opaque landscape wallpaper.

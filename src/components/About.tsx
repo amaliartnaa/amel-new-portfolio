@@ -9,6 +9,7 @@ import { SiExpress, SiGo, SiNextdotjs, SiTailwindcss } from 'react-icons/si';
 import { TbBrandPrisma } from 'react-icons/tb';
 
 import AboutAvatar from '@/components/AboutAvatar';
+import PythonIcon from '@/components/PythonIcon';
 
 const skills = [
   { name: 'Next.js', Icon: SiNextdotjs, color: 'text-neutral-200' },
@@ -18,6 +19,7 @@ const skills = [
   { name: 'Express', Icon: SiExpress, color: 'text-neutral-300' },
   { name: 'Prisma', Icon: TbBrandPrisma, color: 'text-teal-300' },
   { name: 'Go', Icon: SiGo, color: 'text-cyan-400' },
+  { name: 'Python', Icon: PythonIcon, color: 'text-blue-400' },
 ];
 
 export default function About() {
@@ -82,6 +84,15 @@ export default function About() {
                 websites for the committees I was part of.
               </p>
               <p>
+                I’m interested in natural language processing, context-aware
+                recommendations, and predictive modeling for practical
+                decision-making. I’m particularly curious about how these
+                systems uncover meaningful patterns, understand context, and
+                support informed decisions. I also want to explore how to
+                evaluate these systems and integrate their outputs into
+                applications that people can use.
+              </p>
+              <p>
                 Over time, I’ve developed a strong preference for certain tech
                 stacks, which have become my go-to tools:
               </p>
@@ -92,18 +103,30 @@ export default function About() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className='grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-2 lg:row-start-2 lg:grid-cols-4'
+            className='grid w-full max-w-3xl grid-cols-3 gap-2 sm:gap-3 lg:col-span-2 lg:row-start-2 lg:grid-cols-4'
           >
             {skills.map(({ name, Icon, color }) => (
               <li
                 key={name}
-                className='group flex flex-col items-start gap-3 rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-4 transition-colors duration-200 hover:border-[#c9bb94]/50 hover:bg-neutral-900/80 sm:flex-row sm:items-center'
+                className='group flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/40 px-1 py-3 text-center transition-colors duration-200 hover:border-[#c9bb94]/50 hover:bg-neutral-900/80 sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:py-4 sm:text-left'
               >
                 <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-800 bg-black/40'>
-                  <Icon size={28} aria-hidden='true' className={color} />
+                  <Icon
+                    size={28}
+                    aria-hidden='true'
+                    className={`h-7 w-7 ${color}`}
+                  />
                 </span>
-                <span className='text-sm font-medium leading-snug text-neutral-300 transition-colors group-hover:text-white'>
-                  {name}
+                <span className='min-w-0 text-xs font-medium leading-snug text-neutral-300 transition-colors group-hover:text-white sm:text-sm'>
+                  {name === 'TypeScript' ? (
+                    <>
+                      Type
+                      <wbr />
+                      Script
+                    </>
+                  ) : (
+                    name
+                  )}
                 </span>
               </li>
             ))}
