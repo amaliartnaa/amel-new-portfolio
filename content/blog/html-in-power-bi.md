@@ -13,7 +13,9 @@ When I started my internship at TMMIN (Toyota Motor Manufacturing Indonesia), I 
 
 I had used it only once, for a college class, so I was confused about where to begin.
 
-My mentor suggested trying HTML, the code that web pages are made of. I had almost nothing to compare it with, so I assumed it was the best way to do it.
+My mentor suggested trying HTML, the code that web pages are made of. I had already used HTML in college, so this part felt familiar. Building a dashboard by writing code? I was excited, because I was sure I could do it easily.
+
+I also had almost no other Power BI experience to compare it with, so I assumed it was the best way to do it.
 
 ## Two ways to make the same thing
 
@@ -26,7 +28,7 @@ In Power BI, you can make a chart or a card in two ways.
 
 With HTML, you decide the colors, the corners, and the spacing yourself. It is easy to see why people like it.
 
-I liked it too. The first time I made something with HTML, I was amazed by how it looked. So I did not start small. I built the whole dashboard that way, in one piece.
+I liked it too. When I saw my first HTML visual in Power BI, I was amazed by how it looked. So I did not start small. I built the whole dashboard that way, in one piece.
 
 What I did not see yet was how hard it would be behind that nice look.
 
