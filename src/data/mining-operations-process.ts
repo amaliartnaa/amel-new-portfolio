@@ -2,7 +2,72 @@ import type { ProcessStep } from '@/data/project-stories';
 
 // Code comes from the project's SQL Server views and Power BI model.
 // Some snippets are trimmed or reformatted, and the server address is hidden.
+// The Docker command is rebuilt from the settings of the running container.
 export const miningOperationsProcess: ProcessStep[] = [
+  {
+    title: 'Run SQL Server on a MacBook',
+    body: 'First, a small problem: I use a MacBook, and SQL Server does not install directly on macOS. So I ran it in Docker instead. Think of a container as a small, separate box that already has everything SQL Server needs. The image is built for Intel processors while my Mac has an Apple chip, so Docker has to translate it, which is what the platform option is for. The volume keeps the database safe even if I remove the container.',
+    image: {
+      src: '/images/projects/stories/mining-docker-setup.svg',
+      alt: 'One MacBook running SQL Server 2022 Express in Docker and Power BI Desktop in a Windows virtual machine, connected through port 1433',
+      caption:
+        'Everything runs on one laptop. SQL Server and Power BI just live in two separate places.',
+      width: 800,
+      height: 430,
+    },
+    snippets: [
+      {
+        title: 'Start SQL Server in Docker',
+        language: 'bash',
+        code: `docker run -d \\
+  --name mining-sqlexpress \\
+  --platform linux/amd64 \\
+  --restart unless-stopped \\
+  -e "ACCEPT_EULA=Y" \\
+  -e "MSSQL_PID=Express" \\
+  -e "MSSQL_MEMORY_LIMIT_MB=2048" \\
+  -e "MSSQL_SA_PASSWORD=<your-password>" \\
+  -p 127.0.0.1:1433:1433 \\
+  -p <mac-address>:1433:1433 \\
+  -v mining-sqlexpress-data:/var/opt/mssql \\
+  mcr.microsoft.com/mssql/server:2022-latest`,
+      },
+      {
+        title: 'Copy the backup into the container',
+        language: 'bash',
+        code: `docker exec mining-sqlexpress mkdir -p /var/opt/mssql/backup
+docker cp MiningTrainingDB.bak mining-sqlexpress:/var/opt/mssql/backup/`,
+      },
+      {
+        title: 'Restore the database',
+        language: 'sql',
+        code: `-- Shows the logical file names to use below
+RESTORE FILELISTONLY
+FROM DISK = '/var/opt/mssql/backup/MiningTrainingDB.bak';
+
+RESTORE DATABASE MiningTrainingDB
+FROM DISK = '/var/opt/mssql/backup/MiningTrainingDB.bak'
+WITH
+    MOVE '<data-file>' TO '/var/opt/mssql/data/MiningTrainingDB.mdf',
+    MOVE '<log-file>' TO '/var/opt/mssql/data/MiningTrainingDB_log.ldf';`,
+      },
+    ],
+    result:
+      'SQL Server 2022 Express running on my Mac, with the training database restored.',
+  },
+  {
+    title: 'Connect Power BI to the container',
+    body: 'Power BI Desktop only runs on Windows, so I use it inside a Windows virtual machine in VMware. This part can be confusing, because “localhost” inside Windows means Windows itself, not my Mac. Power BI needs the address of the Mac on the VMware network, followed by port 1433. From there, I choose Get data, then SQL Server, enter the server and database, pick Import, and sign in with a SQL Server login.',
+    snippets: [
+      {
+        title: 'The connection in Power Query',
+        language: 'm',
+        code: `Sql.Database("<mac-address>,1433", "MiningTrainingDB")`,
+      },
+    ],
+    result:
+      'Power BI in Windows can read the database that runs in Docker on the Mac.',
+  },
   {
     title: 'Get to know the source tables',
     body: 'Before opening Power BI, I spent some time in SQL Server Management Studio just getting to know the data. There are three main tables: load and dump records, cycle times, and equipment shift states. For each one, I looked at the columns, the data types, and which fields could be empty. I wanted to be sure what a single row meant before counting anything.',
@@ -294,7 +359,7 @@ IF(
   },
   {
     title: 'Check the report against SQL',
-    body: 'Remember the answer key from step 7? This is where I used it. I compared the report, with no filters applied, against the SQL values. Total trips, eligible cycles, median, P90, and delay share all matched, so I could trust that the measures were not changing the results by accident.',
+    body: 'Remember the answer key from step 9? This is where I used it. I compared the report, with no filters applied, against the SQL values. Total trips, eligible cycles, median, P90, and delay share all matched, so I could trust that the measures were not changing the results by accident.',
     result:
       '8,180 trips, 4,797 eligible cycles, a 28.83-minute median, a 59.78-minute P90, and a 3.6% delay share.',
   },

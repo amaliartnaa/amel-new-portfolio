@@ -12,11 +12,12 @@ type StorySection = { title: string; body: string };
 
 export type CodeSnippetData = {
   title: string;
-  language: 'sql' | 'dax' | 'm';
+  language: 'sql' | 'dax' | 'm' | 'bash';
   code: string;
 };
 
 export type ProcessStep = StorySection & {
+  image?: StoryImage;
   snippets?: CodeSnippetData[];
   result?: string;
 };
@@ -104,9 +105,9 @@ export const projectStories: ProjectStory[] = [
       },
       {
         src: '/images/projects/stories/mining-equipment-detail.png',
-        alt: 'Equipment Detail page for excavator HE5012 with trends, time allocation, shift timeline, and cycle records',
+        alt: 'Equipment Detail page for excavator HE4029 with trends, time allocation, shift timeline, and cycle records',
         caption:
-          'And this is a closer look at one machine, HE5012, during the day shift.',
+          'And this is a closer look at one machine, HE4029, during the day shift.',
         width: 1944,
         height: 1094,
       },
