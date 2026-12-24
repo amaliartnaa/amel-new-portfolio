@@ -4,10 +4,11 @@ const languageLabels: Record<string, string> = {
   sql: 'T-SQL',
   dax: 'DAX',
   m: 'Power Query M',
+  bash: 'Terminal',
 };
 
 const keywords = {
-  sql: 'ALL AND APPLY AS BY CASE CREATE CROSS DISTINCT ELSE END EXEC FROM GROUP IN IS NOT NULL OR ORDER OVER SELECT THEN VALUES VIEW WHEN WHERE WITHIN',
+  sql: 'ALL AND APPLY AS BY CASE CREATE CROSS DATABASE DISK DISTINCT ELSE END EXEC FROM GROUP IN IS MOVE NOT NULL OR ORDER OVER RESTORE SELECT THEN TO VALUES VIEW WHEN WHERE WITH WITHIN',
   dax: 'IN NOT RETURN VAR',
   m: 'and each else if in let null or then type',
 };

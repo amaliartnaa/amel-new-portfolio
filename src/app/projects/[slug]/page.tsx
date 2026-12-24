@@ -270,6 +270,21 @@ export default function ProjectStoryPage({ params }: PageProps) {
                       <p className='mt-3 max-w-4xl leading-8 text-neutral-400'>
                         {step.body}
                       </p>
+                      {step.image && (
+                        <figure className='mt-5 max-w-2xl'>
+                          <Image
+                            src={step.image.src}
+                            alt={step.image.alt}
+                            width={step.image.width}
+                            height={step.image.height}
+                            sizes='(min-width: 768px) 672px, 100vw'
+                            className='h-auto w-full rounded-xl border border-neutral-800'
+                          />
+                          <figcaption className='mt-3 text-sm leading-7 text-neutral-500'>
+                            {step.image.caption}
+                          </figcaption>
+                        </figure>
+                      )}
                       {step.snippets?.map((snippet) => (
                         <CodeSnippet key={snippet.title} {...snippet} />
                       ))}
