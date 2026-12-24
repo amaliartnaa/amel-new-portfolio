@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FaGithub } from 'react-icons/fa';
 
+import { getReadingMinutes } from '@/lib/reading-time';
+
 import { projectStories } from '@/data/project-stories';
 import { type PersonalProject, personalProjects } from '@/data/projects';
 
@@ -141,7 +143,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                 </Button>
               )}
             </div>
-            <ProjectStatsBar />
+            <ProjectStatsBar readingMinutes={getReadingMinutes(story)} />
           </header>
 
           <figure className='mt-12'>

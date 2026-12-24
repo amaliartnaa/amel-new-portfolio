@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Eye, Heart } from 'lucide-react';
+import { Clock, Eye, Heart } from 'lucide-react';
 import React, {
   createContext,
   useContext,
@@ -185,20 +185,31 @@ function LikeButton() {
   );
 }
 
-export function ProjectStatsBar() {
+export function ProjectStatsBar({
+  readingMinutes,
+}: {
+  readingMinutes: number;
+}) {
   const { stats, unavailable } = useProjectStats();
-  if (unavailable) return null;
 
   return (
-    <div className='mt-7 flex flex-wrap items-center gap-5'>
+    <div className='mt-7 flex flex-wrap items-center gap-x-5 gap-y-3'>
       <span className='inline-flex items-center gap-2 text-sm text-neutral-400'>
-        <Eye size={18} aria-hidden='true' />
-        <span className='tabular-nums'>
-          {stats ? stats.views.toLocaleString('en-US') : '–'}
-        </span>
-        {stats?.views === 1 ? 'view' : 'views'}
+        <Clock size={18} aria-hidden='true' />
+        {readingMinutes} min read
       </span>
-      <LikeButton />
+      {!unavailable && (
+        <>
+          <span className='inline-flex items-center gap-2 text-sm text-neutral-400'>
+            <Eye size={18} aria-hidden='true' />
+            <span className='tabular-nums'>
+              {stats ? stats.views.toLocaleString('en-US') : '–'}
+            </span>
+            {stats?.views === 1 ? 'view' : 'views'}
+          </span>
+          <LikeButton />
+        </>
+      )}
     </div>
   );
 }

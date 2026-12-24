@@ -1,0 +1,30 @@
+import type { ProjectStory } from '@/data/project-stories';
+
+const wordsPerMinute = 200;
+
+/** Estimates the reading time from the story text, captions, and code. */
+export function getReadingMinutes(story: ProjectStory) {
+  const text = [
+    story.intro,
+    ...story.overview,
+    story.requestFlow?.description,
+    ...(story.requestFlow?.steps ?? []).flatMap(({ title, body }) => [
+      title,
+      body,
+    ]),
+    ...story.process.flatMap(({ title, body, result, snippets }) => [
+      title,
+      body,
+      result,
+      ...(snippets ?? []).map(({ code }) => code),
+    ]),
+    ...story.decisions.flatMap(({ title, body }) => [title, body]),
+    ...story.gallery.map(({ caption }) => caption),
+    ...story.takeaways,
+    ...story.nextSteps,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return Math.max(1, Math.ceil(text.split(/\s+/).length / wordsPerMinute));
+}
