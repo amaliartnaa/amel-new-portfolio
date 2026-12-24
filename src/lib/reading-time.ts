@@ -2,6 +2,11 @@ import type { ProjectStory } from '@/data/project-stories';
 
 const wordsPerMinute = 200;
 
+export function countReadingMinutes(text: string) {
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / wordsPerMinute));
+}
+
 /** Estimates the reading time from the story text, captions, and code. */
 export function getReadingMinutes(story: ProjectStory) {
   const text = [
@@ -26,5 +31,5 @@ export function getReadingMinutes(story: ProjectStory) {
     .filter(Boolean)
     .join(' ');
 
-  return Math.max(1, Math.ceil(text.split(/\s+/).length / wordsPerMinute));
+  return countReadingMinutes(text);
 }

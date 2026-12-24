@@ -1,8 +1,10 @@
 import React from 'react';
 
-import type { CodeSnippetData } from '@/data/project-stories';
-
-const languageLabels = { sql: 'T-SQL', dax: 'DAX', m: 'Power Query M' };
+const languageLabels: Record<string, string> = {
+  sql: 'T-SQL',
+  dax: 'DAX',
+  m: 'Power Query M',
+};
 
 const keywords = {
   sql: 'ALL AND APPLY AS BY CASE CREATE CROSS DISTINCT ELSE END EXEC FROM GROUP IN IS NOT NULL OR ORDER OVER SELECT THEN VALUES VIEW WHEN WHERE WITHIN',
@@ -10,7 +12,7 @@ const keywords = {
   m: 'and each else if in let null or then type',
 };
 
-const keywordSets = {
+const keywordSets: Record<string, Set<string> | undefined> = {
   sql: new Set(keywords.sql.split(' ')),
   dax: new Set(keywords.dax.split(' ')),
   m: new Set(keywords.m.split(' ')),
@@ -20,7 +22,10 @@ const keywordSets = {
 const tokenPattern =
   /(--[^\n]*|\/\/[^\n]*)|('[^'\n]*'|"[^"\n]*")|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][\w.]*(?=\())|(\b[A-Za-z_]\w*\b)/g;
 
-function highlight(code: string, language: CodeSnippetData['language']) {
+function highlight(code: string, language: string) {
+  const keywordSet = keywordSets[language];
+  if (!keywordSet) return code;
+
   const nodes: React.ReactNode[] = [];
   let position = 0;
 
@@ -32,7 +37,7 @@ function highlight(code: string, language: CodeSnippetData['language']) {
     if (comment) color = 'text-neutral-500';
     else if (string) color = 'text-emerald-300';
     else if (number) color = 'text-rose-300';
-    else if (keywordSets[language].has(text)) color = 'text-sky-300';
+    else if (keywordSet.has(text)) color = 'text-sky-300';
     else if (functionName) color = 'text-violet-300';
 
     if (!color) continue;
@@ -53,20 +58,25 @@ export default function CodeSnippet({
   title,
   language,
   code,
-}: CodeSnippetData) {
+}: {
+  title?: string;
+  /** SQL, DAX, and M are highlighted. Other languages show as plain text. */
+  language: string;
+  code: string;
+}) {
+  const label = languageLabels[language] ?? language;
+
   return (
     <figure className='mt-5 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950'>
       <figcaption className='flex items-center justify-between gap-4 border-b border-neutral-800 px-4 py-2.5 text-xs'>
         <span className='min-w-0 truncate font-mono text-neutral-300'>
-          {title}
+          {title ?? label}
         </span>
-        <span className='shrink-0 text-neutral-500'>
-          {languageLabels[language]}
-        </span>
+        <span className='shrink-0 text-neutral-500'>{title && label}</span>
       </figcaption>
       <pre
         tabIndex={0}
-        aria-label={`${title} code`}
+        aria-label={`${title ?? label} code`}
         className='overflow-x-auto p-4 font-mono text-[13px] leading-6 text-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-500'
       >
         <code>{highlight(code, language)}</code>

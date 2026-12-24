@@ -10,10 +10,10 @@ import React, {
   useState,
 } from 'react';
 
-import type { ProjectStats, StatsAction } from '@/lib/project-stats';
+import type { PageStats, StatsAction } from '@/lib/page-stats';
 
 type StatsContextValue = {
-  stats: ProjectStats | null;
+  stats: PageStats | null;
   unavailable: boolean;
   isSaving: boolean;
   hasError: boolean;
@@ -37,10 +37,10 @@ function getVisitorId() {
   }
 }
 
-/** Counts one view per project for each browser session. */
-function isNewView(slug: string) {
+/** Counts one view per page for each browser session. */
+function isNewView(path: string) {
   try {
-    const key = `portfolio-viewed:${slug}`;
+    const key = `portfolio-viewed:${path}`;
     if (sessionStorage.getItem(key)) return false;
     sessionStorage.setItem(key, '1');
   } catch {
@@ -49,24 +49,25 @@ function isNewView(slug: string) {
   return true;
 }
 
-async function sendAction(slug: string, action: StatsAction) {
-  const response = await fetch(`/api/projects/${slug}/stats/`, {
+async function sendAction(path: string, action: StatsAction) {
+  const response = await fetch(`/api/${path}/stats/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action, visitorId: getVisitorId() }),
   });
   if (!response.ok) throw new Error('Stats request failed');
-  return (await response.json()) as ProjectStats;
+  return (await response.json()) as PageStats;
 }
 
-export function ProjectStatsProvider({
-  slug,
+export function PageStatsProvider({
+  path,
   children,
 }: {
-  slug: string;
+  /** Page path without slashes at the ends, such as projects/sea-catering. */
+  path: string;
   children: React.ReactNode;
 }) {
-  const [stats, setStats] = useState<ProjectStats | null>(null);
+  const [stats, setStats] = useState<PageStats | null>(null);
   const [unavailable, setUnavailable] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -75,10 +76,10 @@ export function ProjectStatsProvider({
   useEffect(() => {
     if (hasLoaded.current) return;
     hasLoaded.current = true;
-    sendAction(slug, isNewView(slug) ? 'view' : 'read')
+    sendAction(path, isNewView(path) ? 'view' : 'read')
       .then(setStats)
       .catch(() => setUnavailable(true));
-  }, [slug]);
+  }, [path]);
 
   const toggleLike = async () => {
     if (!stats || isSaving) return;
@@ -87,7 +88,7 @@ export function ProjectStatsProvider({
     setHasError(false);
     setStats({ ...stats, liked, likes: stats.likes + (liked ? 1 : -1) });
     try {
-      setStats(await sendAction(slug, liked ? 'like' : 'unlike'));
+      setStats(await sendAction(path, liked ? 'like' : 'unlike'));
     } catch {
       setStats(stats);
       setHasError(true);
@@ -105,9 +106,9 @@ export function ProjectStatsProvider({
   );
 }
 
-function useProjectStats() {
+function usePageStats() {
   const value = useContext(StatsContext);
-  if (!value) throw new Error('ProjectStatsProvider is missing');
+  if (!value) throw new Error('PageStatsProvider is missing');
   return value;
 }
 
@@ -117,7 +118,7 @@ const burst = Array.from({ length: 8 }, (_, index) => {
 });
 
 function LikeButton() {
-  const { stats, isSaving, hasError, toggleLike } = useProjectStats();
+  const { stats, isSaving, hasError, toggleLike } = usePageStats();
   const reduceMotion = useReducedMotion();
   const [justLiked, setJustLiked] = useState(false);
   const liked = stats?.liked ?? false;
@@ -133,7 +134,7 @@ function LikeButton() {
         disabled={!stats}
         aria-pressed={liked}
         aria-disabled={isSaving}
-        aria-label={`Like this project, ${stats?.likes ?? 0} likes`}
+        aria-label={`Like this page, ${stats?.likes ?? 0} likes`}
         whileTap={reduceMotion ? undefined : { scale: 0.92 }}
         className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60 ${
           liked
@@ -185,12 +186,8 @@ function LikeButton() {
   );
 }
 
-export function ProjectStatsBar({
-  readingMinutes,
-}: {
-  readingMinutes: number;
-}) {
-  const { stats, unavailable } = useProjectStats();
+export function PageStatsBar({ readingMinutes }: { readingMinutes: number }) {
+  const { stats, unavailable } = usePageStats();
 
   return (
     <div className='mt-7 flex flex-wrap items-center gap-x-5 gap-y-3'>
@@ -214,17 +211,15 @@ export function ProjectStatsBar({
   );
 }
 
-export function ProjectLikePrompt() {
-  const { unavailable } = useProjectStats();
+export function LikePrompt({ message }: { message: string }) {
+  const { unavailable } = usePageStats();
   if (unavailable) return null;
 
   return (
     <div className='mt-20 flex flex-col items-start justify-between gap-5 rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:flex-row sm:items-center'>
       <div>
         <h2 className='text-lg font-semibold'>Thank you for reading</h2>
-        <p className='mt-1 text-sm leading-7 text-neutral-400'>
-          If you enjoyed the story behind this project, you can leave a like.
-        </p>
+        <p className='mt-1 text-sm leading-7 text-neutral-400'>{message}</p>
       </div>
       <LikeButton />
     </div>
