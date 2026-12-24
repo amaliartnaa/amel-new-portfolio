@@ -41,7 +41,7 @@ export default function Navbar() {
       name: 'Blog',
       icon: <LuPenTool />,
       link: '/blog',
-      description: 'Notes on books, everyday life, and passing thoughts',
+      description: 'Notes on learning, tips, activities, and life',
     },
   ];
 

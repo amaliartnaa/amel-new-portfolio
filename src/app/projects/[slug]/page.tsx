@@ -14,10 +14,10 @@ import CodeSnippet from '@/components/CodeSnippet';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import {
-  ProjectLikePrompt,
-  ProjectStatsBar,
-  ProjectStatsProvider,
-} from '@/components/ProjectStats';
+  LikePrompt,
+  PageStatsBar,
+  PageStatsProvider,
+} from '@/components/PageStats';
 import StarField from '@/components/StarField';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -89,7 +89,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
   );
 
   return (
-    <ProjectStatsProvider key={project.slug} slug={project.slug}>
+    <PageStatsProvider key={project.slug} path={`projects/${project.slug}`}>
       <Navbar />
       <main className='relative overflow-hidden'>
         <StarField />
@@ -143,7 +143,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                 </Button>
               )}
             </div>
-            <ProjectStatsBar readingMinutes={getReadingMinutes(story)} />
+            <PageStatsBar readingMinutes={getReadingMinutes(story)} />
           </header>
 
           <figure className='mt-12'>
@@ -378,7 +378,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
             </div>
           </div>
 
-          <ProjectLikePrompt />
+          <LikePrompt message='If you enjoyed the story behind this project, you can leave a like.' />
 
           {nextProject && (
             <div className='mt-20 border-t border-neutral-800 pt-10'>
@@ -397,6 +397,6 @@ export default function ProjectStoryPage({ params }: PageProps) {
         </article>
       </main>
       <Footer />
-    </ProjectStatsProvider>
+    </PageStatsProvider>
   );
 }

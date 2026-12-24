@@ -5,6 +5,13 @@ const nextConfig = {
   images: { unoptimized: true },
   eslint: { dirs: ['src'] },
   reactStrictMode: true,
+  experimental: {
+    // The blog APIs check which posts exist, so they need the Markdown files.
+    outputFileTracingIncludes: {
+      '/api/blog/[slug]/stats': ['./content/blog/**/*'],
+      '/api/blog/views': ['./content/blog/**/*'],
+    },
+  },
 };
 
 module.exports = nextConfig;
