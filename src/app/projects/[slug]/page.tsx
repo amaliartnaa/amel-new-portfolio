@@ -196,7 +196,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
             <div className='min-w-0 space-y-20'>
               <section id='overview' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                  01 / The idea
+                  01 · The idea
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
                   What this project is about
@@ -214,7 +214,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   className='scroll-mt-28 rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:p-8'
                 >
                   <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                    Backend & AI / Request flow
+                    Backend & AI · Request flow
                   </p>
                   <h2 className='mt-3 text-3xl font-semibold'>
                     {story.requestFlow.title}
@@ -247,7 +247,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
 
               <section id='process' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                  02 / Building it
+                  02 · Building it
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
                   {story.processTitle ?? 'How I built it, step by step'}
@@ -286,7 +286,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
 
               <section id='decisions' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                  03 / Key decisions
+                  03 · Key decisions
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
                   {story.decisionsTitle ?? 'The choices I made along the way'}
@@ -310,7 +310,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
 
               <section id='gallery' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                  04 / A closer look
+                  04 · A closer look
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
                   {story.galleryTitle ?? 'A look inside'}
@@ -352,7 +352,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
 
               <section id='learnings' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                  05 / Looking back
+                  05 · Looking back
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
                   {story.takeawaysTitle ?? 'What I learned from building it'}
