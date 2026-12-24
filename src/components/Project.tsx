@@ -161,23 +161,25 @@ export default function Project() {
                       Behind the Project
                     </Link>
                   </Button>
-                  <Button
-                    asChild
-                    variant='outline'
-                    className='w-fit border-neutral-700 bg-black hover:bg-neutral-900 hover:text-white'
-                  >
-                    <a
-                      aria-label={`View ${project.name} on GitHub${
-                        project.isPrivate ? ' (private repository)' : ''
-                      }`}
-                      href={project.repository}
-                      target='_blank'
-                      rel='noopener noreferrer'
+                  {project.repository && (
+                    <Button
+                      asChild
+                      variant='outline'
+                      className='w-fit border-neutral-700 bg-black hover:bg-neutral-900 hover:text-white'
                     >
-                      <FaGithub aria-hidden='true' />
-                      GitHub{project.isPrivate ? ' (private)' : ''}
-                    </a>
-                  </Button>
+                      <a
+                        aria-label={`View ${project.name} on GitHub${
+                          project.isPrivate ? ' (private repository)' : ''
+                        }`}
+                        href={project.repository}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                      >
+                        <FaGithub aria-hidden='true' />
+                        GitHub{project.isPrivate ? ' (private)' : ''}
+                      </a>
+                    </Button>
+                  )}
                   {project.website && (
                     <Button
                       asChild
@@ -196,7 +198,11 @@ export default function Project() {
                   )}
                 </div>
               </div>
-              <LaptopPreview src={project.image} alt={project.imageAlt} />
+              <LaptopPreview
+                src={project.image}
+                alt={project.imageAlt}
+                fit={project.imageSize ? 'contain' : 'cover'}
+              />
             </Card>
           ))}
         </div>

@@ -6,10 +6,16 @@ import { notFound } from 'next/navigation';
 import { FaGithub } from 'react-icons/fa';
 
 import { projectStories } from '@/data/project-stories';
-import { personalProjects } from '@/data/projects';
+import { type PersonalProject, personalProjects } from '@/data/projects';
 
+import CodeSnippet from '@/components/CodeSnippet';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import {
+  ProjectLikePrompt,
+  ProjectStatsBar,
+  ProjectStatsProvider,
+} from '@/components/ProjectStats';
 import StarField from '@/components/StarField';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -29,6 +35,10 @@ function getProject(slug: string) {
   return { project, story };
 }
 
+function getImageSize(project: PersonalProject) {
+  return project.imageSize ?? { width: 1280, height: 900 };
+}
+
 export function generateMetadata({ params }: PageProps): Metadata {
   const { project, story } = getProject(params.slug);
   const title = `${project.name} — Behind the Project`;
@@ -43,7 +53,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
       url,
       type: 'article',
       images: [
-        { url: project.image, width: 1280, height: 900, alt: project.imageAlt },
+        { url: project.image, ...getImageSize(project), alt: project.imageAlt },
       ],
     },
     twitter: {
@@ -77,11 +87,11 @@ export default function ProjectStoryPage({ params }: PageProps) {
   );
 
   return (
-    <>
+    <ProjectStatsProvider key={project.slug} slug={project.slug}>
       <Navbar />
       <main className='relative overflow-hidden'>
         <StarField />
-        <article className='relative mx-auto max-w-6xl px-6 pb-24 pt-32 sm:px-10 lg:pt-40'>
+        <article className='relative mx-auto max-w-[1536px] px-5 pb-24 pt-32 sm:px-10 lg:px-24 lg:pt-40'>
           <Link
             href='/projects/#personal'
             className='inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white'
@@ -106,7 +116,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                 </Badge>
               ))}
             </div>
-            <div className='mt-8 flex flex-wrap gap-3'>
+            <div className='mt-8 flex flex-wrap gap-3 empty:hidden'>
               {project.website && (
                 <Button asChild>
                   <a
@@ -118,17 +128,20 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   </a>
                 </Button>
               )}
-              <Button asChild variant='outline'>
-                <a
-                  href={project.repository}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  <FaGithub aria-hidden='true' /> GitHub
-                  {project.isPrivate ? ' (private)' : ''}
-                </a>
-              </Button>
+              {project.repository && (
+                <Button asChild variant='outline'>
+                  <a
+                    href={project.repository}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                  >
+                    <FaGithub aria-hidden='true' /> GitHub
+                    {project.isPrivate ? ' (private)' : ''}
+                  </a>
+                </Button>
+              )}
             </div>
+            <ProjectStatsBar />
           </header>
 
           <figure className='mt-12'>
@@ -136,15 +149,14 @@ export default function ProjectStoryPage({ params }: PageProps) {
               <Image
                 src={project.image}
                 alt={project.imageAlt}
-                width={1280}
-                height={900}
-                sizes='(min-width: 1152px) 1072px, 100vw'
+                {...getImageSize(project)}
+                sizes='(min-width: 1536px) 1344px, 100vw'
                 priority
                 className='h-auto w-full'
               />
             </div>
             <figcaption className='mt-3 text-sm leading-relaxed text-neutral-500'>
-              The live {project.name} homepage.
+              {project.imageCaption ?? `The live ${project.name} homepage.`}
             </figcaption>
           </figure>
 
@@ -163,7 +175,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
             ))}
           </dl>
 
-          <div className='mt-16 grid gap-12 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-16'>
+          <div className='mt-16 grid gap-12 lg:grid-cols-[140px_minmax(0,1fr)] lg:gap-12'>
             <aside className='h-fit lg:sticky lg:top-28'>
               <nav
                 aria-label='On this project page'
@@ -189,7 +201,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                 <h2 className='mt-3 text-3xl font-semibold'>
                   What this project is about
                 </h2>
-                <div className='mt-6 space-y-5 text-base leading-8 text-neutral-400'>
+                <div className='mt-6 max-w-4xl space-y-5 text-base leading-8 text-neutral-400'>
                   {story.overview.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -207,7 +219,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   <h2 className='mt-3 text-3xl font-semibold'>
                     {story.requestFlow.title}
                   </h2>
-                  <p className='mt-5 leading-8 text-neutral-400'>
+                  <p className='mt-5 max-w-4xl leading-8 text-neutral-400'>
                     {story.requestFlow.description}
                   </p>
                   <ol className='mt-8 space-y-4'>
@@ -223,7 +235,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                           <h3 className='text-base font-semibold'>
                             {step.title}
                           </h3>
-                          <p className='mt-2 text-sm leading-7 text-neutral-400'>
+                          <p className='mt-2 max-w-4xl text-sm leading-7 text-neutral-400'>
                             {step.body}
                           </p>
                         </div>
@@ -238,11 +250,11 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   02 / Building it
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
-                  {story.processTitle ?? 'From interface to application'}
+                  {story.processTitle ?? 'How I built it, step by step'}
                 </h2>
                 <ol className='mt-8 space-y-8 border-l border-neutral-800 pl-6'>
                   {story.process.map((step, index) => (
-                    <li key={step.title} className='relative'>
+                    <li key={step.title} className='relative min-w-0'>
                       <span
                         className='absolute -left-[29px] top-2 h-2 w-2 rounded-full bg-neutral-500'
                         aria-hidden='true'
@@ -253,9 +265,20 @@ export default function ProjectStoryPage({ params }: PageProps) {
                       <h3 className='mt-2 text-lg font-semibold'>
                         {step.title}
                       </h3>
-                      <p className='mt-3 leading-8 text-neutral-400'>
+                      <p className='mt-3 max-w-4xl leading-8 text-neutral-400'>
                         {step.body}
                       </p>
+                      {step.snippets?.map((snippet) => (
+                        <CodeSnippet key={snippet.title} {...snippet} />
+                      ))}
+                      {step.result && (
+                        <p className='mt-4 border-l-2 border-neutral-600 pl-4 text-sm leading-7 text-neutral-300'>
+                          <span className='font-semibold text-white'>
+                            Result:
+                          </span>{' '}
+                          {step.result}
+                        </p>
+                      )}
                     </li>
                   ))}
                 </ol>
@@ -266,7 +289,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   03 / Key decisions
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
-                  {story.decisionsTitle ?? 'The choices behind the features'}
+                  {story.decisionsTitle ?? 'The choices I made along the way'}
                 </h2>
                 <div className='mt-8 space-y-4'>
                   {story.decisions.map((decision) => (
@@ -277,7 +300,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                       <h3 className='text-lg font-semibold'>
                         {decision.title}
                       </h3>
-                      <p className='mt-3 leading-8 text-neutral-400'>
+                      <p className='mt-3 max-w-4xl leading-8 text-neutral-400'>
                         {decision.body}
                       </p>
                     </div>
@@ -290,7 +313,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   04 / A closer look
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
-                  {story.galleryTitle ?? 'Inside the experience'}
+                  {story.galleryTitle ?? 'A look inside'}
                 </h2>
                 <div className='mt-8 space-y-10'>
                   {story.gallery.map((image) => (
@@ -312,7 +335,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                           alt={image.alt}
                           width={image.width}
                           height={image.height}
-                          sizes='(min-width: 1152px) 828px, 100vw'
+                          sizes='(min-width: 1536px) 1156px, 100vw'
                           className='h-auto w-full'
                         />
                       </a>
@@ -332,15 +355,17 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   05 / Looking back
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
-                  {story.takeawaysTitle ?? 'What the work brings together'}
+                  {story.takeawaysTitle ?? 'What I learned from building it'}
                 </h2>
-                <div className='mt-6 space-y-5 leading-8 text-neutral-400'>
+                <div className='mt-6 max-w-4xl space-y-5 leading-8 text-neutral-400'>
                   {story.takeaways.map((takeaway) => (
                     <p key={takeaway}>{takeaway}</p>
                   ))}
                 </div>
                 <div className='mt-8 rounded-2xl border border-neutral-800 p-6'>
-                  <h3 className='text-lg font-semibold'>Possible next steps</h3>
+                  <h3 className='text-lg font-semibold'>
+                    What I would do next
+                  </h3>
                   <ul className='mt-4 list-disc space-y-3 pl-5 leading-7 text-neutral-400'>
                     {story.nextSteps.map((step) => (
                       <li key={step}>{step}</li>
@@ -350,6 +375,8 @@ export default function ProjectStoryPage({ params }: PageProps) {
               </section>
             </div>
           </div>
+
+          <ProjectLikePrompt />
 
           {nextProject && (
             <div className='mt-20 border-t border-neutral-800 pt-10'>
@@ -368,6 +395,6 @@ export default function ProjectStoryPage({ params }: PageProps) {
         </article>
       </main>
       <Footer />
-    </>
+    </ProjectStatsProvider>
   );
 }

@@ -24,13 +24,19 @@ pnpm format:check
 pnpm build
 ```
 
-The build exports the website to `out/`. The postbuild step writes the sitemap and robots.txt into that same directory. Deploy `out/` to a static host, or let Vercel detect the Next.js project.
+The pages are prerendered at build time. One API route, `/api/projects/<slug>/stats/`, runs on the server for views and likes, so the website needs a host that runs Next.js, such as Vercel. The postbuild step writes the sitemap and robots.txt into `public/`.
 
-To preview the export locally:
+To preview the production build locally:
 
 ```sh
-python3 -m http.server 3000 --directory out
+pnpm next start
 ```
+
+## Views and likes
+
+Each Behind the Project page counts one view per browser session and one like per browser. The browser stores a random visitor ID, and no personal information is collected.
+
+The live counts need an Upstash Redis store connected to the Vercel project, which supplies `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Redeploy after connecting it. Without the store, the views and like button stay hidden. Local development counts in memory and resets when the server restarts.
 
 ## Maintaining the portfolio
 
@@ -48,7 +54,7 @@ The Personal tab includes Antara Halaman (private GitHub repository and live dem
 
 The site uses a dark palette, a local Inter font, a custom RA favicon, and a shared star background. Update `src/styles/globals.css` for the color tokens and `public/favicon/icon.svg` for the favicon.
 
-Each personal project has a statically exported **Behind the Project** page at `/projects/<slug>/`. Add matching entries to the project metadata and story data when adding another personal project. Store screenshots under `public/images/projects/stories/` with their actual dimensions and a caption.
+Each personal project has a prerendered **Behind the Project** page at `/projects/<slug>/`. Add matching entries to the project metadata and story data when adding another personal project. Store screenshots under `public/images/projects/stories/` with their actual dimensions and a caption.
 
 ## Amel's Notes and Substack
 

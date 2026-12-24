@@ -5,9 +5,14 @@ import styles from '@/components/LaptopPreview.module.css';
 type LaptopPreviewProps = {
   src: string;
   alt: string;
+  fit?: 'cover' | 'contain';
 };
 
-export default function LaptopPreview({ src, alt }: LaptopPreviewProps) {
+export default function LaptopPreview({
+  src,
+  alt,
+  fit = 'cover',
+}: LaptopPreviewProps) {
   return (
     <div className={styles.laptop}>
       <div className={styles.lid}>
@@ -18,7 +23,9 @@ export default function LaptopPreview({ src, alt }: LaptopPreviewProps) {
             alt={alt}
             fill
             sizes='(min-width: 1024px) 42vw, 85vw'
-            className='object-cover object-top'
+            className={
+              fit === 'contain' ? 'object-contain' : 'object-cover object-top'
+            }
           />
         </div>
         <div className={styles.hinge} aria-hidden='true' />

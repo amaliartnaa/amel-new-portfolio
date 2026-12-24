@@ -37,13 +37,13 @@ export default async function NotesPage() {
         <StarField />
         <div className='relative mx-auto max-w-5xl px-6 pb-24 pt-32 sm:px-10 lg:pt-40'>
           <header className='border-b border-neutral-800 pb-12 sm:pb-16'>
-            <div className='flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-[#c9bb94]'>
+            <div className='flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-neutral-300'>
               <span className='h-px w-8 bg-current' aria-hidden='true' />{' '}
               Personal notes
             </div>
             <h1 className='mt-7 font-serif text-5xl font-normal tracking-tight sm:text-7xl'>
               {notesConfig.title}
-              <span className='text-[#c9bb94]'>.</span>
+              <span className='text-neutral-300'>.</span>
             </h1>
             <p className='mt-6 max-w-xl text-lg leading-8 text-neutral-400 sm:text-xl sm:leading-9'>
               {notesConfig.description}
@@ -52,7 +52,7 @@ export default async function NotesPage() {
               <div className='flex items-center gap-3'>
                 <span
                   aria-hidden='true'
-                  className='flex h-11 w-11 items-center justify-center rounded-full border border-neutral-700 bg-neutral-900 font-serif text-xl text-[#e5d8ab]'
+                  className='flex h-11 w-11 items-center justify-center rounded-full border border-neutral-700 bg-neutral-900 font-serif text-xl text-neutral-200'
                 >
                   a.
                 </span>

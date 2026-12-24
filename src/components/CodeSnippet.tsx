@@ -1,0 +1,76 @@
+import React from 'react';
+
+import type { CodeSnippetData } from '@/data/project-stories';
+
+const languageLabels = { sql: 'T-SQL', dax: 'DAX', m: 'Power Query M' };
+
+const keywords = {
+  sql: 'ALL AND APPLY AS BY CASE CREATE CROSS DISTINCT ELSE END EXEC FROM GROUP IN IS NOT NULL OR ORDER OVER SELECT THEN VALUES VIEW WHEN WHERE WITHIN',
+  dax: 'IN NOT RETURN VAR',
+  m: 'and each else if in let null or then type',
+};
+
+const keywordSets = {
+  sql: new Set(keywords.sql.split(' ')),
+  dax: new Set(keywords.dax.split(' ')),
+  m: new Set(keywords.m.split(' ')),
+};
+
+// Groups: comment, string, number, function name, word.
+const tokenPattern =
+  /(--[^\n]*|\/\/[^\n]*)|('[^'\n]*'|"[^"\n]*")|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][\w.]*(?=\())|(\b[A-Za-z_]\w*\b)/g;
+
+function highlight(code: string, language: CodeSnippetData['language']) {
+  const nodes: React.ReactNode[] = [];
+  let position = 0;
+
+  for (const match of Array.from(code.matchAll(tokenPattern))) {
+    const [text, comment, string, number, functionName] = match;
+    const index = match.index ?? 0;
+    let color = '';
+
+    if (comment) color = 'text-neutral-500';
+    else if (string) color = 'text-emerald-300';
+    else if (number) color = 'text-rose-300';
+    else if (keywordSets[language].has(text)) color = 'text-sky-300';
+    else if (functionName) color = 'text-violet-300';
+
+    if (!color) continue;
+    nodes.push(code.slice(position, index));
+    nodes.push(
+      <span key={index} className={color}>
+        {text}
+      </span>
+    );
+    position = index + text.length;
+  }
+
+  nodes.push(code.slice(position));
+  return nodes;
+}
+
+export default function CodeSnippet({
+  title,
+  language,
+  code,
+}: CodeSnippetData) {
+  return (
+    <figure className='mt-5 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950'>
+      <figcaption className='flex items-center justify-between gap-4 border-b border-neutral-800 px-4 py-2.5 text-xs'>
+        <span className='min-w-0 truncate font-mono text-neutral-300'>
+          {title}
+        </span>
+        <span className='shrink-0 text-neutral-500'>
+          {languageLabels[language]}
+        </span>
+      </figcaption>
+      <pre
+        tabIndex={0}
+        aria-label={`${title} code`}
+        className='overflow-x-auto p-4 font-mono text-[13px] leading-6 text-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-neutral-500'
+      >
+        <code>{highlight(code, language)}</code>
+      </pre>
+    </figure>
+  );
+}
