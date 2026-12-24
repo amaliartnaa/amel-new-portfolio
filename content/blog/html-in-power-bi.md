@@ -58,7 +58,7 @@ And why did I just go along with my mentor's suggestion without asking more? I s
 
 Looking back, HTML was not the whole problem. Putting everything in one place was, and so was starting before I had compared my options.
 
-Still, at least I learned something new from it: Power BI can actually use HTML. I would not have known that if I had never tried.
+Still, at least I learned something new from it: Power BI can actually use HTML.
 
 So next time, I want to stay just as excited, but look around a little longer before I build.
 
