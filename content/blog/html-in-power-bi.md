@@ -26,7 +26,9 @@ In Power BI, you can make a chart or a card in two ways.
 
 With HTML, you decide the colors, the corners, and the spacing yourself. It is easy to see why people like it.
 
-I did not start small, though. I built the whole dashboard that way, in one piece.
+I liked it too. The first time I made something with HTML, I was amazed by how it looked. So I did not start small. I built the whole dashboard that way, in one piece.
+
+What I did not see yet was how hard it would be behind that nice look.
 
 ## Where it got tiring
 
