@@ -85,9 +85,9 @@ export default function NotesArchive({
             tabIndex={activeCategory === category ? 0 : -1}
             onClick={() => setActiveCategory(category)}
             onKeyDown={(event) => handleTabKeyDown(event, index)}
-            className={`rounded-full border px-4 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9bb94] focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+            className={`rounded-full border px-4 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
               activeCategory === category
-                ? 'border-[#c9bb94] bg-[#c9bb94] text-black'
+                ? 'border-neutral-300 bg-neutral-300 text-black'
                 : 'border-neutral-800 bg-neutral-900/60 text-neutral-400 hover:border-neutral-600 hover:text-white'
             }`}
           >
@@ -100,7 +100,7 @@ export default function NotesArchive({
         id={`${tabId}-panel`}
         aria-labelledby={`${tabId}-tab-${categories.indexOf(activeCategory)}`}
         tabIndex={0}
-        className='focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9bb94]'
+        className='focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300'
       >
         <div className='flex flex-wrap items-center justify-between gap-3'>
           <h2 id='latest-notes' className='text-base font-medium tracking-wide'>
@@ -130,10 +130,10 @@ export default function NotesArchive({
                         {dateFormat.format(new Date(note.publishedAt))}
                       </time>
                     )}
-                    <p className='mt-3 text-xs tracking-wide text-[#c9bb94]'>
+                    <p className='mt-3 text-xs tracking-wide text-neutral-300'>
                       {note.categories.join(' · ')}
                     </p>
-                    <h3 className='mt-2 font-serif text-2xl font-normal leading-snug text-neutral-100 transition-colors group-hover:text-[#e5d8ab] sm:text-3xl'>
+                    <h3 className='mt-2 font-serif text-2xl font-normal leading-snug text-neutral-100 transition-colors group-hover:text-neutral-300 sm:text-3xl'>
                       {note.title}
                     </h3>
                     {note.excerpt && (
@@ -173,7 +173,7 @@ export default function NotesArchive({
               <PenLine
                 size={26}
                 strokeWidth={1.25}
-                className='text-[#c9bb94]'
+                className='text-neutral-300'
                 aria-hidden='true'
               />
               <h3 className='mt-6 font-serif text-3xl font-normal leading-tight sm:text-4xl'>

@@ -3,23 +3,53 @@
 import { motion } from 'framer-motion';
 import React, { useEffect, useRef, useState } from 'react';
 import { BiLogoTypescript } from 'react-icons/bi';
-import { FaRegHandPointDown } from 'react-icons/fa';
+import { FaDatabase, FaRegHandPointDown } from 'react-icons/fa';
 import { RiReactjsFill } from 'react-icons/ri';
 import { SiExpress, SiGo, SiNextdotjs, SiTailwindcss } from 'react-icons/si';
 import { TbBrandPrisma } from 'react-icons/tb';
 
 import AboutAvatar from '@/components/AboutAvatar';
+import {
+  PowerAppsIcon,
+  PowerAutomateIcon,
+  PowerBiIcon,
+  SharePointIcon,
+} from '@/components/MicrosoftIcons';
 import PythonIcon from '@/components/PythonIcon';
 
-const skills = [
-  { name: 'Next.js', Icon: SiNextdotjs, color: 'text-neutral-200' },
-  { name: 'TypeScript', Icon: BiLogoTypescript, color: 'text-blue-400' },
-  { name: 'React', Icon: RiReactjsFill, color: 'text-sky-300' },
-  { name: 'Tailwind CSS', Icon: SiTailwindcss, color: 'text-cyan-300' },
-  { name: 'Express', Icon: SiExpress, color: 'text-neutral-300' },
-  { name: 'Prisma', Icon: TbBrandPrisma, color: 'text-teal-300' },
-  { name: 'Go', Icon: SiGo, color: 'text-cyan-400' },
-  { name: 'Python', Icon: PythonIcon, color: 'text-blue-400' },
+const skillGroups = [
+  {
+    category: 'Software Engineering',
+    skills: [
+      { name: 'Next.js', Icon: SiNextdotjs, color: 'text-neutral-200' },
+      { name: 'TypeScript', Icon: BiLogoTypescript, color: 'text-blue-400' },
+      { name: 'React', Icon: RiReactjsFill, color: 'text-sky-300' },
+      { name: 'Tailwind CSS', Icon: SiTailwindcss, color: 'text-cyan-300' },
+      { name: 'Express', Icon: SiExpress, color: 'text-neutral-300' },
+      { name: 'Prisma', Icon: TbBrandPrisma, color: 'text-teal-300' },
+      { name: 'Go', Icon: SiGo, color: 'text-cyan-400' },
+    ],
+  },
+  {
+    category: 'Data Science & Analytics',
+    skills: [
+      { name: 'Python', Icon: PythonIcon, color: 'text-blue-400' },
+      { name: 'SQL', Icon: FaDatabase, color: 'text-sky-400' },
+      { name: 'Power BI', Icon: PowerBiIcon, color: '' },
+    ],
+  },
+  {
+    category: 'Business Apps & Automation',
+    skills: [
+      { name: 'Power Apps', Icon: PowerAppsIcon, color: '' },
+      {
+        name: 'Power Automate',
+        Icon: PowerAutomateIcon,
+        color: '',
+      },
+      { name: 'SharePoint', Icon: SharePointIcon, color: '' },
+    ],
+  },
 ];
 
 export default function About() {
@@ -98,39 +128,50 @@ export default function About() {
               </p>
             </motion.div>
           </div>
-          <motion.ul
-            aria-label='Technical skills'
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className='grid w-full max-w-3xl grid-cols-3 gap-2 sm:gap-3 lg:col-span-2 lg:row-start-2 lg:grid-cols-4'
+            className='w-full max-w-3xl space-y-8 lg:col-span-2 lg:row-start-2'
           >
-            {skills.map(({ name, Icon, color }) => (
-              <li
-                key={name}
-                className='group flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/40 px-1 py-3 text-center transition-colors duration-200 hover:border-[#c9bb94]/50 hover:bg-neutral-900/80 sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:py-4 sm:text-left'
-              >
-                <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-800 bg-black/40'>
-                  <Icon
-                    size={28}
-                    aria-hidden='true'
-                    className={`h-7 w-7 ${color}`}
-                  />
-                </span>
-                <span className='min-w-0 text-xs font-medium leading-snug text-neutral-300 transition-colors group-hover:text-white sm:text-sm'>
-                  {name === 'TypeScript' ? (
-                    <>
-                      Type
-                      <wbr />
-                      Script
-                    </>
-                  ) : (
-                    name
-                  )}
-                </span>
-              </li>
+            {skillGroups.map(({ category, skills }) => (
+              <div key={category} className='space-y-3'>
+                <h2 className='text-sm font-semibold text-neutral-200'>
+                  {category}
+                </h2>
+                <ul
+                  aria-label={category}
+                  className='grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-4'
+                >
+                  {skills.map(({ name, Icon, color }) => (
+                    <li
+                      key={name}
+                      className='group flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/40 px-1 py-3 text-center transition-colors duration-200 hover:border-neutral-600 hover:bg-neutral-900/80 sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:py-4 sm:text-left'
+                    >
+                      <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-800 bg-black/40'>
+                        <Icon
+                          size={28}
+                          aria-hidden='true'
+                          className={`h-7 w-7 ${color}`}
+                        />
+                      </span>
+                      <span className='min-w-0 text-xs font-medium leading-snug text-neutral-300 transition-colors group-hover:text-white sm:text-sm'>
+                        {name === 'TypeScript' ? (
+                          <>
+                            Type
+                            <wbr />
+                            Script
+                          </>
+                        ) : (
+                          name
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </motion.ul>
+          </motion.div>
           <div className='lg:col-start-2 lg:row-start-1'>
             <AboutAvatar />
           </div>

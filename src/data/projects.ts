@@ -3,11 +3,13 @@ export type PersonalProject = {
   name: string;
   description: string;
   tech: string[];
-  repository: string;
+  repository?: string;
   isPrivate: boolean;
   website?: string;
   image: string;
   imageAlt: string;
+  imageSize?: { width: number; height: number };
+  imageCaption?: string;
 };
 
 type InternshipProject = {
@@ -39,6 +41,20 @@ export const internshipProjects: InternshipProject[] = [
 ];
 
 export const personalProjects: PersonalProject[] = [
+  {
+    slug: 'mining-operations',
+    name: 'Mining Operations Dashboard',
+    description:
+      'A five-page Power BI report built as part of the Data Analyst for Mining Industry training at Institut Teknologi Bandung (ITB). It follows one week of mining activity, from daily production to individual haul cycles. It compares excavator productivity, breaks down cycle time, and shows where equipment hours are lost to delay, standby, and downtime.',
+    tech: ['Power BI', 'SQL Server', 'T-SQL', 'DAX'],
+    isPrivate: true,
+    image: '/images/projects/mining-operations.png',
+    imageAlt:
+      'Mining Operations dashboard overview with production KPIs, daily tonnage, excavator ranking, cycle time, equipment time usage, and a delay Pareto chart',
+    imageSize: { width: 1944, height: 1094 },
+    imageCaption:
+      'The Overview page, exported from Power BI Desktop with no filters applied.',
+  },
   {
     slug: 'antara-halaman',
     name: 'Antara Halaman',

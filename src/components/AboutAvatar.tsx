@@ -49,7 +49,7 @@ export default function AboutAvatar() {
           aria-label={
             paused ? 'Play character animation' : 'Pause character animation'
           }
-          className='rounded-full border border-neutral-800 p-2 text-neutral-400 transition-colors hover:border-neutral-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9bb94] motion-reduce:hidden'
+          className='rounded-full border border-neutral-800 p-2 text-neutral-400 transition-colors hover:border-neutral-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300 motion-reduce:hidden'
         >
           {paused ? (
             <Play size={12} aria-hidden='true' />
