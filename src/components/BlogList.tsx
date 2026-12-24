@@ -1,5 +1,6 @@
 'use client';
 
+import { Clock, Eye } from 'lucide-react';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 
@@ -78,13 +79,19 @@ export default function BlogList({ posts }: { posts: BlogPostSummary[] }) {
               </span>
               <h2 className='mt-4 text-xl font-semibold'>{post.title}</h2>
               <p className='mt-3 leading-7 text-neutral-400'>{post.summary}</p>
-              <p className='mt-auto pt-5 text-sm text-neutral-500'>
-                <time dateTime={post.date}>{formatDate(post.date)}</time> ·{' '}
-                {post.readingMinutes} min read
-                {views[post.slug] !== undefined &&
-                  ` · ${views[post.slug].toLocaleString('en-US')} ${
-                    views[post.slug] === 1 ? 'view' : 'views'
-                  }`}
+              <p className='mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5 text-sm text-neutral-500'>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                <span className='inline-flex items-center gap-1.5'>
+                  <Clock size={15} aria-hidden='true' />
+                  {post.readingMinutes} min read
+                </span>
+                {views[post.slug] !== undefined && (
+                  <span className='inline-flex items-center gap-1.5'>
+                    <Eye size={15} aria-hidden='true' />
+                    {views[post.slug].toLocaleString('en-US')}{' '}
+                    {views[post.slug] === 1 ? 'view' : 'views'}
+                  </span>
+                )}
               </p>
             </Link>
           </li>
