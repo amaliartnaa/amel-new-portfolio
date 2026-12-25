@@ -95,7 +95,7 @@ export default function Home() {
       </motion.div>
       <motion.div
         style={reduceMotion ? undefined : { opacity, y }}
-        className='pt-12'
+        className='pt-12 text-center'
       >
         <motion.a
           href='#selected-projects'
@@ -108,10 +108,10 @@ export default function Home() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1, ease: 'easeOut' }}
-          className='inline-flex flex-wrap items-baseline gap-x-5 rounded text-neutral-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
+          className='inline-flex flex-col items-center gap-2 rounded text-neutral-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
         >
           <span
-            className={`${signatureFont.className} text-5xl text-white md:text-6xl`}
+            className={`${signatureFont.className} text-7xl text-white md:text-8xl`}
           >
             Follow the stars
           </span>
