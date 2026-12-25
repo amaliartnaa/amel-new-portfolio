@@ -1,3 +1,4 @@
+import { miningOperationsConcepts } from '@/data/mining-operations-concepts';
 import { miningOperationsProcess } from '@/data/mining-operations-process';
 
 export type StoryImage = {
@@ -22,6 +23,16 @@ export type ProcessStep = StorySection & {
   result?: string;
 };
 
+export type StoryConcepts = {
+  title: string;
+  description: string;
+  topics: (StorySection & {
+    image: StoryImage;
+    terms: { term: string; meaning: string }[];
+    note?: string;
+  })[];
+};
+
 export type ProjectStory = {
   slug: string;
   intro: string;
@@ -39,6 +50,7 @@ export type ProjectStory = {
     description: string;
     steps: StorySection[];
   };
+  concepts?: StoryConcepts;
   process: ProcessStep[];
   decisions: StorySection[];
   gallery: StoryImage[];
@@ -59,10 +71,11 @@ export const projectStories: ProjectStory[] = [
     galleryTitle: 'Inside the report',
     takeawaysTitle: 'What the week of data shows',
     overview: [
-      'This project started with a simple goal: I am deepening my skills in SQL and Power BI, and I learn best by building something from start to finish. The Data Analyst for Mining Industry training at Institut Teknologi Bandung (ITB), held on 19–20 December 2026, gave me the right place to do that.',
+      'This project started with a simple goal: I am deepening my skills in SQL and Power BI, and I learn best by building something from start to finish. The Data Analyst for Mining Industry training at Institut Teknologi Bandung (ITB), held on 19–20 December 2026, gave me the right place to do that. I joined the program for two reasons: I am interested in data, and I would also like to build a career in the mining industry.',
       'The data covers seven days of mining activity, from 7 to 13 June 2025. In that one week, 16 excavators and 84 trucks completed 8,180 trips and moved about 760,000 tonnes of material.',
       'With that much going on, I kept coming back to three questions. How much was produced? Which equipment produced it? And where did the time go? Every page of the report helps answer one of them, using the same filters for period, shift, area, equipment, and material.',
     ],
+    concepts: miningOperationsConcepts,
     process: miningOperationsProcess,
     decisions: [
       {

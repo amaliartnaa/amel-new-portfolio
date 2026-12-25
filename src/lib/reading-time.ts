@@ -17,6 +17,16 @@ export function getReadingMinutes(story: ProjectStory) {
       title,
       body,
     ]),
+    story.concepts?.description,
+    ...(story.concepts?.topics ?? []).flatMap(
+      ({ title, body, image, terms, note }) => [
+        title,
+        body,
+        image.caption,
+        ...terms.flatMap(({ term, meaning }) => [term, meaning]),
+        note,
+      ]
+    ),
     ...story.process.flatMap(({ title, body, images, result, snippets }) => [
       title,
       body,
