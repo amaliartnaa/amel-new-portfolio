@@ -63,8 +63,8 @@ export const personalProjects: PersonalProject[] = [
     tech: [
       'Next.js',
       'TypeScript',
-      'Tailwind CSS',
       'Go',
+      'Tailwind CSS',
       'GORM',
       'SQLite',
       'PostgreSQL',
