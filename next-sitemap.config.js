@@ -5,7 +5,7 @@
 module.exports = {
   siteUrl: 'https://amaliaratna.vercel.app',
   generateRobotsTxt: true,
-  exclude: ['/404', '/api/*'],
+  exclude: ['/404', '/api/*', '/share/*'],
   robotsTxtOptions: {
     policies: [{ userAgent: '*', allow: '/' }],
   },

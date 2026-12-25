@@ -25,11 +25,17 @@ export const metadata: Metadata = {
     siteName: siteConfig.title,
     type: 'website',
     locale: 'en_US',
+    images: [
+      {
+        url: '/share/home.png',
+        width: 1200,
+        height: 630,
+        alt: `I'm Amel. ${siteConfig.intro}`,
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
-    title: siteConfig.title,
-    description: siteConfig.description,
+    card: 'summary_large_image',
   },
 };
 

@@ -1,6 +1,8 @@
 import * as React from 'react';
 
 import ConstellationTransition from '@/components/ConstellationTransition';
+import Contact from '@/components/Contact';
+import Footer from '@/components/Footer';
 import Home from '@/components/Home';
 import Navbar from '@/components/Navbar';
 import SelectedProjects from '@/components/SelectedProjects';
@@ -15,7 +17,9 @@ export default function HomePage() {
         <Home />
         <ConstellationTransition />
         <SelectedProjects />
+        <Contact />
       </main>
+      <Footer />
     </>
   );
 }
