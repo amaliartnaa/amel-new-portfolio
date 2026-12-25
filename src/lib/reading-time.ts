@@ -17,10 +17,10 @@ export function getReadingMinutes(story: ProjectStory) {
       title,
       body,
     ]),
-    ...story.process.flatMap(({ title, body, image, result, snippets }) => [
+    ...story.process.flatMap(({ title, body, images, result, snippets }) => [
       title,
       body,
-      image?.caption,
+      ...(images ?? []).map(({ caption }) => caption),
       result,
       ...(snippets ?? []).map(({ code }) => code),
     ]),

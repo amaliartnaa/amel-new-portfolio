@@ -17,7 +17,7 @@ export type CodeSnippetData = {
 };
 
 export type ProcessStep = StorySection & {
-  image?: StoryImage;
+  images?: StoryImage[];
   snippets?: CodeSnippetData[];
   result?: string;
 };

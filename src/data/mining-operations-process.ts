@@ -2,35 +2,49 @@ import type { ProcessStep } from '@/data/project-stories';
 
 // Code comes from the project's SQL Server views and Power BI model.
 // Some snippets are trimmed or reformatted, and the server address is hidden.
-// The Docker command is rebuilt from the settings of the running container.
+// The Docker setup follows the original setup scripts, written here as plain commands.
 export const miningOperationsProcess: ProcessStep[] = [
   {
     title: 'Run SQL Server on a MacBook',
-    body: 'First, a small problem: I use a MacBook, and SQL Server does not install directly on macOS. So I ran it in Docker instead. Think of a container as a small, separate box that already has everything SQL Server needs. The image is built for Intel processors while my Mac has an Apple chip, so Docker has to translate it, which is what the platform option is for. The volume keeps the database safe even if I remove the container.',
-    image: {
-      src: '/images/projects/stories/mining-docker-setup.svg',
-      alt: 'One MacBook running SQL Server 2022 Express in Docker and Power BI Desktop in a Windows virtual machine, connected through port 1433',
-      caption:
-        'Everything runs on one laptop. SQL Server and Power BI just live in two separate places.',
-      width: 800,
-      height: 430,
-    },
+    body: 'The training guide installs SQL Server inside Windows, so I tried that first in my VMware virtual machine. It failed. My MacBook has an Apple chip, so the virtual machine runs Windows for ARM, while SQL Server 2022 only supports x64 processors. The way around it was Docker. Think of a container as a small, separate box that already has everything SQL Server needs. The platform option tells Docker to run the x64 version on my Mac, and the volume keeps the database safe even if the container is removed.',
+    images: [
+      {
+        src: '/images/projects/stories/mining-docker-setup.svg',
+        alt: 'One MacBook running SQL Server 2022 Express in Docker and Power BI Desktop in a Windows virtual machine, connected through port 1433',
+        caption:
+          'Everything runs on one laptop. SQL Server and Power BI just live in two separate places.',
+        width: 800,
+        height: 430,
+      },
+      {
+        src: '/images/projects/stories/mining-docker-container.jpg',
+        alt: 'Docker Desktop showing the running mining-sqlexpress container, its mssql/server:2022-latest image, and port 1433',
+        caption:
+          'The container in Docker Desktop. The green dot means it is running, and the AMD64 label marks an image made for x64 processors.',
+        width: 1568,
+        height: 500,
+      },
+    ],
     snippets: [
       {
         title: 'Start SQL Server in Docker',
         language: 'bash',
-        code: `docker run -d \\
+        code: `# sql.env
+ACCEPT_EULA=Y
+MSSQL_PID=Express
+MSSQL_MEMORY_LIMIT_MB=2048
+MSSQL_SA_PASSWORD=<your-password>
+
+# Terminal
+docker run --platform linux/amd64 \\
   --name mining-sqlexpress \\
-  --platform linux/amd64 \\
+  --env-file sql.env \\
+  --memory 4g \\
   --restart unless-stopped \\
-  -e "ACCEPT_EULA=Y" \\
-  -e "MSSQL_PID=Express" \\
-  -e "MSSQL_MEMORY_LIMIT_MB=2048" \\
-  -e "MSSQL_SA_PASSWORD=<your-password>" \\
   -p 127.0.0.1:1433:1433 \\
   -p <mac-address>:1433:1433 \\
   -v mining-sqlexpress-data:/var/opt/mssql \\
-  mcr.microsoft.com/mssql/server:2022-latest`,
+  -d mcr.microsoft.com/mssql/server:2022-latest`,
       },
       {
         title: 'Copy the backup into the container',
@@ -41,15 +55,18 @@ docker cp MiningTrainingDB.bak mining-sqlexpress:/var/opt/mssql/backup/`,
       {
         title: 'Restore the database',
         language: 'sql',
-        code: `-- Shows the logical file names to use below
+        code: `-- Lists the logical file names inside the backup
 RESTORE FILELISTONLY
-FROM DISK = '/var/opt/mssql/backup/MiningTrainingDB.bak';
+FROM DISK = N'/var/opt/mssql/backup/MiningTrainingDB.bak';
 
-RESTORE DATABASE MiningTrainingDB
-FROM DISK = '/var/opt/mssql/backup/MiningTrainingDB.bak'
+RESTORE DATABASE [MiningTrainingDB]
+FROM DISK = N'/var/opt/mssql/backup/MiningTrainingDB.bak'
 WITH
-    MOVE '<data-file>' TO '/var/opt/mssql/data/MiningTrainingDB.mdf',
-    MOVE '<log-file>' TO '/var/opt/mssql/data/MiningTrainingDB_log.ldf';`,
+    MOVE N'MiningTrainingDB'
+        TO N'/var/opt/mssql/data/MiningTrainingDB.mdf',
+    MOVE N'MiningTrainingDB_log'
+        TO N'/var/opt/mssql/data/MiningTrainingDB_log.ldf',
+    RECOVERY;`,
       },
     ],
     result:
@@ -57,16 +74,20 @@ WITH
   },
   {
     title: 'Connect Power BI to the container',
-    body: 'Power BI Desktop only runs on Windows, so I use it inside a Windows virtual machine in VMware. This part can be confusing, because “localhost” inside Windows means Windows itself, not my Mac. Power BI needs the address of the Mac on the VMware network, followed by port 1433. From there, I choose Get data, then SQL Server, enter the server and database, pick Import, and sign in with a SQL Server login.',
+    body: 'SSMS and Power BI stayed in the Windows virtual machine, so they had to reach a database that now lives on the Mac. This part can be confusing, because “localhost” inside Windows means Windows itself. Instead, both use the address of the Mac on the private VMware network, followed by port 1433. The sign-in is different from the guide too: SQL Server Authentication instead of Windows Authentication. Power BI then imports the data into the report.',
     snippets: [
       {
         title: 'The connection in Power Query',
         language: 'm',
-        code: `Sql.Database("<mac-address>,1433", "MiningTrainingDB")`,
+        code: `Sql.Database(
+    "<mac-address>,1433",
+    "MiningTrainingDB",
+    [CreateNavigationProperties = false]
+)`,
       },
     ],
     result:
-      'Power BI in Windows can read the database that runs in Docker on the Mac.',
+      'SSMS and Power BI in Windows both read the database that runs in Docker on the Mac.',
   },
   {
     title: 'Get to know the source tables',
