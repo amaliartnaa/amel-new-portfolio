@@ -48,6 +48,9 @@ export default {
         twinkle: {
           '50%': { opacity: '0.2', transform: 'translateY(-2px)' },
         },
+        'plane-float': {
+          '50%': { transform: 'translate(6px, -10px)' },
+        },
         'shooting-star': {
           '0%': {
             opacity: '0',
@@ -69,6 +72,7 @@ export default {
       },
       animation: {
         twinkle: 'twinkle 3s ease-in-out infinite',
+        'plane-float': 'plane-float 5s ease-in-out infinite',
         'shooting-star': 'shooting-star 30s linear infinite',
       },
       borderRadius: {
