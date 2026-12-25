@@ -6,6 +6,7 @@ export const blogConfig = {
 
 export const blogCategories = [
   'Learning',
+  'Thoughts',
   'Tips',
   'Life',
   'Activities',

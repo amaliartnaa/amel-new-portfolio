@@ -61,7 +61,7 @@ Each personal project has a prerendered **Behind the Project** page at `/project
 Notes are Markdown files in `content/blog/`. The file name becomes the address: `content/blog/my-first-note.md` opens at `/blog/my-first-note/`. Use lowercase letters, numbers, and hyphens.
 
 1. Copy `content/blog/_template.md` and rename it.
-2. Fill in `title`, `date`, `category`, and `summary`. The category must be Learning, Tips, Life, or Activities. The build stops with a clear message if one is missing.
+2. Fill in `title`, `date`, `category`, and `summary`. The category must be Learning, Thoughts, Tips, Life, or Activities. The build stops with a clear message if one is missing.
 3. Put images in `public/images/blog/`.
 4. Keep `draft: true` while writing. Drafts appear only in local development. Remove the line to publish with the next deployment.
 
