@@ -7,7 +7,7 @@ import { FaGithub } from 'react-icons/fa';
 
 import { getReadingMinutes } from '@/lib/reading-time';
 
-import { projectStories } from '@/data/project-stories';
+import { type StoryImage, projectStories } from '@/data/project-stories';
 import { type PersonalProject, personalProjects } from '@/data/projects';
 
 import CodeSnippet from '@/components/CodeSnippet';
@@ -75,15 +75,40 @@ const sections = [
   { id: 'learnings', label: 'Looking back' },
 ];
 
+function StepFigure({ image }: { image: StoryImage }) {
+  return (
+    <figure className='mt-5 max-w-2xl'>
+      <a
+        href={image.src}
+        target='_blank'
+        rel='noopener noreferrer'
+        aria-label={`Open full image: ${image.alt}`}
+        className='block overflow-hidden rounded-xl border border-neutral-800 transition-colors hover:border-neutral-500'
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          sizes='(min-width: 768px) 672px, 100vw'
+          className='h-auto w-full'
+        />
+      </a>
+      <figcaption className='mt-3 text-sm leading-7 text-neutral-500'>
+        {image.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function ProjectStoryPage({ params }: PageProps) {
   const { project, story } = getProject(params.slug);
-  const navigationSections = story.requestFlow
-    ? [
-        sections[0],
-        { id: 'backend-ai', label: 'Backend & AI' },
-        ...sections.slice(1),
-      ]
-    : sections;
+  const navigationSections = [
+    sections[0],
+    ...(story.requestFlow ? [{ id: 'backend-ai', label: 'Backend & AI' }] : []),
+    ...(story.concepts ? [{ id: 'terms', label: 'Mining terms' }] : []),
+    ...sections.slice(1),
+  ];
   const nextProject = personalProjects.find(
     (item) => item.slug !== project.slug
   );
@@ -247,6 +272,51 @@ export default function ProjectStoryPage({ params }: PageProps) {
                 </section>
               )}
 
+              {story.concepts && (
+                <section id='terms' className='scroll-mt-28'>
+                  <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                    Mining basics · From the training
+                  </p>
+                  <h2 className='mt-3 text-3xl font-semibold'>
+                    {story.concepts.title}
+                  </h2>
+                  <p className='mt-6 max-w-4xl leading-8 text-neutral-400'>
+                    {story.concepts.description}
+                  </p>
+                  <div className='mt-10 space-y-14'>
+                    {story.concepts.topics.map((topic) => (
+                      <div key={topic.title}>
+                        <h3 className='text-lg font-semibold'>{topic.title}</h3>
+                        <p className='mt-3 max-w-4xl leading-8 text-neutral-400'>
+                          {topic.body}
+                        </p>
+                        <StepFigure image={topic.image} />
+                        <dl className='mt-6 grid max-w-4xl gap-x-10 gap-y-5 sm:grid-cols-2'>
+                          {topic.terms.map(({ term, meaning }) => (
+                            <div
+                              key={term}
+                              className='border-t border-neutral-800 pt-4'
+                            >
+                              <dt className='text-sm font-semibold text-neutral-200'>
+                                {term}
+                              </dt>
+                              <dd className='mt-1 text-sm leading-7 text-neutral-400'>
+                                {meaning}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                        {topic.note && (
+                          <p className='mt-6 max-w-4xl border-l-2 border-neutral-600 pl-4 text-sm leading-7 text-neutral-300'>
+                            {topic.note}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               <section id='process' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
                   02 · Building it
@@ -271,27 +341,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                         {step.body}
                       </p>
                       {step.images?.map((image) => (
-                        <figure key={image.src} className='mt-5 max-w-2xl'>
-                          <a
-                            href={image.src}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            aria-label={`Open full image: ${image.alt}`}
-                            className='block overflow-hidden rounded-xl border border-neutral-800 transition-colors hover:border-neutral-500'
-                          >
-                            <Image
-                              src={image.src}
-                              alt={image.alt}
-                              width={image.width}
-                              height={image.height}
-                              sizes='(min-width: 768px) 672px, 100vw'
-                              className='h-auto w-full'
-                            />
-                          </a>
-                          <figcaption className='mt-3 text-sm leading-7 text-neutral-500'>
-                            {image.caption}
-                          </figcaption>
-                        </figure>
+                        <StepFigure key={image.src} image={image} />
                       ))}
                       {step.snippets?.map((snippet) => (
                         <CodeSnippet key={snippet.title} {...snippet} />
