@@ -10,6 +10,7 @@ import Link from 'next/link';
 import React, { useRef } from 'react';
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 
+import EmailLink from '@/components/EmailLink';
 import { Button } from '@/components/ui/button';
 
 import { siteConfig } from '@/constant/config';
@@ -87,9 +88,9 @@ export default function Home() {
           >
             <FaLinkedin size={25} className='text-white cursor-pointer' />
           </Link>
-          <a aria-label='Email' href='mailto:amaliaratna41@gmail.com'>
+          <EmailLink aria-label='Email'>
             <FaEnvelope size={25} className='text-white cursor-pointer' />
-          </a>
+          </EmailLink>
         </motion.div>
       </motion.div>
       <motion.div

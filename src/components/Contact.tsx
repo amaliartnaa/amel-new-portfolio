@@ -1,5 +1,7 @@
 import React from 'react';
 
+import CopyEmail from '@/components/CopyEmail';
+import EmailLink from '@/components/EmailLink';
 import { Button } from '@/components/ui/button';
 
 import { signatureFont } from '@/constant/fonts';
@@ -21,8 +23,9 @@ export default function Contact() {
         from you.
       </p>
       <Button asChild size='lg' className='mt-8'>
-        <a href='mailto:amaliaratna41@gmail.com'>Send me an email</a>
+        <EmailLink>Send me an email</EmailLink>
       </Button>
+      <CopyEmail />
     </section>
   );
 }
