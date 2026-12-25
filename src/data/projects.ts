@@ -59,7 +59,7 @@ export const personalProjects: PersonalProject[] = [
     slug: 'antara-halaman',
     name: 'Antara Halaman',
     description:
-      'A personal reading journal with a night-garden theme. Organize novels by genre, track reading progress, and explore book details in an interactive reader. A Gemini-powered reading companion supports book discussions, mood-based recommendations, and summaries.',
+      'A personal reading journal where I keep track of the novels I read and chat about them with an AI companion. Books are organized by genre, with reading progress and an interactive reader for the details. The companion, Teman Baca, uses Gemini to discuss books, suggest one that fits the mood, and write summaries. The backend is written in Go.',
     tech: [
       'Next.js',
       'TypeScript',
