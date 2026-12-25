@@ -270,21 +270,29 @@ export default function ProjectStoryPage({ params }: PageProps) {
                       <p className='mt-3 max-w-4xl leading-8 text-neutral-400'>
                         {step.body}
                       </p>
-                      {step.image && (
-                        <figure className='mt-5 max-w-2xl'>
-                          <Image
-                            src={step.image.src}
-                            alt={step.image.alt}
-                            width={step.image.width}
-                            height={step.image.height}
-                            sizes='(min-width: 768px) 672px, 100vw'
-                            className='h-auto w-full rounded-xl border border-neutral-800'
-                          />
+                      {step.images?.map((image) => (
+                        <figure key={image.src} className='mt-5 max-w-2xl'>
+                          <a
+                            href={image.src}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            aria-label={`Open full image: ${image.alt}`}
+                            className='block overflow-hidden rounded-xl border border-neutral-800 transition-colors hover:border-neutral-500'
+                          >
+                            <Image
+                              src={image.src}
+                              alt={image.alt}
+                              width={image.width}
+                              height={image.height}
+                              sizes='(min-width: 768px) 672px, 100vw'
+                              className='h-auto w-full'
+                            />
+                          </a>
                           <figcaption className='mt-3 text-sm leading-7 text-neutral-500'>
-                            {step.image.caption}
+                            {image.caption}
                           </figcaption>
                         </figure>
-                      )}
+                      ))}
                       {step.snippets?.map((snippet) => (
                         <CodeSnippet key={snippet.title} {...snippet} />
                       ))}
