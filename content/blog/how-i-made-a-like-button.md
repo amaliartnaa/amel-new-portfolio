@@ -2,6 +2,8 @@
 title: How I Made a Like Button for My Website
 date: 2026-12-25
 category: Learning
+tags: [Next.js, TypeScript, Redis]
+cover: /images/blog/cover-like-button.jpg
 summary: The like button on this website looks simple. Behind the small heart, there is a name tag, a guest list, and one polite little lie.
 ---
 

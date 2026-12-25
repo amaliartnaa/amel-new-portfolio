@@ -11,6 +11,10 @@ export type BlogPostSummary = {
   title: string;
   summary: string;
   category: BlogCategory;
+  /** Up to three short labels, such as Power BI. */
+  tags: string[];
+  /** Optional card image, as a path inside public. */
+  cover?: string;
   /** ISO date, such as 2027-01-15. */
   date: string;
   readingMinutes: number;
@@ -35,6 +39,21 @@ function readPost(fileName: string): BlogPost {
       ? value.trim()
       : fail(`add a ${field}`);
   };
+  const readTags = (): string[] => {
+    const value: unknown = data.tags ?? [];
+    return Array.isArray(value) &&
+      value.length <= 3 &&
+      value.every((tag) => typeof tag === 'string' && tag.trim())
+      ? value.map((tag: string) => tag.trim())
+      : fail('tags must be a list of up to three, such as [Power BI, HTML]');
+  };
+  const readCover = (): string | undefined => {
+    const value: unknown = data.cover;
+    if (value === undefined) return undefined;
+    return typeof value === 'string' && value.startsWith('/images/')
+      ? value
+      : fail('cover must be an image path, such as /images/blog/photo.jpg');
+  };
   const date = new Date(data.date ?? Number.NaN);
   if (Number.isNaN(date.getTime())) fail('add a date, such as 2027-01-15');
 
@@ -45,6 +64,8 @@ function readPost(fileName: string): BlogPost {
     category:
       blogCategories.find((item) => item === data.category) ??
       fail(`category must be one of ${blogCategories.join(', ')}`),
+    tags: readTags(),
+    cover: readCover(),
     date: date.toISOString().slice(0, 10),
     readingMinutes: countReadingMinutes(content),
     draft: data.draft === true,

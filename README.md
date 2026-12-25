@@ -61,8 +61,8 @@ Each personal project has a prerendered **Behind the Project** page at `/project
 Notes are Markdown files in `content/blog/`. The file name becomes the address: `content/blog/my-first-note.md` opens at `/blog/my-first-note/`. Use lowercase letters, numbers, and hyphens.
 
 1. Copy `content/blog/_template.md` and rename it.
-2. Fill in `title`, `date`, `category`, and `summary`. The category must be Learning, Thoughts, Tips, Life, or Activities. The build stops with a clear message if one is missing.
-3. Put images in `public/images/blog/`.
+2. Fill in `title`, `date`, `category`, and `summary`. The category must be Learning, Thoughts, Tips, Life, or Activities. Add up to three `tags`, such as `[Power BI, HTML]`. The build stops with a clear message if a required field is missing or a tag is not valid.
+3. Put images in `public/images/blog/`. For an image on the right side of the card, add its path as `cover`, such as `/images/blog/photo.jpg`. A portrait image, about twice as tall as it is wide, works best.
 4. Keep `draft: true` while writing. Drafts appear only in local development. Remove the line to publish with the next deployment.
 
 Edit the blog title, description, and categories in `src/constant/blog.ts`.

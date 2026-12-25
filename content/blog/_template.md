@@ -2,6 +2,7 @@
 title: Title of the note
 date: 2027-01-15
 category: Learning
+tags: [First tag, Second tag]
 summary: One or two sentences that appear on the card.
 draft: true
 ---

@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/format-date';
 import Footer from '@/components/Footer';
 import MarkdownContent from '@/components/MarkdownContent';
 import Navbar from '@/components/Navbar';
+import NoteTags from '@/components/NoteTags';
 import {
   LikePrompt,
   PageStatsBar,
@@ -72,6 +73,7 @@ export default function BlogPostPage({ params }: PageProps) {
             <p className='mt-6 text-lg leading-relaxed text-neutral-400 sm:text-xl'>
               {post.summary}
             </p>
+            <NoteTags tags={post.tags} />
             <PageStatsBar readingMinutes={post.readingMinutes} />
           </header>
           <div className='mt-12 max-w-4xl border-t border-neutral-800 pt-10'>
