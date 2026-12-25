@@ -5,17 +5,20 @@ const languageLabels: Record<string, string> = {
   dax: 'DAX',
   m: 'Power Query M',
   bash: 'Terminal',
+  ts: 'TypeScript',
 };
 
 const keywords = {
   sql: 'ALL AND APPLY AS BY CASE CREATE CROSS DATABASE DISK DISTINCT ELSE END EXEC FROM GROUP IN IS MOVE NOT NULL OR ORDER OVER RECOVERY RESTORE SELECT THEN TO VALUES VIEW WHEN WHERE WITH WITHIN',
   dax: 'IN NOT RETURN VAR',
+  ts: 'await catch const else if let return try',
   m: 'and each else if in let null or then type',
 };
 
 const keywordSets: Record<string, Set<string> | undefined> = {
   sql: new Set(keywords.sql.split(' ')),
   dax: new Set(keywords.dax.split(' ')),
+  ts: new Set(keywords.ts.split(' ')),
   m: new Set(keywords.m.split(' ')),
 };
 
@@ -61,7 +64,7 @@ export default function CodeSnippet({
   code,
 }: {
   title?: string;
-  /** SQL, DAX, and M are highlighted. Other languages show as plain text. */
+  /** SQL, DAX, M, and TypeScript are highlighted. Other languages show as plain text. */
   language: string;
   code: string;
 }) {
