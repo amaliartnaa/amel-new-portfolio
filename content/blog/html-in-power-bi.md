@@ -2,6 +2,8 @@
 title: I Tried HTML in Power BI, Then Went Back to Native Visuals
 date: 2026-12-24
 category: Learning
+tags: [Power BI, HTML, Dashboard]
+cover: /images/blog/cover-html-in-power-bi.jpg
 summary: I once built a whole dashboard with code, because I thought it was the best way. Then I had to edit it.
 ---
 

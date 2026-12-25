@@ -2,6 +2,8 @@
 title: Vibe Coding Is Fun, Until Something Breaks
 date: 2026-12-01
 category: Thoughts
+tags: [Vibe Coding, AI, Coding]
+cover: /images/blog/cover-vibe-coding.jpg
 summary: AI can write the code for you now. I use it too, and I still think the basics are worth learning.
 ---
 
