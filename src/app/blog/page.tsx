@@ -21,6 +21,14 @@ export const metadata: Metadata = {
     description: blogConfig.description,
     url,
     type: 'website',
+    images: [
+      {
+        url: '/share/blog.png',
+        width: 1200,
+        height: 630,
+        alt: blogConfig.title,
+      },
+    ],
   },
 };
 

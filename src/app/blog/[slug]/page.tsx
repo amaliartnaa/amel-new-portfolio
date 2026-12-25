@@ -41,6 +41,14 @@ export function generateMetadata({ params }: PageProps): Metadata {
       url,
       type: 'article',
       publishedTime: post.date,
+      images: [
+        {
+          url: `/share/note-${post.slug}.png`,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
     },
   };
 }

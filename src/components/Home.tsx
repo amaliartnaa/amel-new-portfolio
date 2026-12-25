@@ -6,14 +6,14 @@ import {
   useScroll,
   useTransform,
 } from 'framer-motion';
-import { Mrs_Saint_Delafield } from 'next/font/google';
 import Link from 'next/link';
 import React, { useRef } from 'react';
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 
 import { Button } from '@/components/ui/button';
 
-const script = Mrs_Saint_Delafield({ subsets: ['latin'], weight: '400' });
+import { siteConfig } from '@/constant/config';
+import { signatureFont } from '@/constant/fonts';
 
 export default function Home() {
   const ref = useRef<HTMLElement>(null);
@@ -41,10 +41,7 @@ export default function Home() {
           className='justify-between gap-4'
         >
           <h1 className='text-5xl md:text-7xl font-bold'>I'm Amel</h1>
-          <p className='mt-4 text-lg'>
-            I work across software development, with a growing focus on data
-            analytics.
-          </p>
+          <p className='mt-4 text-lg'>{siteConfig.intro}</p>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -113,7 +110,7 @@ export default function Home() {
           className='inline-flex flex-wrap items-baseline gap-x-5 rounded text-neutral-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
         >
           <span
-            className={`${script.className} text-5xl text-white md:text-6xl`}
+            className={`${signatureFont.className} text-5xl text-white md:text-6xl`}
           >
             Follow the stars
           </span>
