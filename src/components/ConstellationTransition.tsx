@@ -172,8 +172,8 @@ export default function ConstellationTransition() {
       const seconds = Math.min(0.05, (time - lastTime) / 1000);
       lastTime = time;
       const progress = getProgress();
-      const toCode = ramp(progress, 0.25, 0.5);
-      const toChart = ramp(progress, 0.6, 0.78);
+      const toCode = ramp(progress, 0.2, 0.5);
+      const toChart = ramp(progress, 0.66, 0.88);
 
       context.clearRect(0, 0, width, height);
       stars.forEach((star, index) => {
@@ -203,9 +203,9 @@ export default function ConstellationTransition() {
       context.lineWidth = 1;
       drawEdges(
         codeShape.edges,
-        ramp(progress, 0.42, 0.52) * (1 - ramp(progress, 0.6, 0.65))
+        ramp(progress, 0.4, 0.5) * (1 - ramp(progress, 0.66, 0.72))
       );
-      drawEdges(chartShape.edges, ramp(progress, 0.73, 0.8));
+      drawEdges(chartShape.edges, ramp(progress, 0.82, 0.9));
 
       stars.forEach((star, index) => {
         const twinkle = reduceMotion
@@ -286,7 +286,7 @@ export default function ConstellationTransition() {
     <div
       ref={sectionRef}
       aria-hidden='true'
-      className='relative h-[240vh] motion-reduce:h-[70vh]'
+      className='relative h-[165vh] motion-reduce:h-[70vh]'
     >
       <canvas
         ref={canvasRef}
