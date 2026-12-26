@@ -1,3 +1,4 @@
+import { foreCoffeeStory } from '@/data/fore-coffee-story';
 import { miningOperationsConcepts } from '@/data/mining-operations-concepts';
 import { miningOperationsProcess } from '@/data/mining-operations-process';
 import { packageDeliveryStory } from '@/data/package-delivery-story';
@@ -27,7 +28,10 @@ export type CodeSnippetData = {
     | 'yaml'
     | 'dockerfile'
     | 'dart'
-    | 'java';
+    | 'java'
+    | 'html'
+    | 'css'
+    | 'js';
   code: string;
 };
 
@@ -94,6 +98,7 @@ export const projectStories: ProjectStory[] = [
   todolistDevopsStory,
   sicatatStory,
   packageDeliveryStory,
+  foreCoffeeStory,
   {
     slug: 'mining-operations',
     intro:

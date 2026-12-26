@@ -11,6 +11,9 @@ const languageLabels: Record<string, string> = {
   dockerfile: 'Dockerfile',
   dart: 'Dart',
   java: 'Java',
+  html: 'HTML',
+  css: 'CSS',
+  js: 'JavaScript',
 };
 
 const keywords = {
@@ -21,6 +24,9 @@ const keywords = {
   yaml: 'env id if jobs name needs run steps',
   dart: 'async await bool catch class const else final get if null on return try',
   java: 'boolean break case class default double else false for if int new null private public return static switch true void while',
+  html: 'a button div form h6 img input label li nav p span strong ul',
+  css: 'media',
+  js: 'else function if return var',
   dockerfile: 'AS CMD COPY EXPOSE FROM RUN WORKDIR',
   m: 'and each else if in let null or then type',
 };
@@ -33,6 +39,9 @@ const keywordSets: Record<string, Set<string> | undefined> = {
   yaml: new Set(keywords.yaml.split(' ')),
   dart: new Set(keywords.dart.split(' ')),
   java: new Set(keywords.java.split(' ')),
+  html: new Set(keywords.html.split(' ')),
+  css: new Set(keywords.css.split(' ')),
+  js: new Set(keywords.js.split(' ')),
   dockerfile: new Set(keywords.dockerfile.split(' ')),
   m: new Set(keywords.m.split(' ')),
 };
