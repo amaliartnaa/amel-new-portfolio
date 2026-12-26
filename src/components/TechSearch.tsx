@@ -1,7 +1,7 @@
 'use client';
 
 import { Check, ChevronsUpDown, Search, X } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -44,6 +44,7 @@ export default function TechSearch({
   value,
   onChange,
 }: TechSearchProps) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const matches = options
@@ -53,7 +54,16 @@ export default function TechSearch({
 
   const handleOpenChange = (isOpen: boolean) => {
     setOpen(isOpen);
-    if (isOpen) setSearch('');
+    if (!isOpen) return;
+
+    setSearch('');
+    // On phones, make room for the list above the on-screen keyboard.
+    if (window.matchMedia('(max-width: 639px)').matches) {
+      triggerRef.current?.scrollIntoView({
+        behavior: 'instant',
+        block: 'start',
+      });
+    }
   };
 
   return (
@@ -61,6 +71,7 @@ export default function TechSearch({
       <Popover open={open} onOpenChange={handleOpenChange}>
         <PopoverTrigger asChild>
           <Button
+            ref={triggerRef}
             variant='outline'
             role='combobox'
             aria-expanded={open}
@@ -69,7 +80,7 @@ export default function TechSearch({
                 ? `Tool or skill: ${value}. Change it`
                 : 'Search projects by tool or skill'
             }
-            className='h-11 min-w-0 flex-1 justify-start rounded-xl border-neutral-800 bg-neutral-900 font-normal sm:w-72 sm:flex-none'
+            className='h-11 scroll-mt-20 min-w-0 flex-1 justify-start rounded-xl border-neutral-800 bg-neutral-900 font-normal sm:w-72 sm:flex-none'
           >
             <Search className='opacity-50' aria-hidden='true' />
             <span className={cn('truncate', !value && 'text-muted-foreground')}>
@@ -80,6 +91,9 @@ export default function TechSearch({
         </PopoverTrigger>
         <PopoverContent
           align='start'
+          side='bottom'
+          // The keyboard would otherwise push the list above the button.
+          avoidCollisions={false}
           className='w-[var(--radix-popover-trigger-width)] p-0'
         >
           <Command shouldFilter={false}>
@@ -88,7 +102,7 @@ export default function TechSearch({
               onValueChange={setSearch}
               placeholder='Try Power BI or Next.js'
             />
-            <CommandList>
+            <CommandList className='max-h-48 sm:max-h-72'>
               <CommandEmpty>No project uses that yet.</CommandEmpty>
               <CommandGroup>
                 {matches.map(({ name, count }) => (
