@@ -190,6 +190,22 @@ export const personalProjects: PersonalProject[] = [
       'The menu and a delivery summary, from running the program with sample data.',
   },
   {
+    slug: 'fore-coffee',
+    category: 'College',
+    name: 'Fore Coffee Landing Page',
+    description:
+      'A one-page website about Fore Coffee, made for the midterm evaluation of the Web Programming course at ITS. It is built with HTML, CSS, JavaScript, and Bootstrap, from the navigation bar to a contact form that checks what visitors type. This is a class exercise, not the official Fore Coffee website.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+    repository: 'https://github.com/amaliartnaa/uts-pweb',
+    isPrivate: false,
+    website: 'https://amaliartnaa.github.io/uts-pweb/',
+    image: '/images/projects/fore-coffee.png',
+    imageAlt:
+      'Fore Coffee landing page with the headline Grind The Essentials beside a cup of latte',
+    imageSize: { width: 1600, height: 900 },
+    imageCaption: 'The first thing visitors see on the page.',
+  },
+  {
     slug: 'sea-catering',
     name: 'SEA Catering',
     description:
