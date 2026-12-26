@@ -107,6 +107,32 @@ export const personalProjects: PersonalProject[] = [
       'Antara Halaman website homepage with a night garden, moon, and reading mood selector',
   },
   {
+    slug: 'todolist-devops',
+    category: 'College',
+    name: 'To-Do List DevOps',
+    description:
+      'A team project for the Operation and System Development course at ITS. The app is a simple to-do list, and the focus is the automation around it. Every change is checked and tested by GitHub Actions, packed with Docker, and deployed to Google Cloud Run, while Sentry keeps an eye on errors.',
+    tech: [
+      'GitHub Actions',
+      'Docker',
+      'Google Cloud Run',
+      'Cloud SQL',
+      'Sentry',
+      'Vitest',
+      'Next.js',
+      'TypeScript',
+      'Express',
+      'MySQL',
+    ],
+    repository: 'https://github.com/amaliartnaa/todolist-devops',
+    isPrivate: false,
+    image: '/images/projects/todolist-devops.png',
+    imageAlt:
+      'To-do list app with a form for new tasks and a list of tasks labelled by category, priority, and date',
+    imageSize: { width: 1600, height: 900 },
+    imageCaption: 'The to-do list app, running locally with sample tasks.',
+  },
+  {
     slug: 'sea-catering',
     name: 'SEA Catering',
     description:

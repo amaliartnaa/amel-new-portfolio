@@ -1,6 +1,7 @@
 import { miningOperationsConcepts } from '@/data/mining-operations-concepts';
 import { miningOperationsProcess } from '@/data/mining-operations-process';
 import { sunflowerDiseaseStory } from '@/data/sunflower-disease-story';
+import { todolistDevopsStory } from '@/data/todolist-devops-story';
 
 export type StoryImage = {
   src: string;
@@ -14,7 +15,15 @@ type StorySection = { title: string; body: string };
 
 export type CodeSnippetData = {
   title: string;
-  language: 'sql' | 'dax' | 'm' | 'bash' | 'python';
+  language:
+    | 'sql'
+    | 'dax'
+    | 'm'
+    | 'bash'
+    | 'python'
+    | 'ts'
+    | 'yaml'
+    | 'dockerfile';
   code: string;
 };
 
@@ -72,6 +81,7 @@ export type ProjectStory = {
 
 export const projectStories: ProjectStory[] = [
   sunflowerDiseaseStory,
+  todolistDevopsStory,
   {
     slug: 'mining-operations',
     intro:
