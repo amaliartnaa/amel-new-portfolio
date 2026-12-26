@@ -12,6 +12,8 @@ export function getReadingMinutes(story: ProjectStory) {
   const text = [
     story.intro,
     ...story.overview,
+    story.background?.title,
+    ...(story.background?.paragraphs ?? []),
     story.requestFlow?.description,
     ...(story.requestFlow?.steps ?? []).flatMap(({ title, body }) => [
       title,
@@ -38,6 +40,10 @@ export function getReadingMinutes(story: ProjectStory) {
     ...story.gallery.map(({ caption }) => caption),
     ...story.takeaways,
     ...story.nextSteps,
+    story.sources?.description,
+    ...(story.sources?.groups ?? []).flatMap(({ items }) =>
+      items.flatMap(({ title, credit, note }) => [title, credit, note])
+    ),
   ]
     .filter(Boolean)
     .join(' ');

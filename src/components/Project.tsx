@@ -40,7 +40,8 @@ const projects = [
   },
 ];
 
-const tabs = ['Personal', 'Contributor', 'Internship'] as const;
+const storyTabs = ['Personal', 'College'] as const;
+const tabs = [...storyTabs, 'Contributor', 'Internship'] as const;
 type ProjectTab = (typeof tabs)[number];
 
 export default function Project() {
@@ -120,93 +121,98 @@ export default function Project() {
           </button>
         ))}
       </div>
-      <div
-        role='tabpanel'
-        id={`${tabId}-Personal-panel`}
-        aria-labelledby={`${tabId}-Personal-tab`}
-        hidden={activeTab !== 'Personal'}
-        tabIndex={0}
-      >
-        <div className='space-y-6'>
-          {personalProjects.map((project) => (
-            <Card
-              key={project.name}
-              className='grid gap-8 border-neutral-800 bg-black p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
-            >
-              <div className='flex min-w-0 flex-col gap-6'>
-                <div className='space-y-3'>
-                  <Badge className='border-neutral-700 bg-neutral-900 text-neutral-300'>
-                    Personal
-                  </Badge>
-                  <h2 className='text-lg font-bold md:text-2xl'>
-                    {project.name}
-                  </h2>
-                </div>
-                <p className='leading-relaxed text-neutral-300'>
-                  {project.description}
-                </p>
-                <div className='flex flex-wrap gap-2'>
-                  {project.tech.map((tech) => (
-                    <Badge key={tech} variant='secondary'>
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-                <div className='flex flex-wrap gap-3'>
-                  <Button asChild>
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      aria-label={`Behind the Project: ${project.name}`}
-                    >
-                      Behind the Project
-                    </Link>
-                  </Button>
-                  {project.repository && (
-                    <Button
-                      asChild
-                      variant='outline'
-                      className='w-fit border-neutral-700 bg-black hover:bg-neutral-900 hover:text-white'
-                    >
-                      <a
-                        aria-label={`View ${project.name} on GitHub${
-                          project.isPrivate ? ' (private repository)' : ''
-                        }`}
-                        href={project.repository}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                      >
-                        <FaGithub aria-hidden='true' />
-                        GitHub{project.isPrivate ? ' (private)' : ''}
-                      </a>
-                    </Button>
-                  )}
-                  {project.website && (
-                    <Button
-                      asChild
-                      variant='outline'
-                      className='w-fit border-neutral-700 bg-black hover:bg-neutral-900 hover:text-white'
-                    >
-                      <a
-                        href={project.website}
-                        aria-label={`Visit ${project.name} website`}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                      >
-                        Visit Website <span aria-hidden='true'>↗</span>
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              </div>
-              <LaptopPreview
-                src={project.image}
-                alt={project.imageAlt}
-                fit={project.imageSize ? 'contain' : 'cover'}
-              />
-            </Card>
-          ))}
+      {storyTabs.map((tab) => (
+        <div
+          key={tab}
+          role='tabpanel'
+          id={`${tabId}-${tab}-panel`}
+          aria-labelledby={`${tabId}-${tab}-tab`}
+          hidden={activeTab !== tab}
+          tabIndex={0}
+        >
+          <div className='space-y-6'>
+            {personalProjects
+              .filter(({ category = 'Personal' }) => category === tab)
+              .map((project) => (
+                <Card
+                  key={project.name}
+                  className='grid gap-8 border-neutral-800 bg-black p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
+                >
+                  <div className='flex min-w-0 flex-col gap-6'>
+                    <div className='space-y-3'>
+                      <Badge className='border-neutral-700 bg-neutral-900 text-neutral-300'>
+                        {tab}
+                      </Badge>
+                      <h2 className='text-lg font-bold md:text-2xl'>
+                        {project.name}
+                      </h2>
+                    </div>
+                    <p className='leading-relaxed text-neutral-300'>
+                      {project.description}
+                    </p>
+                    <div className='flex flex-wrap gap-2'>
+                      {project.tech.map((tech) => (
+                        <Badge key={tech} variant='secondary'>
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                    <div className='flex flex-wrap gap-3'>
+                      <Button asChild>
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          aria-label={`Behind the Project: ${project.name}`}
+                        >
+                          Behind the Project
+                        </Link>
+                      </Button>
+                      {project.repository && (
+                        <Button
+                          asChild
+                          variant='outline'
+                          className='w-fit border-neutral-700 bg-black hover:bg-neutral-900 hover:text-white'
+                        >
+                          <a
+                            aria-label={`View ${project.name} on GitHub${
+                              project.isPrivate ? ' (private repository)' : ''
+                            }`}
+                            href={project.repository}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                          >
+                            <FaGithub aria-hidden='true' />
+                            GitHub{project.isPrivate ? ' (private)' : ''}
+                          </a>
+                        </Button>
+                      )}
+                      {project.website && (
+                        <Button
+                          asChild
+                          variant='outline'
+                          className='w-fit border-neutral-700 bg-black hover:bg-neutral-900 hover:text-white'
+                        >
+                          <a
+                            href={project.website}
+                            aria-label={`Visit ${project.name} website`}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                          >
+                            Visit Website <span aria-hidden='true'>↗</span>
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                  <LaptopPreview
+                    src={project.image}
+                    alt={project.imageAlt}
+                    fit={project.imageSize ? 'contain' : 'cover'}
+                  />
+                </Card>
+              ))}
+          </div>
         </div>
-      </div>
+      ))}
       <div
         role='tabpanel'
         id={`${tabId}-Contributor-panel`}

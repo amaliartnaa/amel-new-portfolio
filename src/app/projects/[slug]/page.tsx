@@ -77,7 +77,11 @@ const sections = [
 
 function StepFigure({ image }: { image: StoryImage }) {
   return (
-    <figure className='mt-5 max-w-2xl'>
+    <figure
+      className={`mt-5 ${
+        image.width < image.height ? 'max-w-sm' : 'max-w-2xl'
+      }`}
+    >
       <a
         href={image.src}
         target='_blank'
@@ -103,11 +107,14 @@ function StepFigure({ image }: { image: StoryImage }) {
 
 export default function ProjectStoryPage({ params }: PageProps) {
   const { project, story } = getProject(params.slug);
+  const category = project.category ?? 'Personal';
   const navigationSections = [
     sections[0],
+    ...(story.background ? [{ id: 'background', label: 'Background' }] : []),
     ...(story.requestFlow ? [{ id: 'backend-ai', label: 'Backend & AI' }] : []),
     ...(story.concepts ? [{ id: 'terms', label: 'Mining terms' }] : []),
     ...sections.slice(1),
+    ...(story.sources ? [{ id: 'sources', label: 'Sources' }] : []),
   ];
   const nextProject = personalProjects.find(
     (item) => item.slug !== project.slug
@@ -120,15 +127,16 @@ export default function ProjectStoryPage({ params }: PageProps) {
         <StarField />
         <article className='relative mx-auto max-w-[1536px] px-5 pb-24 pt-32 sm:px-10 lg:px-24 lg:pt-40'>
           <Link
-            href='/projects/#personal'
+            href={`/projects/#${category.toLowerCase()}`}
             className='inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white'
           >
-            <ArrowLeft size={16} aria-hidden='true' /> All personal projects
+            <ArrowLeft size={16} aria-hidden='true' /> All{' '}
+            {category.toLowerCase()} projects
           </Link>
 
           <header className='mt-10'>
             <p className='text-xs font-medium uppercase tracking-[0.2em] text-neutral-500'>
-              Personal project · Behind the Project
+              {category} project · Behind the Project
             </p>
             <h1 className='mt-5 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl'>
               {project.name}
@@ -234,6 +242,22 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   ))}
                 </div>
               </section>
+
+              {story.background && (
+                <section id='background' className='scroll-mt-28'>
+                  <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                    Background · From my thesis
+                  </p>
+                  <h2 className='mt-3 text-3xl font-semibold'>
+                    {story.background.title}
+                  </h2>
+                  <div className='mt-6 max-w-4xl space-y-5 text-base leading-8 text-neutral-400'>
+                    {story.background.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {story.requestFlow && (
                 <section
@@ -448,6 +472,48 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   </ul>
                 </div>
               </section>
+
+              {story.sources && (
+                <section id='sources' className='scroll-mt-28'>
+                  <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                    06 · Sources
+                  </p>
+                  <h2 className='mt-3 text-3xl font-semibold'>
+                    {story.sources.title}
+                  </h2>
+                  <p className='mt-6 max-w-4xl leading-8 text-neutral-400'>
+                    {story.sources.description}
+                  </p>
+                  {story.sources.groups.map((group) => (
+                    <div key={group.title} className='mt-10 max-w-4xl'>
+                      <h3 className='text-lg font-semibold'>{group.title}</h3>
+                      <ul className='mt-4'>
+                        {group.items.map((item) => (
+                          <li
+                            key={item.href}
+                            className='border-t border-neutral-800 py-5'
+                          >
+                            <a
+                              href={item.href}
+                              target='_blank'
+                              rel='noopener noreferrer'
+                              className='font-medium leading-7 text-neutral-200 underline decoration-neutral-700 underline-offset-4 transition-colors hover:text-white hover:decoration-neutral-400'
+                            >
+                              {item.title}
+                            </a>
+                            <p className='mt-1 text-sm leading-7 text-neutral-500'>
+                              {item.credit}
+                            </p>
+                            <p className='text-sm leading-7 text-neutral-400'>
+                              {item.note}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </section>
+              )}
             </div>
           </div>
 

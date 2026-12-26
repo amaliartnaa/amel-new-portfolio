@@ -5,6 +5,7 @@ const languageLabels: Record<string, string> = {
   dax: 'DAX',
   m: 'Power Query M',
   bash: 'Terminal',
+  python: 'Python',
   ts: 'TypeScript',
 };
 
@@ -12,6 +13,7 @@ const keywords = {
   sql: 'ALL AND APPLY AS BY CASE CREATE CROSS DATABASE DISK DISTINCT ELSE END EXEC FROM GROUP IN IS MOVE NOT NULL OR ORDER OVER RECOVERY RESTORE SELECT THEN TO VALUES VIEW WHEN WHERE WITH WITHIN',
   dax: 'IN NOT RETURN VAR',
   ts: 'await catch const else if let return try',
+  python: 'False None True and as def for from if import in not return',
   m: 'and each else if in let null or then type',
 };
 
@@ -19,6 +21,7 @@ const keywordSets: Record<string, Set<string> | undefined> = {
   sql: new Set(keywords.sql.split(' ')),
   dax: new Set(keywords.dax.split(' ')),
   ts: new Set(keywords.ts.split(' ')),
+  python: new Set(keywords.python.split(' ')),
   m: new Set(keywords.m.split(' ')),
 };
 
@@ -26,14 +29,21 @@ const keywordSets: Record<string, Set<string> | undefined> = {
 const tokenPattern =
   /(--[^\n]*|\/\/[^\n]*)|('[^'\n]*'|"[^"\n]*")|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][\w.]*(?=\())|(\b[A-Za-z_]\w*\b)/g;
 
+// Python comments start with #, which means something else in SQL and M.
+const pythonTokenPattern = new RegExp(
+  tokenPattern.source.replace('--[^\\n]*', '#[^\\n]*'),
+  'g'
+);
+
 function highlight(code: string, language: string) {
   const keywordSet = keywordSets[language];
   if (!keywordSet) return code;
 
+  const pattern = language === 'python' ? pythonTokenPattern : tokenPattern;
   const nodes: React.ReactNode[] = [];
   let position = 0;
 
-  for (const match of Array.from(code.matchAll(tokenPattern))) {
+  for (const match of Array.from(code.matchAll(pattern))) {
     const [text, comment, string, number, functionName] = match;
     const index = match.index ?? 0;
     let color = '';
@@ -64,7 +74,7 @@ export default function CodeSnippet({
   code,
 }: {
   title?: string;
-  /** SQL, DAX, M, and TypeScript are highlighted. Other languages show as plain text. */
+  /** SQL, DAX, M, TypeScript, and Python are highlighted. Other languages show as plain text. */
   language: string;
   code: string;
 }) {
