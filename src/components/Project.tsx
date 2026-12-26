@@ -316,6 +316,14 @@ export default function Project() {
                     </Badge>
                   ))}
                 </div>
+                <Button asChild className='w-fit'>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    aria-label={`Behind the Project: ${project.name}`}
+                  >
+                    Behind the Project
+                  </Link>
+                </Button>
               </div>
               <LaptopPreview src={project.image} alt={project.imageAlt} />
             </Card>

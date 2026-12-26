@@ -8,7 +8,7 @@ import { FaGithub } from 'react-icons/fa';
 import { getReadingMinutes } from '@/lib/reading-time';
 
 import { type StoryImage, projectStories } from '@/data/project-stories';
-import { type PersonalProject, personalProjects } from '@/data/projects';
+import { storyProjects } from '@/data/projects';
 
 import CodeSnippet from '@/components/CodeSnippet';
 import Footer from '@/components/Footer';
@@ -18,6 +18,8 @@ import {
   PageStatsBar,
   PageStatsProvider,
 } from '@/components/PageStats';
+import PhotoStack from '@/components/PhotoStack';
+import PrintedPhoto from '@/components/PrintedPhoto';
 import StarField from '@/components/StarField';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -27,17 +29,17 @@ import { siteConfig } from '@/constant/config';
 type PageProps = { params: { slug: string } };
 
 export function generateStaticParams() {
-  return personalProjects.map(({ slug }) => ({ slug }));
+  return storyProjects.map(({ slug }) => ({ slug }));
 }
 
 function getProject(slug: string) {
-  const project = personalProjects.find((item) => item.slug === slug);
+  const project = storyProjects.find((item) => item.slug === slug);
   const story = projectStories.find((item) => item.slug === slug);
   if (!project || !story) notFound();
   return { project, story };
 }
 
-function getImageSize(project: PersonalProject) {
+function getImageSize(project: (typeof storyProjects)[number]) {
   return project.imageSize ?? { width: 1280, height: 900 };
 }
 
@@ -67,13 +69,13 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-const sections = [
+const defaultSections = [
   { id: 'overview', label: 'The idea' },
   { id: 'process', label: 'Building it' },
   { id: 'decisions', label: 'Key decisions' },
   { id: 'gallery', label: 'A closer look' },
   { id: 'learnings', label: 'Looking back' },
-];
+] as const;
 
 function StepFigure({ image }: { image: StoryImage }) {
   return (
@@ -108,6 +110,12 @@ function StepFigure({ image }: { image: StoryImage }) {
 export default function ProjectStoryPage({ params }: PageProps) {
   const { project, story } = getProject(params.slug);
   const category = project.category ?? 'Personal';
+  const labels: Partial<Record<string, string>> = story.sectionLabels ?? {};
+  const sections = defaultSections.map(({ id, label }) => ({
+    id,
+    label: labels[id] ?? label,
+  }));
+  const galleryPrints = story.gallery.filter(({ print }) => print);
   const navigationSections = [
     sections[0],
     ...(story.studied ? [{ id: 'studied', label: 'What I studied' }] : []),
@@ -117,9 +125,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
     ...sections.slice(1),
     ...(story.sources ? [{ id: 'sources', label: 'Sources' }] : []),
   ];
-  const nextProject = personalProjects.find(
-    (item) => item.slug !== project.slug
-  );
+  const nextProject = storyProjects.find((item) => item.slug !== project.slug);
 
   return (
     <PageStatsProvider key={project.slug} path={`projects/${project.slug}`}>
@@ -232,10 +238,10 @@ export default function ProjectStoryPage({ params }: PageProps) {
             <div className='min-w-0 space-y-20'>
               <section id='overview' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                  01 · The idea
+                  01 · {sections[0].label}
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
-                  What this project is about
+                  {story.overviewTitle ?? 'What this project is about'}
                 </h2>
                 <div className='mt-6 max-w-4xl space-y-5 text-base leading-8 text-neutral-400'>
                   {story.overview.map((paragraph) => (
@@ -379,7 +385,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
 
               <section id='process' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                  02 · Building it
+                  02 · {sections[1].label}
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
                   {story.processTitle ?? 'How I built it, step by step'}
@@ -397,12 +403,31 @@ export default function ProjectStoryPage({ params }: PageProps) {
                       <h3 className='mt-2 text-lg font-semibold'>
                         {step.title}
                       </h3>
-                      <p className='mt-3 max-w-4xl leading-8 text-neutral-400'>
+                      <p className='mt-3 max-w-4xl whitespace-pre-line leading-8 text-neutral-400'>
                         {step.body}
                       </p>
-                      {step.images?.map((image) => (
-                        <StepFigure key={image.src} image={image} />
-                      ))}
+                      {step.images?.some(({ print }) => print) && (
+                        <div className='my-8 flex max-w-4xl flex-wrap items-center justify-center gap-8'>
+                          {step.images
+                            .filter(({ print }) => print)
+                            .map((image) => (
+                              <PrintedPhoto key={image.src} image={image} />
+                            ))}
+                        </div>
+                      )}
+                      <div
+                        className={
+                          step.imageGrid
+                            ? 'grid max-w-5xl items-start gap-x-6 md:grid-cols-2'
+                            : undefined
+                        }
+                      >
+                        {step.images
+                          ?.filter(({ print }) => !print)
+                          .map((image) => (
+                            <StepFigure key={image.src} image={image} />
+                          ))}
+                      </div>
                       {step.snippets?.map((snippet) => (
                         <CodeSnippet key={snippet.title} {...snippet} />
                       ))}
@@ -421,7 +446,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
 
               <section id='decisions' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                  03 · Key decisions
+                  03 · {sections[2].label}
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
                   {story.decisionsTitle ?? 'The choices I made along the way'}
@@ -445,43 +470,48 @@ export default function ProjectStoryPage({ params }: PageProps) {
 
               <section id='gallery' className='scroll-mt-28'>
                 <p className='text-xs uppercase tracking-widest text-neutral-500'>
-                  04 · A closer look
+                  04 · {sections[3].label}
                 </p>
                 <h2 className='mt-3 text-3xl font-semibold'>
                   {story.galleryTitle ?? 'A look inside'}
                 </h2>
                 <div className='mt-8 space-y-10'>
-                  {story.gallery.map((image) => (
-                    <figure
-                      key={image.src}
-                      className={
-                        image.width < image.height ? 'max-w-md' : undefined
-                      }
-                    >
-                      <a
-                        href={image.src}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        aria-label={`Open full screenshot: ${image.alt}`}
-                        className='block overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 transition-colors hover:border-neutral-500'
+                  {galleryPrints.length > 0 && (
+                    <PhotoStack images={galleryPrints} />
+                  )}
+                  {story.gallery
+                    .filter(({ print }) => !print)
+                    .map((image) => (
+                      <figure
+                        key={image.src}
+                        className={
+                          image.width < image.height ? 'max-w-md' : undefined
+                        }
                       >
-                        <Image
-                          src={image.src}
-                          alt={image.alt}
-                          width={image.width}
-                          height={image.height}
-                          sizes='(min-width: 1536px) 1156px, 100vw'
-                          className='h-auto w-full'
-                        />
-                      </a>
-                      <figcaption className='mt-4 text-sm leading-7 text-neutral-400'>
-                        {image.caption}{' '}
-                        <span className='text-neutral-500'>
-                          Select the image to view it in full.
-                        </span>
-                      </figcaption>
-                    </figure>
-                  ))}
+                        <a
+                          href={image.src}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          aria-label={`Open full screenshot: ${image.alt}`}
+                          className='block overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 transition-colors hover:border-neutral-500'
+                        >
+                          <Image
+                            src={image.src}
+                            alt={image.alt}
+                            width={image.width}
+                            height={image.height}
+                            sizes='(min-width: 1536px) 1156px, 100vw'
+                            className='h-auto w-full'
+                          />
+                        </a>
+                        <figcaption className='mt-4 text-sm leading-7 text-neutral-400'>
+                          {image.caption}{' '}
+                          <span className='text-neutral-500'>
+                            Select the image to view it in full.
+                          </span>
+                        </figcaption>
+                      </figure>
+                    ))}
                 </div>
               </section>
 
@@ -499,7 +529,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                 </div>
                 <div className='mt-8 rounded-2xl border border-neutral-800 p-6'>
                   <h3 className='text-lg font-semibold'>
-                    What I would do next
+                    {story.nextStepsTitle ?? 'What I would do next'}
                   </h3>
                   <ul className='mt-4 list-disc space-y-3 pl-5 leading-7 text-neutral-400'>
                     {story.nextSteps.map((step) => (

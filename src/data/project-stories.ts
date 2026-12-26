@@ -2,6 +2,7 @@ import { foreCoffeeStory } from '@/data/fore-coffee-story';
 import { miningOperationsConcepts } from '@/data/mining-operations-concepts';
 import { miningOperationsProcess } from '@/data/mining-operations-process';
 import { packageDeliveryStory } from '@/data/package-delivery-story';
+import { satoriaCareerStory } from '@/data/satoria-career-story';
 import { sicatatStory } from '@/data/sicatat-story';
 import { sunflowerDiseaseStory } from '@/data/sunflower-disease-story';
 import { todolistDevopsStory } from '@/data/todolist-devops-story';
@@ -12,6 +13,8 @@ export type StoryImage = {
   caption: string;
   width: number;
   height: number;
+  /** Shows the image as a printed photo with a white border. */
+  print?: boolean;
 };
 
 type StorySection = { title: string; body: string };
@@ -37,6 +40,8 @@ export type CodeSnippetData = {
 
 export type ProcessStep = StorySection & {
   images?: StoryImage[];
+  /** Places the images that are not prints in two columns. */
+  imageGrid?: boolean;
   snippets?: CodeSnippetData[];
   result?: string;
 };
@@ -62,6 +67,12 @@ export type StorySources = {
 
 export type ProjectStory = {
   slug: string;
+  /** Replaces the default names of the sections. */
+  sectionLabels?: Partial<
+    Record<'overview' | 'process' | 'decisions' | 'gallery', string>
+  >;
+  overviewTitle?: string;
+  nextStepsTitle?: string;
   intro: string;
   context: string;
   scope: string;
@@ -94,6 +105,7 @@ export type ProjectStory = {
 };
 
 export const projectStories: ProjectStory[] = [
+  satoriaCareerStory,
   sunflowerDiseaseStory,
   todolistDevopsStory,
   sicatatStory,
