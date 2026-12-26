@@ -17,6 +17,7 @@ export type PersonalProject = {
 };
 
 type InternshipProject = {
+  slug: string;
   name: string;
   company: string;
   role: string;
@@ -26,21 +27,24 @@ type InternshipProject = {
   image: string;
   imageAlt: string;
   imageSize: { width: number; height: number };
+  imageCaption: string;
 };
 
 export const internshipProjects: InternshipProject[] = [
   {
+    slug: 'satoria-career',
     name: 'Satoria Career Website',
     company: 'Satoria Group',
     role: 'Information Technology Developer',
     timeline: 'Aug 2025 – Dec 2025',
     description:
-      'A full-stack recruitment platform developed during my internship at Satoria Group. The website supports seven HR process stages, from candidate registration and screening to multi-stage evaluation and employee data synchronization with the company’s HRMS. I developed responsive interfaces and integrated frontend components with backend APIs throughout an agile development cycle with the IT and HR teams.',
+      'A full-stack recruitment platform developed during my first internship, at Satoria Group. The website supports seven HR process stages, from candidate registration and screening to multi-stage evaluation and employee data synchronization with the company’s HRMS. I developed responsive interfaces and integrated frontend components with backend APIs throughout an agile development cycle with the IT and HR teams.',
     tech: ['Next.js', 'TypeScript', 'Laravel'],
     image: '/images/projects/satoria-career.png',
     imageAlt:
       'Satoria Career Website homepage with job navigation and the headline Level Up Your Career with Satoria Group',
     imageSize: { width: 1600, height: 764 },
+    imageCaption: 'The homepage that candidates see first.',
   },
 ];
 
@@ -228,4 +232,16 @@ export const personalProjects: PersonalProject[] = [
     imageAlt:
       'SEA Catering website homepage showing healthy meal subscriptions and a food banner',
   },
+];
+
+/** Every project that has its own story page. */
+export const storyProjects: (Omit<PersonalProject, 'category'> & {
+  category?: PersonalProject['category'] | 'Internship';
+})[] = [
+  ...personalProjects,
+  ...internshipProjects.map((project) => ({
+    ...project,
+    category: 'Internship' as const,
+    isPrivate: true,
+  })),
 ];
