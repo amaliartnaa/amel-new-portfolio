@@ -1,5 +1,7 @@
 export type PersonalProject = {
   slug: string;
+  /** The tab on the Projects page. Defaults to Personal. */
+  category?: 'Personal' | 'College';
   name: string;
   description: string;
   tech: string[];
@@ -41,6 +43,31 @@ export const internshipProjects: InternshipProject[] = [
 ];
 
 export const personalProjects: PersonalProject[] = [
+  {
+    slug: 'sunflower-disease',
+    category: 'College',
+    name: 'Sunflower Disease Classification',
+    description:
+      'My undergraduate final project at ITS, a model that recognizes sunflower diseases from photos. It combines deep learning and machine learning: VGG19 turns each photo into features, and K-Nearest Neighbors decides the class. The model reached 97.21% accuracy on 359 test photos across five classes, and I received an A for the course.',
+    tech: [
+      'Python',
+      'TensorFlow',
+      'scikit-learn',
+      'Keras',
+      'OpenCV',
+      'pandas',
+      'Google Colab',
+    ],
+    repository:
+      'https://github.com/amaliartnaa/vgg19-knn-sunflower-disease-classification',
+    isPrivate: false,
+    image: '/images/projects/sunflower-disease.jpg',
+    imageAlt:
+      'Grid of sunflower photos grouped into healthy flower, healthy leaf, downy mildew, leaf scars, and gray mold',
+    imageSize: { width: 1600, height: 900 },
+    imageCaption:
+      'Photos from the five classes the model learned to recognize.',
+  },
   {
     slug: 'mining-operations',
     name: 'Mining Operations Dashboard',

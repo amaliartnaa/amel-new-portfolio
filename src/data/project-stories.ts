@@ -1,5 +1,6 @@
 import { miningOperationsConcepts } from '@/data/mining-operations-concepts';
 import { miningOperationsProcess } from '@/data/mining-operations-process';
+import { sunflowerDiseaseStory } from '@/data/sunflower-disease-story';
 
 export type StoryImage = {
   src: string;
@@ -13,7 +14,7 @@ type StorySection = { title: string; body: string };
 
 export type CodeSnippetData = {
   title: string;
-  language: 'sql' | 'dax' | 'm' | 'bash';
+  language: 'sql' | 'dax' | 'm' | 'bash' | 'python';
   code: string;
 };
 
@@ -31,6 +32,15 @@ export type StoryConcepts = {
     terms: { term: string; meaning: string }[];
     note?: string;
   })[];
+};
+
+export type StorySources = {
+  title: string;
+  description: string;
+  groups: {
+    title: string;
+    items: { title: string; credit: string; note: string; href: string }[];
+  }[];
 };
 
 export type ProjectStory = {
@@ -51,14 +61,17 @@ export type ProjectStory = {
     steps: StorySection[];
   };
   concepts?: StoryConcepts;
+  background?: { title: string; paragraphs: string[] };
   process: ProcessStep[];
   decisions: StorySection[];
   gallery: StoryImage[];
   takeaways: string[];
   nextSteps: string[];
+  sources?: StorySources;
 };
 
 export const projectStories: ProjectStory[] = [
+  sunflowerDiseaseStory,
   {
     slug: 'mining-operations',
     intro:
