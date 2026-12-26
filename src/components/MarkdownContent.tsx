@@ -3,6 +3,7 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 import CodeSnippet from '@/components/CodeSnippet';
+import NoteVideo from '@/components/NoteVideo';
 
 const components: Components = {
   // The page title is the only h1.
@@ -44,16 +45,19 @@ const components: Components = {
     </blockquote>
   ),
   hr: () => <hr className='border-neutral-800' />,
-  img: ({ src, alt }) => (
-    // Markdown images have no dimensions, which next/image requires.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt={alt ?? ''}
-      loading='lazy'
-      className='h-auto max-w-full rounded-2xl border border-neutral-800'
-    />
-  ),
+  img: ({ src, alt }) =>
+    src?.endsWith('.mp4') ? (
+      <NoteVideo src={src} label={alt ?? ''} />
+    ) : (
+      // Markdown images have no dimensions, which next/image requires.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={alt ?? ''}
+        loading='lazy'
+        className='h-auto max-w-full rounded-2xl border border-neutral-800'
+      />
+    ),
   table: ({ children }) => (
     <div className='overflow-x-auto'>
       <table className='w-full text-left text-sm'>{children}</table>
