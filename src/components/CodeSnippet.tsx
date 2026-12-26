@@ -9,6 +9,7 @@ const languageLabels: Record<string, string> = {
   ts: 'TypeScript',
   yaml: 'YAML',
   dockerfile: 'Dockerfile',
+  dart: 'Dart',
 };
 
 const keywords = {
@@ -17,6 +18,7 @@ const keywords = {
   ts: 'await catch const else if let return try',
   python: 'False None True and as def for from if import in not return',
   yaml: 'env id if jobs name needs run steps',
+  dart: 'async await bool catch class const else final get if null on return try',
   dockerfile: 'AS CMD COPY EXPOSE FROM RUN WORKDIR',
   m: 'and each else if in let null or then type',
 };
@@ -27,6 +29,7 @@ const keywordSets: Record<string, Set<string> | undefined> = {
   ts: new Set(keywords.ts.split(' ')),
   python: new Set(keywords.python.split(' ')),
   yaml: new Set(keywords.yaml.split(' ')),
+  dart: new Set(keywords.dart.split(' ')),
   dockerfile: new Set(keywords.dockerfile.split(' ')),
   m: new Set(keywords.m.split(' ')),
 };

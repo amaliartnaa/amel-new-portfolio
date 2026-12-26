@@ -1,5 +1,6 @@
 import { miningOperationsConcepts } from '@/data/mining-operations-concepts';
 import { miningOperationsProcess } from '@/data/mining-operations-process';
+import { sicatatStory } from '@/data/sicatat-story';
 import { sunflowerDiseaseStory } from '@/data/sunflower-disease-story';
 import { todolistDevopsStory } from '@/data/todolist-devops-story';
 
@@ -23,7 +24,8 @@ export type CodeSnippetData = {
     | 'python'
     | 'ts'
     | 'yaml'
-    | 'dockerfile';
+    | 'dockerfile'
+    | 'dart';
   code: string;
 };
 
@@ -82,6 +84,7 @@ export type ProjectStory = {
 export const projectStories: ProjectStory[] = [
   sunflowerDiseaseStory,
   todolistDevopsStory,
+  sicatatStory,
   {
     slug: 'mining-operations',
     intro:
