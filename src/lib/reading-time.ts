@@ -12,6 +12,13 @@ export function getReadingMinutes(story: ProjectStory) {
   const text = [
     story.intro,
     ...story.overview,
+    story.studied?.title,
+    story.studied?.description,
+    ...(story.studied?.topics ?? []).flatMap(({ title, body, usedFor }) => [
+      title,
+      body,
+      usedFor,
+    ]),
     story.background?.title,
     ...(story.background?.paragraphs ?? []),
     story.requestFlow?.description,

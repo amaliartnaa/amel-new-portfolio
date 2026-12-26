@@ -167,6 +167,29 @@ export const personalProjects: PersonalProject[] = [
     ],
   },
   {
+    slug: 'package-delivery',
+    category: 'College',
+    name: 'Package Delivery System',
+    description:
+      'A Java program that handles a package delivery from start to finish, built as the final project of the Algorithms and Data Structures course at ITS. It finds the shortest distance between cities with Dijkstra’s algorithm, keeps locations in a binary search tree, and checks which delivery services a package may use.',
+    tech: [
+      'Java',
+      'Graph',
+      'Dijkstra’s Algorithm',
+      'Binary Search Tree',
+      'OOP',
+    ],
+    repository:
+      'https://github.com/amaliartnaa/package-delivery-information-system',
+    isPrivate: false,
+    image: '/images/projects/package-delivery.png',
+    imageAlt:
+      'Two terminal windows: the menu of the delivery program, and a delivery summary from Surabaya to Jakarta',
+    imageSize: { width: 1600, height: 900 },
+    imageCaption:
+      'The menu and a delivery summary, from running the program with sample data.',
+  },
+  {
     slug: 'sea-catering',
     name: 'SEA Catering',
     description:

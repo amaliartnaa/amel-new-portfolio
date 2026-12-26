@@ -1,5 +1,6 @@
 import { miningOperationsConcepts } from '@/data/mining-operations-concepts';
 import { miningOperationsProcess } from '@/data/mining-operations-process';
+import { packageDeliveryStory } from '@/data/package-delivery-story';
 import { sicatatStory } from '@/data/sicatat-story';
 import { sunflowerDiseaseStory } from '@/data/sunflower-disease-story';
 import { todolistDevopsStory } from '@/data/todolist-devops-story';
@@ -25,7 +26,8 @@ export type CodeSnippetData = {
     | 'ts'
     | 'yaml'
     | 'dockerfile'
-    | 'dart';
+    | 'dart'
+    | 'java';
   code: string;
 };
 
@@ -72,6 +74,12 @@ export type ProjectStory = {
     steps: StorySection[];
   };
   concepts?: StoryConcepts;
+  /** What a course project taught, and where each idea is used. */
+  studied?: {
+    title: string;
+    description: string;
+    topics: (StorySection & { usedFor: string })[];
+  };
   background?: { title: string; paragraphs: string[] };
   process: ProcessStep[];
   decisions: StorySection[];
@@ -85,6 +93,7 @@ export const projectStories: ProjectStory[] = [
   sunflowerDiseaseStory,
   todolistDevopsStory,
   sicatatStory,
+  packageDeliveryStory,
   {
     slug: 'mining-operations',
     intro:
