@@ -50,13 +50,13 @@ export const sicatatStory: ProjectStory = {
     },
     {
       title: 'Give everyone their own account',
-      body: 'A notes app is personal, so the first new thing was a door. People register with a name, an email, and a password, then log in. Firebase Authentication creates the account and checks the password, so we never had to store one ourselves. Every account also receives a unique ID, called a UID, and that ID decides which notes the app opens. When something goes wrong, such as a wrong password or an email that is already used, the app explains it in plain Indonesian.',
+      body: 'A notes app is personal, so the first new thing was a door. When the app starts, an opening screen shows the SiCatat logo for two seconds, then the login page appears. New users register with a name, an email, and a password, then log in. Firebase Authentication creates the account and checks the password, so we never had to store one ourselves. Every account also receives a unique ID, called a UID, and that ID decides which notes the app opens. When something goes wrong, such as a wrong password or an email that is already used, the app explains it in plain Indonesian.',
       images: [
         {
-          src: '/images/projects/stories/sicatat-register.png',
-          alt: 'SiCatat register screen filled in with a sample name and email, next to the login screen',
+          src: '/images/projects/stories/sicatat-welcome.png',
+          alt: 'SiCatat opening screen with its logo, the register screen filled in with a sample name and email, and the login screen',
           caption:
-            'The register page, filled in with a made-up account, and the login page.',
+            'The opening screen, the register page filled in with a made-up account, and the login page.',
           width: 1600,
           height: 900,
         },
