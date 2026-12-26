@@ -110,6 +110,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
   const category = project.category ?? 'Personal';
   const navigationSections = [
     sections[0],
+    ...(story.studied ? [{ id: 'studied', label: 'What I studied' }] : []),
     ...(story.background ? [{ id: 'background', label: 'Background' }] : []),
     ...(story.requestFlow ? [{ id: 'backend-ai', label: 'Backend & AI' }] : []),
     ...(story.concepts ? [{ id: 'terms', label: 'Mining terms' }] : []),
@@ -242,6 +243,41 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   ))}
                 </div>
               </section>
+
+              {story.studied && (
+                <section id='studied' className='scroll-mt-28'>
+                  <p className='text-xs uppercase tracking-widest text-neutral-500'>
+                    From the course · What I studied
+                  </p>
+                  <h2 className='mt-3 text-3xl font-semibold'>
+                    {story.studied.title}
+                  </h2>
+                  <p className='mt-6 max-w-4xl leading-8 text-neutral-400'>
+                    {story.studied.description}
+                  </p>
+                  <ul className='mt-8 grid gap-4 md:grid-cols-2'>
+                    {story.studied.topics.map((topic) => (
+                      <li
+                        key={topic.title}
+                        className='flex flex-col rounded-2xl border border-neutral-800 bg-neutral-950 p-6'
+                      >
+                        <h3 className='text-base font-semibold'>
+                          {topic.title}
+                        </h3>
+                        <p className='mb-5 mt-2 text-sm leading-7 text-neutral-400'>
+                          {topic.body}
+                        </p>
+                        <p className='mt-auto border-t border-neutral-800 pt-4 text-sm leading-6 text-neutral-300'>
+                          <span className='text-neutral-500'>
+                            In this project:{' '}
+                          </span>
+                          {topic.usedFor}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
               {story.background && (
                 <section id='background' className='scroll-mt-28'>

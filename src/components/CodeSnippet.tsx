@@ -10,6 +10,7 @@ const languageLabels: Record<string, string> = {
   yaml: 'YAML',
   dockerfile: 'Dockerfile',
   dart: 'Dart',
+  java: 'Java',
 };
 
 const keywords = {
@@ -19,6 +20,7 @@ const keywords = {
   python: 'False None True and as def for from if import in not return',
   yaml: 'env id if jobs name needs run steps',
   dart: 'async await bool catch class const else final get if null on return try',
+  java: 'boolean break case class default double else false for if int new null private public return static switch true void while',
   dockerfile: 'AS CMD COPY EXPOSE FROM RUN WORKDIR',
   m: 'and each else if in let null or then type',
 };
@@ -30,6 +32,7 @@ const keywordSets: Record<string, Set<string> | undefined> = {
   python: new Set(keywords.python.split(' ')),
   yaml: new Set(keywords.yaml.split(' ')),
   dart: new Set(keywords.dart.split(' ')),
+  java: new Set(keywords.java.split(' ')),
   dockerfile: new Set(keywords.dockerfile.split(' ')),
   m: new Set(keywords.m.split(' ')),
 };
