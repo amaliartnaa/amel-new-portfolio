@@ -12,6 +12,8 @@ export type PersonalProject = {
   imageAlt: string;
   imageSize?: { width: number; height: number };
   imageCaption?: string;
+  /** Shown in phone frames on the project card, instead of the laptop. */
+  phoneScreens?: { src: string; alt: string }[];
 };
 
 type InternshipProject = {
@@ -153,6 +155,16 @@ export const personalProjects: PersonalProject[] = [
     imageSize: { width: 1600, height: 900 },
     imageCaption:
       'The home page, a note, and the statistics page, shown with sample notes.',
+    phoneScreens: [
+      {
+        src: '/images/projects/sicatat-home.png',
+        alt: 'SiCatat home page with a list of colored notes',
+      },
+      {
+        src: '/images/projects/sicatat-detail.png',
+        alt: 'SiCatat note about integrals with a tag, an attachment, and a reminder',
+      },
+    ],
   },
   {
     slug: 'sea-catering',

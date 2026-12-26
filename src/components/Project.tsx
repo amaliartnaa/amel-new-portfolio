@@ -9,6 +9,7 @@ import { FaGithub } from 'react-icons/fa';
 import { internshipProjects, personalProjects } from '@/data/projects';
 
 import LaptopPreview from '@/components/LaptopPreview';
+import PhonePreview from '@/components/PhonePreview';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -203,11 +204,15 @@ export default function Project() {
                       )}
                     </div>
                   </div>
-                  <LaptopPreview
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fit={project.imageSize ? 'contain' : 'cover'}
-                  />
+                  {project.phoneScreens ? (
+                    <PhonePreview screens={project.phoneScreens} />
+                  ) : (
+                    <LaptopPreview
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fit={project.imageSize ? 'contain' : 'cover'}
+                    />
+                  )}
                 </Card>
               ))}
           </div>
