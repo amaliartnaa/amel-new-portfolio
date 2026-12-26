@@ -133,6 +133,28 @@ export const personalProjects: PersonalProject[] = [
     imageCaption: 'The to-do list app, running locally with sample tasks.',
   },
   {
+    slug: 'sicatat',
+    category: 'College',
+    name: 'SiCatat',
+    description:
+      'A mobile note-taking app for students, built by a team of five as the final project of the Emerging Technology course at ITS. Notes can have tags, photos, documents, and reminders. Each user has their own account, and the notes are stored online with Firebase.',
+    tech: [
+      'Flutter',
+      'Dart',
+      'Firebase Authentication',
+      'Cloud Firestore',
+      'Local Notifications',
+    ],
+    repository: 'https://github.com/amaliartnaa/FP-Teknologi-Berkembang',
+    isPrivate: false,
+    image: '/images/projects/sicatat.png',
+    imageAlt:
+      'Three SiCatat screens: a list of colored notes, the details of one note, and note statistics',
+    imageSize: { width: 1600, height: 900 },
+    imageCaption:
+      'The home page, a note, and the statistics page, shown with sample notes.',
+  },
+  {
     slug: 'sea-catering',
     name: 'SEA Catering',
     description:
