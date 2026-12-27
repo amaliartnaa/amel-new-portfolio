@@ -9,7 +9,7 @@ summary: The reviews told me to get the Pro. I got the Air instead, used it for 
 
 This was my desk on October 19, a few minutes after I finished setting it up:
 
-![A silver MacBook Air on a wooden desk on its first day, with a lake wallpaper on the screen](/images/blog/macbook-air-m5-first-day.jpg)
+![A silver MacBook Air on a wooden desk on its first day, with a lake wallpaper on the screen](/images/blog/macbook-air-m5-first-day.webp)
 
 It looks like a happy ending. But this was not the laptop I had planned to buy.
 

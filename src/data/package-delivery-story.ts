@@ -100,7 +100,7 @@ String distanceData = parts[5].trim();`,
       body: 'Dijkstra’s algorithm starts from one city and assumes that every other city is infinitely far away. Then it visits the nearest city first and asks a simple question: is it shorter to go through here? If the answer is yes, the distance is updated. It repeats this until no shorter way is left. A priority queue helps by keeping the nearest city at the front of the line.',
       images: [
         {
-          src: '/images/projects/stories/package-delivery-graph.png',
+          src: '/images/projects/stories/package-delivery-graph.webp',
           alt: 'Map of seven cities as a graph, with the route Surabaya, Semarang, Jakarta highlighted at 738 km against a direct distance of 782 km',
           caption:
             'A diagram I made from the distances in our file. Some roads are left out to keep it readable.',
@@ -140,7 +140,7 @@ while (!pq.isEmpty()) {
       body: 'The delivery starts with questions: who sends it, who receives it, from which city, and to which city. If a city is not in the file, the program says so and stops. It also stops when the package is declared illegal, or when the weight is not above 0 and up to 50 kg. It is better to refuse early than to calculate a route for a package that cannot be sent.',
       images: [
         {
-          src: '/images/projects/stories/package-delivery-input.png',
+          src: '/images/projects/stories/package-delivery-input.webp',
           alt: 'Terminal showing the questions about sender, receiver, weight, and package contents, answered with sample data',
           caption: 'The questions of the program, answered with sample data.',
           width: 1100,
@@ -223,7 +223,7 @@ if (isFragile) {
       body: 'The second mode uses a binary search tree. Every location is a node, and each node can have a smaller one on its left and a bigger one on its right. “Smaller” here means earlier in the alphabet. The program compares the province first, then the city, then the district. The first location that goes in becomes the root, and the others find their place below it.',
       images: [
         {
-          src: '/images/projects/stories/package-delivery-bst.png',
+          src: '/images/projects/stories/package-delivery-bst.webp',
           alt: 'Diagram of the binary search tree with Cibeunying as the root and nine other districts below it',
           caption:
             'A diagram I made of our tree, using the same rules and the same order as the code. Cibeunying went in first, so it is the root.',
@@ -252,7 +252,7 @@ return node;`,
       body: 'From the tree, the program can print every location, grouped by province, city, and district with its postal code. It can also search. You may type a province, a city, or a district, and upper or lower case does not matter. The search uses an in-order traversal: look at the left side, then the node itself, then the right side. That way, the results come out in alphabetical order.',
       images: [
         {
-          src: '/images/projects/stories/package-delivery-tree.png',
+          src: '/images/projects/stories/package-delivery-tree.webp',
           alt: 'Terminal listing locations in Java grouped by province, city, and district with postal codes',
           caption: 'All locations, already in order.',
           width: 1000,

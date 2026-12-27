@@ -145,7 +145,7 @@ export const projectStories: ProjectStory[] = [
     ],
     gallery: [
       {
-        src: '/images/projects/stories/mining-equipment.png',
+        src: '/images/projects/stories/mining-equipment.webp',
         alt: 'Equipment Performance page with a productivity scatter chart, excavator ranking, comparison table, and daily trend',
         caption:
           'This page compares the excavators by tonnage, operating hours, productivity, and median cycle time.',
@@ -153,7 +153,7 @@ export const projectStories: ProjectStory[] = [
         height: 1094,
       },
       {
-        src: '/images/projects/stories/mining-cycle-time.png',
+        src: '/images/projects/stories/mining-cycle-time.webp',
         alt: 'Cycle Time and Bottlenecks page with cycle components, duration distribution, route matrix, and queueing trend',
         caption:
           'Here you can see what makes up a cycle, and how much the durations vary.',
@@ -161,7 +161,7 @@ export const projectStories: ProjectStory[] = [
         height: 1094,
       },
       {
-        src: '/images/projects/stories/mining-time-usage.png',
+        src: '/images/projects/stories/mining-time-usage.webp',
         alt: 'Equipment Time Usage and Losses page with time allocation, delay Pareto, shift heatmap, and loss segments',
         caption:
           'This page separates delay, standby, and downtime, then ranks the reasons behind the delays.',
@@ -169,7 +169,7 @@ export const projectStories: ProjectStory[] = [
         height: 1094,
       },
       {
-        src: '/images/projects/stories/mining-equipment-detail.png',
+        src: '/images/projects/stories/mining-equipment-detail.webp',
         alt: 'Equipment Detail page for excavator HE4029 with trends, time allocation, shift timeline, and cycle records',
         caption:
           'And this is a closer look at one machine, HE4029, during the day shift.',
@@ -285,7 +285,7 @@ export const projectStories: ProjectStory[] = [
     ],
     gallery: [
       {
-        src: '/images/projects/stories/antara-ai-chat.png',
+        src: '/images/projects/stories/antara-ai-chat.webp',
         alt: 'Teman Baca AI chat answering a question about Before the Coffee Gets Cold, with topic settings and saved conversation status',
         caption:
           'Here is Teman Baca discussing a book. You can choose the topic and the book, allow or avoid spoilers, and turn on review search.',

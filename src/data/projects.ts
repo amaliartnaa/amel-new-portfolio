@@ -40,7 +40,7 @@ export const internshipProjects: InternshipProject[] = [
     description:
       'A full-stack recruitment platform developed during my first internship, at Satoria Group. The website supports seven HR process stages, from candidate registration and screening to multi-stage evaluation and employee data synchronization with the company’s HRMS. I developed responsive interfaces and integrated frontend components with backend APIs throughout an agile development cycle with the IT and HR teams.',
     tech: ['Next.js', 'TypeScript', 'Laravel'],
-    image: '/images/projects/satoria-career.png',
+    image: '/images/projects/satoria-career.webp',
     imageAlt:
       'Satoria Career Website homepage with job navigation and the headline Level Up Your Career with Satoria Group',
     imageSize: { width: 1600, height: 764 },
@@ -81,7 +81,7 @@ export const personalProjects: PersonalProject[] = [
       'A five-page Power BI report built as part of the Data Analyst for Mining Industry training at Institut Teknologi Bandung (ITB). It follows one week of mining activity, from daily production to individual haul cycles. It compares excavator productivity, breaks down cycle time, and shows where equipment hours are lost to delay, standby, and downtime.',
     tech: ['Power BI', 'SQL Server', 'T-SQL', 'DAX'],
     isPrivate: true,
-    image: '/images/projects/mining-operations.png',
+    image: '/images/projects/mining-operations.webp',
     imageAlt:
       'Mining Operations dashboard overview with production KPIs, daily tonnage, excavator ranking, cycle time, equipment time usage, and a delay Pareto chart',
     imageSize: { width: 1944, height: 1094 },
@@ -153,7 +153,7 @@ export const personalProjects: PersonalProject[] = [
     ],
     repository: 'https://github.com/amaliartnaa/FP-Teknologi-Berkembang',
     isPrivate: false,
-    image: '/images/projects/sicatat.png',
+    image: '/images/projects/sicatat.webp',
     imageAlt:
       'Three SiCatat screens: a list of colored notes, the details of one note, and note statistics',
     imageSize: { width: 1600, height: 900 },
@@ -161,11 +161,11 @@ export const personalProjects: PersonalProject[] = [
       'The home page, a note, and the statistics page, shown with sample notes.',
     phoneScreens: [
       {
-        src: '/images/projects/sicatat-home.png',
+        src: '/images/projects/sicatat-home.webp',
         alt: 'SiCatat home page with a list of colored notes',
       },
       {
-        src: '/images/projects/sicatat-detail.png',
+        src: '/images/projects/sicatat-detail.webp',
         alt: 'SiCatat note about integrals with a tag, an attachment, and a reminder',
       },
     ],
@@ -186,7 +186,7 @@ export const personalProjects: PersonalProject[] = [
     repository:
       'https://github.com/amaliartnaa/package-delivery-information-system',
     isPrivate: false,
-    image: '/images/projects/package-delivery.png',
+    image: '/images/projects/package-delivery.webp',
     imageAlt:
       'Two terminal windows: the menu of the delivery program, and a delivery summary from Surabaya to Jakarta',
     imageSize: { width: 1600, height: 900 },
@@ -203,7 +203,7 @@ export const personalProjects: PersonalProject[] = [
     repository: 'https://github.com/amaliartnaa/uts-pweb',
     isPrivate: false,
     website: 'https://amaliartnaa.github.io/uts-pweb/',
-    image: '/images/projects/fore-coffee.png',
+    image: '/images/projects/fore-coffee.webp',
     imageAlt:
       'Fore Coffee landing page with the headline Grind The Essentials beside a cup of latte',
     imageSize: { width: 1600, height: 900 },

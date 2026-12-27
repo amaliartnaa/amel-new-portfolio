@@ -48,7 +48,7 @@ The longer I worked on it, the less it felt like the right fit. In the end, I mo
 
 This is what that looks like in my [mining dashboard](/projects/mining-operations/), which I built with native visuals. Click the number (1), then change its font, size, or color in the panel (2).
 
-![Power BI with the Delay Share number selected and the format panel open, showing font, size, and color options](/images/blog/power-bi-format-pane.jpg)
+![Power BI with the Delay Share number selected and the format panel open, showing font, size, and color options](/images/blog/power-bi-format-pane.webp)
 
 ## When I think each one fits
 

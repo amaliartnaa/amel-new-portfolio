@@ -6,12 +6,21 @@ import type { StoryImage } from '@/data/project-stories';
 
 import { isPortrait, PrintedPhotoContent } from '@/components/PrintedPhoto';
 
-// How each photo lies in the pile, from the front to the back.
+// How each photo lies in the pile, from the front to the back. The photos
+// behind stick out to the right and the left in turn.
 const positions = [
-  'z-40 -translate-x-3 -rotate-2 sm:-translate-x-8',
-  'z-30 translate-x-5 rotate-6 hover:translate-x-8 sm:translate-x-16 sm:hover:translate-x-20',
-  'z-20 translate-x-7 rotate-[10deg] hover:translate-x-10 sm:translate-x-24 sm:hover:translate-x-28',
-  'z-10 translate-x-9 rotate-[14deg] hover:translate-x-12 sm:translate-x-32 sm:hover:translate-x-36',
+  'z-40 -rotate-1',
+  'z-30 translate-x-6 rotate-6 hover:translate-x-9 sm:translate-x-16 sm:hover:translate-x-20',
+  'z-20 -translate-x-6 -rotate-6 hover:-translate-x-9 sm:-translate-x-16 sm:hover:-translate-x-20',
+  'z-10 translate-x-9 rotate-[11deg] hover:translate-x-12 sm:translate-x-28 sm:hover:translate-x-32',
+];
+
+// The same pile for a narrow column. The page clips what sticks out.
+const compactPositions = [
+  'z-40 -rotate-1',
+  'z-30 translate-x-7 rotate-6 hover:translate-x-10',
+  'z-20 -translate-x-7 -rotate-6 hover:-translate-x-10',
+  'z-10 translate-x-10 rotate-[11deg] hover:translate-x-12',
 ];
 
 // The top photo while it is being pulled off the pile.
@@ -23,10 +32,17 @@ const pullDuration = 380;
  * Printed photos in a pile, like sheets of paper. Selecting the pile pulls the
  * top photo to the side, then slides it under the others.
  */
-export default function PhotoStack({ images }: { images: StoryImage[] }) {
+export default function PhotoStack({
+  images,
+  compact = false,
+}: {
+  images: StoryImage[];
+  compact?: boolean;
+}) {
   const [front, setFront] = useState(0);
   const [isPulling, setIsPulling] = useState(false);
   const next = (front + 1) % images.length;
+  const pile = compact ? compactPositions : positions;
 
   useEffect(() => {
     if (!isPulling) return;
@@ -49,7 +65,11 @@ export default function PhotoStack({ images }: { images: StoryImage[] }) {
 
   return (
     <div className='flex flex-col items-center'>
-      <div className='grid w-full max-w-4xl place-items-center overflow-hidden px-2 py-8'>
+      <div
+        className={`grid w-full max-w-4xl place-items-center px-2 py-8 ${
+          compact ? '' : 'overflow-hidden'
+        }`}
+      >
         {images.map((image, index) => {
           const isFront = index === front;
           // The others move up while the top photo is being pulled out.
@@ -58,7 +78,7 @@ export default function PhotoStack({ images }: { images: StoryImage[] }) {
           const position =
             isPulling && isFront
               ? pulledOut
-              : positions[Math.min(depth, positions.length - 1)];
+              : pile[Math.min(depth, pile.length - 1)];
 
           return (
             <button

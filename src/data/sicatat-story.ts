@@ -53,7 +53,7 @@ export const sicatatStory: ProjectStory = {
       body: 'A notes app is personal, so the first new thing was a door. When the app starts, an opening screen shows the SiCatat logo for two seconds, then the login page appears. New users register with a name, an email, and a password, then log in. Firebase Authentication creates the account and checks the password, so we never had to store one ourselves. Every account also receives a unique ID, called a UID, and that ID decides which notes the app opens. When something goes wrong, such as a wrong password or an email that is already used, the app explains it in plain Indonesian.',
       images: [
         {
-          src: '/images/projects/stories/sicatat-welcome.png',
+          src: '/images/projects/stories/sicatat-welcome.webp',
           alt: 'SiCatat opening screen with its logo, the register screen filled in with a sample name and email, and the login screen',
           caption:
             'The opening screen, the register page filled in with a made-up account, and the login page.',
@@ -153,7 +153,7 @@ export const sicatatStory: ProjectStory = {
       body: 'Cloud Firestore does not store data in tables with rows and columns, like Excel or SQL. It works more like folders and files. There is a collection called users, each account has its own place inside it, and the notes of that account live there. To find the right place, the app uses the UID from the login. This is where the two Firebase services meet.',
       images: [
         {
-          src: '/images/projects/stories/sicatat-firestore-console.png',
+          src: '/images/projects/stories/sicatat-firestore-console.webp',
           alt: 'Firebase Console showing one user, their notes collection, and the fields of one note, with IDs and note text covered',
           caption:
             'Our database in Firebase Console: a user, their notes, and the fields inside one note. I covered the IDs and the text of the note.',
@@ -177,7 +177,7 @@ export const sicatatStory: ProjectStory = {
       body: 'Separate folders are not enough if anyone can open them. Firestore has Security Rules, a list of who may do what, and Firebase checks it on its side for every request from the app. Our rules say that you must be logged in, and that your UID must match the name of the folder. Without both, the notes cannot be read, changed, or deleted. A new note must also carry the UID of the person who writes it.',
       images: [
         {
-          src: '/images/projects/stories/sicatat-firestore-rules.png',
+          src: '/images/projects/stories/sicatat-firestore-rules.webp',
           alt: 'Security Rules of SiCatat in Firebase Console, allowing access only when the logged-in UID matches the user folder',
           caption:
             'The Security Rules of SiCatat. The comments are in Indonesian and explain the same two checks.',
@@ -235,7 +235,7 @@ Future<void> deleteNote(String noteId) {
       body: 'Writing notes is easy. Finding the right one the night before an exam is harder. The home page can search titles and subtitles, filter by tag, and sort by the newest or oldest edit. Each tag also gets its own color, so you can recognize a subject before reading it. Nobody picks the color: the app calculates it from the name of the tag, so the same tag always looks the same.',
       images: [
         {
-          src: '/images/projects/stories/sicatat-find.png',
+          src: '/images/projects/stories/sicatat-find.webp',
           alt: 'SiCatat home page with colored note cards, next to the tag filter with All, Math, Physics, and Chemistry',
           caption: 'The home page, and the filter that opens from the bottom.',
           width: 1600,
@@ -258,7 +258,7 @@ Future<void> deleteNote(String noteId) {
       body: 'Some notes are not text. It can be a photo of the whiteboard, or slides from the lecturer. From the paperclip button, you can take a picture, choose one from the gallery, or pick a document such as a PDF, Word, or PowerPoint file. The app then copies the file into its own storage, so the attachment stays even if the original is deleted. Tapping a photo in the editor opens it in full screen.',
       images: [
         {
-          src: '/images/projects/stories/sicatat-attachments.png',
+          src: '/images/projects/stories/sicatat-attachments.webp',
           alt: 'SiCatat note editor, next to a dialog with three choices: camera, media files, and other files',
           caption:
             'The editor, and the three ways to add an attachment: camera, gallery, or another file.',
@@ -289,7 +289,7 @@ setState(() {
       body: 'A note about a deadline is only useful if you remember to open it. You can pick a date and time for a note, and the app schedules a notification on the phone for that moment. All upcoming reminders are also listed in one place, starting with the nearest. If you remove the reminder or move the note to the trash, the notification is cancelled too.',
       images: [
         {
-          src: '/images/projects/stories/sicatat-reminders.png',
+          src: '/images/projects/stories/sicatat-reminders.webp',
           alt: 'SiCatat reminder page set for Sunday at 7 PM, next to the Reminder Center with three upcoming reminders',
           caption:
             'Setting a reminder, and the Reminder Center with everything that is coming up.',
@@ -354,7 +354,7 @@ if (_reminder != null &&
   ],
   gallery: [
     {
-      src: '/images/projects/stories/sicatat-login.png',
+      src: '/images/projects/stories/sicatat-login.webp',
       alt: 'SiCatat login screen, next to the app menu with Home, Reminder Center, Archive, Trash, Statistics, and Settings',
       caption:
         'The login page, and the menu that connects every part of the app.',
@@ -362,7 +362,7 @@ if (_reminder != null &&
       height: 900,
     },
     {
-      src: '/images/projects/stories/sicatat-dark.png',
+      src: '/images/projects/stories/sicatat-dark.webp',
       alt: 'SiCatat settings page with a dark mode switch, next to the home page in dark mode',
       caption:
         'The settings page, and the home page in dark mode. The reminder times are too dark to read comfortably there, something we should have caught.',
