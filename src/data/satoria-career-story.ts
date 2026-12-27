@@ -118,7 +118,7 @@ export const satoriaCareerStory: ProjectStory = {
           height: 908,
         },
         {
-          src: '/images/projects/stories/satoria-web-schedule.jpg',
+          src: '/images/projects/stories/satoria-web-schedule.webp',
           alt: 'Evaluation panel with the schedule of a psychological test',
           caption: 'Setting the schedule for a psychological test.',
           width: 1891,
@@ -153,14 +153,14 @@ export const satoriaCareerStory: ProjectStory = {
           height: 488,
         },
         {
-          src: '/images/projects/stories/satoria-web-history.jpg',
+          src: '/images/projects/stories/satoria-web-history.webp',
           alt: 'HR history page listing evaluations by date, step, and candidate',
           caption: 'The history of what HR has done, filled with test data.',
           width: 1920,
           height: 1100,
         },
         {
-          src: '/images/projects/stories/satoria-meeting.jpg',
+          src: '/images/projects/stories/satoria-meeting.webp',
           alt: 'People sitting around a long wooden table with laptops, in a room with brick walls and whiteboards',
           caption: 'Laptops open, feedback coming in',
           width: 1600,

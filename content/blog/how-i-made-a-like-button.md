@@ -9,7 +9,7 @@ summary: The like button on this website looks simple. Behind the small heart, t
 
 There is a small heart on this page, right under the title. There is another one at the end.
 
-![The top of this note, with a ring around the like button next to the reading time and the views](/images/blog/like-button-on-page.png)
+![The top of this note, with a ring around the like button next to the reading time and the views](/images/blog/like-button-on-page.webp)
 
 If you click it, it turns pink and the number goes up by one.
 

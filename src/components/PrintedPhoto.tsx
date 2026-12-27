@@ -7,7 +7,7 @@ const handwriting = Caveat({ subsets: ['latin'], weight: '500' });
 
 export const isPortrait = (image: StoryImage) => image.width < image.height;
 
-/** The photo and its written note, without the paper around them. */
+/** The photo and its written note, if it has one, without the paper around them. */
 export function PrintedPhotoContent({ image }: { image: StoryImage }) {
   return (
     <>
@@ -19,11 +19,13 @@ export function PrintedPhotoContent({ image }: { image: StoryImage }) {
         sizes={isPortrait(image) ? '240px' : '380px'}
         className='h-auto w-full'
       />
-      <span
-        className={`${handwriting.className} mt-3 block px-1 text-center text-xl leading-6 text-neutral-800`}
-      >
-        {image.caption}
-      </span>
+      {image.caption && (
+        <span
+          className={`${handwriting.className} mt-3 block px-1 text-center text-xl leading-6 text-neutral-800`}
+        >
+          {image.caption}
+        </span>
+      )}
     </>
   );
 }

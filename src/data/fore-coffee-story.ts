@@ -88,7 +88,7 @@ export const foreCoffeeStory: ProjectStory = {
       body: 'The opening section has one big sentence, “Grind The Essentials”, next to a cup of latte. Below it, the About section explains where the name comes from and what the tagline means. The dark green is used for the main headings, with olive for smaller ones and cream for the background, so the page keeps the feeling of the brand.',
       images: [
         {
-          src: '/images/projects/stories/fore-coffee-story.png',
+          src: '/images/projects/stories/fore-coffee-story.webp',
           alt: 'Our Story section with a photo of a coffee shop on the left and text about the brand on the right',
           caption:
             'The About section: a photo on one side, the story on the other.',
@@ -102,7 +102,7 @@ export const foreCoffeeStory: ProjectStory = {
       body: 'The menu shows six drinks, each with a photo, a price, and a short description. Every row has two drinks. In Bootstrap’s twelve columns, a photo takes two and a description takes four, so two drinks fill the row exactly. On a phone, everything stacks into a single column.',
       images: [
         {
-          src: '/images/projects/stories/fore-coffee-menu.png',
+          src: '/images/projects/stories/fore-coffee-menu.webp',
           alt: 'Our Menu section with six iced coffee drinks in two columns, each with a price and a description',
           caption: 'Six drinks, two in each row.',
           width: 1280,
@@ -133,7 +133,7 @@ export const foreCoffeeStory: ProjectStory = {
       body: 'The Collaboration section has eleven cards of brands and people that worked with Fore Coffee. After that come three testimonials and three members of the team. The collaboration and team cards grow a little when the cursor is over them. It is a small effect, made with two lines of CSS, but it makes the page feel less still.',
       images: [
         {
-          src: '/images/projects/stories/fore-coffee-collaboration.png',
+          src: '/images/projects/stories/fore-coffee-collaboration.webp',
           alt: 'Collaboration section with a grid of partner cards',
           caption: 'The collaboration cards. Each one grows slightly on hover.',
           width: 1280,
@@ -226,7 +226,7 @@ function isValidEmail(email) {
   ],
   gallery: [
     {
-      src: '/images/projects/stories/fore-coffee-mobile.png',
+      src: '/images/projects/stories/fore-coffee-mobile.webp',
       alt: 'Three phone screens showing the opening section, the brand story, and the drink menu',
       caption:
         'The opening, the story, and the menu at phone size. The columns become a single one.',

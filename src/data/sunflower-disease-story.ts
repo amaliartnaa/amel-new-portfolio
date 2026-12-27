@@ -129,7 +129,7 @@ np.save('test_feat_5kelas.npy', test_feat)`,
       ],
       images: [
         {
-          src: '/images/projects/stories/sunflower-features.png',
+          src: '/images/projects/stories/sunflower-features.webp',
           alt: 'Two scatter plots, t-SNE and PCA, of the test photos coloured by class, with healthy flowers and gray mold far from the leaf classes',
           caption:
             'Each dot is one test photo. Healthy flowers (purple) and gray mold (blue) sit in their own corners, while downy mildew (red) and leaf scars (orange) overlap.',
@@ -268,7 +268,7 @@ prediction = categories[knn_model.predict(feat)[0]]`,
   ],
   gallery: [
     {
-      src: '/images/projects/stories/sunflower-predictions.jpg',
+      src: '/images/projects/stories/sunflower-predictions.webp',
       alt: 'Six test photos of sunflowers and leaves with correct predictions written in green',
       caption:
         'Six random test photos with the prediction on the first line and the true class on the second. Green means the model got it right.',

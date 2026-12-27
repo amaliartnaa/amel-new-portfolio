@@ -200,7 +200,7 @@ CMD ["node", "dist/app/server/index.js"]`,
       body: 'To deploy on its own, the pipeline has to log in to Google Cloud, reach the database, and talk to Sentry. For that, we created a service account, which is an account for a program instead of a person. Its key and the other passwords are stored in GitHub Secrets. The workflow only mentions them by name, and GitHub fills in the values while it runs.',
       images: [
         {
-          src: '/images/projects/stories/devops-secrets.png',
+          src: '/images/projects/stories/devops-secrets.webp',
           alt: 'List of repository secret names in GitHub, such as DB_HOST, GCP_SA_KEY, and SENTRY_AUTH_TOKEN, with their values hidden',
           caption:
             'The secrets used by the workflow. GitHub shows the names, but never the values.',
@@ -294,7 +294,7 @@ CMD ["node", "dist/app/server/index.js"]`,
       body: 'An image contains more than our own code. It also carries an operating system and many packages written by other people, and any of them can have a known security problem. Google Artifact Registry can scan an image and compare its contents with a public list of those problems, called CVEs.',
       images: [
         {
-          src: '/images/projects/stories/devops-scan.png',
+          src: '/images/projects/stories/devops-scan.webp',
           alt: 'Vulnerability scan of one Docker image with four findings, all with a fix available',
           caption: 'The scan result for one of our frontend images.',
           width: 1630,

@@ -8,6 +8,8 @@ import { RiReactjsFill } from 'react-icons/ri';
 import { SiExpress, SiGo, SiNextdotjs, SiTailwindcss } from 'react-icons/si';
 import { TbBrandPrisma } from 'react-icons/tb';
 
+import { aboutPhotos } from '@/data/about-photos';
+
 import AboutAvatar from '@/components/AboutAvatar';
 import {
   PowerAppsIcon,
@@ -15,7 +17,11 @@ import {
   PowerBiIcon,
   SharePointIcon,
 } from '@/components/MicrosoftIcons';
+import PhotoStack from '@/components/PhotoStack';
 import PythonIcon from '@/components/PythonIcon';
+
+// The pixel character is hidden for now. Set this to true to show it again.
+const showPixelAvatar = false;
 
 const skillGroups = [
   {
@@ -173,7 +179,11 @@ export default function About() {
             ))}
           </motion.div>
           <div className='lg:col-start-2 lg:row-start-1'>
-            <AboutAvatar />
+            {showPixelAvatar ? (
+              <AboutAvatar />
+            ) : (
+              <PhotoStack images={aboutPhotos} compact />
+            )}
           </div>
         </div>
         <motion.div

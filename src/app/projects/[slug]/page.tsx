@@ -43,6 +43,11 @@ function getImageSize(project: (typeof storyProjects)[number]) {
   return project.imageSize ?? { width: 1280, height: 900 };
 }
 
+/** Some apps cannot preview WebP, so shared links use the original PNG. */
+function getShareImage(project: (typeof storyProjects)[number]) {
+  return project.image.replace(/\.webp$/, '.png');
+}
+
 export function generateMetadata({ params }: PageProps): Metadata {
   const { project, story } = getProject(params.slug);
   const title = `${project.name} — Behind the Project`;
@@ -57,14 +62,18 @@ export function generateMetadata({ params }: PageProps): Metadata {
       url,
       type: 'article',
       images: [
-        { url: project.image, ...getImageSize(project), alt: project.imageAlt },
+        {
+          url: getShareImage(project),
+          ...getImageSize(project),
+          alt: project.imageAlt,
+        },
       ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description: story.intro,
-      images: [project.image],
+      images: [getShareImage(project)],
     },
   };
 }

@@ -21,7 +21,7 @@ const projects = [
     description:
       'A website for Information System Expo 2024, an annual event organized by the Information Systems Department of Institut Teknologi Sepuluh Nopember.',
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript'],
-    image: '/images/projects/ise.png',
+    image: '/images/projects/ise.webp',
     imageSize: { width: 1380, height: 793 },
   },
   {
@@ -29,7 +29,7 @@ const projects = [
     description:
       'A website for the branding needs of AMPP ITS Student Chapter. This is my first collaborative project using Next.js',
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript'],
-    image: '/images/projects/ampp.png',
+    image: '/images/projects/ampp.webp',
     imageSize: { width: 1380, height: 793 },
   },
   {
@@ -37,7 +37,7 @@ const projects = [
     description:
       'A progressive web app that provides pickup, drop-off, and logistics services for students.',
     tech: ['Next.js', 'Tailwind CSS', 'TypeScript'],
-    image: ['/images/projects/anjemin.png', '/images/projects/anjemin-2.png'],
+    image: ['/images/projects/anjemin.webp', '/images/projects/anjemin-2.webp'],
     imageSize: { width: 1308, height: 2708 },
   },
 ];
