@@ -4,6 +4,7 @@ date: 2026-12-26
 category: Learning
 tags: [Animation, Canvas, TypeScript]
 cover: /images/blog/cover-star-animation.jpg
+wideCover: /images/blog/wide-star-animation.jpg
 summary: Scroll down my home page and the stars start to move. There is no video behind it, only 35 dots that always know where to go next.
 ---
 

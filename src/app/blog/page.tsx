@@ -48,6 +48,9 @@ export default function BlogPage() {
           <p className='mt-6 max-w-3xl text-lg leading-relaxed text-neutral-400 sm:text-xl'>
             {blogConfig.description}
           </p>
+          <p className='mt-4 max-w-2xl leading-7 text-neutral-500'>
+            {blogConfig.disclaimer}
+          </p>
           <BlogList posts={posts} />
         </div>
       </main>
