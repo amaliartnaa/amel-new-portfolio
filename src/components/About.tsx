@@ -94,7 +94,7 @@ export default function About() {
               transition={{ duration: 0.8, ease: 'easeOut' }}
               className='max-w-3xl space-y-4'
             >
-              <h1 className='text-4xl sm:text-5xl font-bold'>
+              <h1 className='text-4xl sm:text-5xl font-medium'>
                 Ratna Amalia Azzahra
               </h1>
             </motion.div>
@@ -106,32 +106,23 @@ export default function About() {
             >
               <p>
                 Hello! You can call me{' '}
-                <span className='font-bold text-white'>Amel</span>. I graduated
-                in 2026 with a degree in Information Systems from Institut
-                Teknologi Sepuluh Nopember (ITS) in Surabaya, Indonesia.
+                <span className='font-medium text-white'>Amel</span>. I
+                graduated in 2026 with a degree in Information Systems from
+                Institut Teknologi Sepuluh Nopember (ITS) in Surabaya,
+                Indonesia.
               </p>
               <p>
-                At first, I wasn’t sure which area of technology I wanted to
-                focus on. But in 2023, I discovered my passion for web
-                development, particularly frontend development. During my
-                studies, I sharpened my software development skills while
-                actively participating in student organizations and event
-                committees. These experiences gave me the opportunity to build
-                websites for the committees I was part of.
+                I started by making websites for student committees, and that
+                grew into two years of web development. Now I work on digital
+                transformation (DX) at Toyota Motor Manufacturing Indonesia,
+                turning manual quality reports into Power BI dashboards and
+                Power Apps.
               </p>
               <p>
-                I’m interested in natural language processing, context-aware
-                recommendations, and predictive modeling for practical
-                decision-making. I’m particularly curious about how these
-                systems uncover meaningful patterns, understand context, and
-                support informed decisions. I also want to explore how to
-                evaluate these systems and integrate their outputs into
-                applications that people can use.
+                I like building software that helps people understand their data
+                and decide what to do next.
               </p>
-              <p>
-                Over time, I’ve developed a strong preference for certain tech
-                stacks, which have become my go-to tools:
-              </p>
+              <p>These are the tools I use most:</p>
             </motion.div>
           </div>
           <motion.div

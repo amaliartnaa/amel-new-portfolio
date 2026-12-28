@@ -10,6 +10,19 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 
+/** Shows the words between ** and ** in the highlight color. */
+function Highlighted({ text }: { text: string }) {
+  return text.split('**').map((part, index) =>
+    index % 2 === 1 ? (
+      <strong key={index} className='font-medium text-highlight'>
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function Experience() {
   return (
     <section
@@ -17,7 +30,7 @@ export default function Experience() {
       aria-labelledby='experiences-heading'
       className='mt-16 w-full'
     >
-      <h2 id='experiences-heading' className='mb-8 text-4xl font-bold'>
+      <h2 id='experiences-heading' className='mb-8 text-4xl font-medium'>
         Experiences
       </h2>
       <div className='flex flex-col gap-6'>
@@ -69,7 +82,7 @@ export default function Experience() {
                 <ul className='list-disc space-y-3 pl-5 text-sm leading-relaxed text-neutral-300 md:text-base'>
                   {exp.descriptions.map((description) => (
                     <li key={description} className='pl-1'>
-                      {description}
+                      <Highlighted text={description} />
                     </li>
                   ))}
                 </ul>

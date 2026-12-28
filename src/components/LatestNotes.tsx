@@ -21,14 +21,15 @@ export default function LatestNotes({ posts }: { posts: BlogPostSummary[] }) {
       className='relative px-6 pb-24 text-white md:px-32 md:pb-32'
     >
       <div className='flex flex-wrap items-end justify-between gap-4'>
-        <h2 id='latest-notes' className='scroll-mt-32 text-3xl font-bold'>
+        <h2 id='latest-notes' className='scroll-mt-32 text-3xl font-medium'>
           Latest notes
         </h2>
         <Link
           href='/blog'
           className='inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white'
         >
-          See all notes <ArrowRight size={16} aria-hidden='true' />
+          See all notes{' '}
+          <ArrowRight size={16} aria-hidden='true' className='text-highlight' />
         </Link>
       </div>
       <ul className='group/list mt-8 border-t border-neutral-800'>

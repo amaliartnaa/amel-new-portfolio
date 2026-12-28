@@ -4,7 +4,7 @@ import { getBlogPosts } from '@/lib/blog';
 
 import BlogList from '@/components/BlogList';
 import Footer from '@/components/Footer';
-import Navbar from '@/components/Navbar';
+import { SkyGlow } from '@/components/NightSky';
 import StarField from '@/components/StarField';
 
 import { blogConfig } from '@/constant/blog';
@@ -38,11 +38,11 @@ export default function BlogPage() {
 
   return (
     <>
-      <Navbar />
-      <main className='relative min-h-screen overflow-hidden'>
+      <main className='relative isolate min-h-screen overflow-hidden'>
+        <SkyGlow />
         <StarField />
         <div className='relative mx-auto max-w-[1536px] px-5 pb-24 pt-32 sm:px-10 lg:px-24 lg:pt-40'>
-          <h1 className='text-4xl font-bold tracking-tight sm:text-6xl'>
+          <h1 className='text-4xl font-medium tracking-tight sm:text-6xl'>
             {blogConfig.title}
           </h1>
           <p className='mt-6 max-w-3xl text-lg leading-relaxed text-neutral-400 sm:text-xl'>

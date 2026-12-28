@@ -105,7 +105,7 @@ export default function CodeSnippet({
   const label = languageLabels[language] ?? language;
 
   return (
-    <figure className='mt-5 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950'>
+    <figure className='mt-5 overflow-hidden rounded-xl border border-neutral-800 bg-card'>
       <figcaption className='flex items-center justify-between gap-4 border-b border-neutral-800 px-4 py-2.5 text-xs'>
         <span className='min-w-0 truncate font-mono text-neutral-300'>
           {title ?? label}

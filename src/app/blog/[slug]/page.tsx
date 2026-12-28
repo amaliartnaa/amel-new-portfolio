@@ -8,7 +8,7 @@ import { formatDate } from '@/lib/format-date';
 
 import Footer from '@/components/Footer';
 import MarkdownContent from '@/components/MarkdownContent';
-import Navbar from '@/components/Navbar';
+import { SkyGlow } from '@/components/NightSky';
 import NoteTags from '@/components/NoteTags';
 import {
   LikePrompt,
@@ -59,8 +59,8 @@ export default function BlogPostPage({ params }: PageProps) {
 
   return (
     <PageStatsProvider key={post.slug} path={`blog/${post.slug}`}>
-      <Navbar />
-      <main className='relative min-h-screen overflow-hidden'>
+      <main className='relative isolate min-h-screen overflow-hidden'>
+        <SkyGlow />
         <StarField />
         <article className='relative mx-auto max-w-[1536px] px-5 pb-24 pt-32 sm:px-10 lg:px-24 lg:pt-40'>
           <Link
@@ -75,7 +75,7 @@ export default function BlogPostPage({ params }: PageProps) {
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               {post.draft && ' · Draft'}
             </p>
-            <h1 className='mt-5 text-4xl font-bold tracking-tight sm:text-5xl'>
+            <h1 className='mt-5 text-4xl font-medium tracking-tight sm:text-5xl'>
               {post.title}
             </h1>
             <p className='mt-6 text-lg leading-relaxed text-neutral-400 sm:text-xl'>

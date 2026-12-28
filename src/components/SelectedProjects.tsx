@@ -22,14 +22,18 @@ export default function SelectedProjects() {
       className='relative px-6 pb-24 text-white md:px-32 md:pb-32'
     >
       <div className='flex flex-wrap items-end justify-between gap-4'>
-        <h2 id='selected-projects' className='scroll-mt-32 text-3xl font-bold'>
+        <h2
+          id='selected-projects'
+          className='scroll-mt-32 text-3xl font-medium'
+        >
           Selected projects
         </h2>
         <Link
           href='/projects'
           className='inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white'
         >
-          See all projects <ArrowRight size={16} aria-hidden='true' />
+          See all projects{' '}
+          <ArrowRight size={16} aria-hidden='true' className='text-highlight' />
         </Link>
       </div>
       <ul className='mt-8 grid gap-5 lg:grid-cols-3'>
@@ -43,7 +47,7 @@ export default function SelectedProjects() {
           >
             <Link
               href={`/projects/${project.slug}`}
-              className='group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 transition-colors hover:border-neutral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
+              className='group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-card transition-colors hover:border-neutral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
             >
               <div className='relative aspect-video overflow-hidden border-b border-neutral-800'>
                 <Image

@@ -16,7 +16,7 @@ export default function Contact() {
       <PaperPlane className='absolute left-1/2 top-0 w-56 -translate-x-1/4 overflow-visible md:w-[22rem]' />
       <h2
         id='contact'
-        className={`${signatureFont.className} relative text-7xl font-normal md:text-8xl`}
+        className={`${signatureFont.className} relative scroll-mt-48 text-7xl font-normal md:text-8xl`}
       >
         Say hello
       </h2>

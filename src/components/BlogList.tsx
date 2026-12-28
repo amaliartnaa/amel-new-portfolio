@@ -73,7 +73,7 @@ export default function BlogList({ posts }: { posts: BlogPostSummary[] }) {
           <li key={post.slug}>
             <Link
               href={`/blog/${post.slug}`}
-              className='flex h-full flex-col rounded-2xl border border-neutral-800 bg-neutral-950 p-6 transition-colors hover:border-neutral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
+              className='flex h-full flex-col rounded-2xl border border-neutral-800 bg-card p-6 transition-colors hover:border-neutral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
             >
               <div className='grid grid-cols-[minmax(0,1fr)_auto] gap-x-5'>
                 <div>

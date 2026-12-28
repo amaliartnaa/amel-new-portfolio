@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', ...defaultTheme.fontFamily.sans],
+        sans: ['var(--font-main)', ...defaultTheme.fontFamily.sans],
       },
       colors: {
         primary: {
@@ -43,6 +43,8 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        /** Blue-violet, for links and small details. */
+        highlight: 'hsl(var(--highlight))',
       },
       keyframes: {
         twinkle: {

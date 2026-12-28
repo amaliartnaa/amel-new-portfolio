@@ -12,7 +12,7 @@ import { storyProjects } from '@/data/projects';
 
 import CodeSnippet from '@/components/CodeSnippet';
 import Footer from '@/components/Footer';
-import Navbar from '@/components/Navbar';
+import { SkyGlow } from '@/components/NightSky';
 import {
   LikePrompt,
   PageStatsBar,
@@ -138,8 +138,8 @@ export default function ProjectStoryPage({ params }: PageProps) {
 
   return (
     <PageStatsProvider key={project.slug} path={`projects/${project.slug}`}>
-      <Navbar />
-      <main className='relative overflow-hidden'>
+      <main className='relative isolate overflow-hidden'>
+        <SkyGlow />
         <StarField />
         <article className='relative mx-auto max-w-[1536px] px-5 pb-24 pt-32 sm:px-10 lg:px-24 lg:pt-40'>
           <Link
@@ -154,7 +154,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
             <p className='text-xs font-medium uppercase tracking-[0.2em] text-neutral-500'>
               {category} project · Behind the Project
             </p>
-            <h1 className='mt-5 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl'>
+            <h1 className='mt-5 text-4xl font-medium tracking-tight sm:text-6xl lg:text-7xl'>
               {project.name}
             </h1>
             <p className='mt-6 max-w-3xl text-lg leading-relaxed text-neutral-400 sm:text-xl'>
@@ -274,7 +274,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                     {story.studied.topics.map((topic) => (
                       <li
                         key={topic.title}
-                        className='flex flex-col rounded-2xl border border-neutral-800 bg-neutral-950 p-6'
+                        className='flex flex-col rounded-2xl border border-neutral-800 bg-card p-6'
                       >
                         <h3 className='text-base font-semibold'>
                           {topic.title}
@@ -313,7 +313,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
               {story.requestFlow && (
                 <section
                   id='backend-ai'
-                  className='scroll-mt-28 rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:p-8'
+                  className='scroll-mt-28 rounded-2xl border border-neutral-800 bg-card p-6 sm:p-8'
                 >
                   <p className='text-xs uppercase tracking-widest text-neutral-500'>
                     Backend & AI · Request flow
@@ -464,7 +464,7 @@ export default function ProjectStoryPage({ params }: PageProps) {
                   {story.decisions.map((decision) => (
                     <div
                       key={decision.title}
-                      className='rounded-2xl border border-neutral-800 bg-neutral-950 p-6'
+                      className='rounded-2xl border border-neutral-800 bg-card p-6'
                     >
                       <h3 className='text-lg font-semibold'>
                         {decision.title}

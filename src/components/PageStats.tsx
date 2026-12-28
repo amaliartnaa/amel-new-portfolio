@@ -216,7 +216,7 @@ export function LikePrompt({ message }: { message: string }) {
   if (unavailable) return null;
 
   return (
-    <div className='mt-20 flex flex-col items-start justify-between gap-5 rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:flex-row sm:items-center'>
+    <div className='mt-20 flex flex-col items-start justify-between gap-5 rounded-2xl border border-neutral-800 bg-card p-6 sm:flex-row sm:items-center'>
       <div>
         <h2 className='text-lg font-semibold'>Thank you for reading</h2>
         <p className='mt-1 text-sm leading-7 text-neutral-400'>{message}</p>

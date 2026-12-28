@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -56,26 +57,21 @@ const techLists: Record<ProjectTab, string[][]> = {
   Contributor: projects.map(({ tech }) => tech),
 };
 const allTechLists = Object.values(techLists).flat();
-const techOptions = Array.from(new Set(allTechLists.flat()))
-  .map((name) => ({
-    name,
-    count: allTechLists.filter((list) => list.includes(name)).length,
-  }))
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+const techNames = Array.from(new Set(allTechLists.flat()));
 
 function TechBadges({
   tech,
   highlighted,
 }: {
   tech: string[];
-  highlighted: string | null;
+  highlighted: string[];
 }) {
   return (
     <div className='flex flex-wrap gap-2'>
       {tech.map((name) => (
         <Badge
           key={name}
-          variant={name === highlighted ? 'default' : 'secondary'}
+          variant={highlighted.includes(name) ? 'default' : 'secondary'}
         >
           {name}
         </Badge>
@@ -93,12 +89,21 @@ export default function Project() {
     if (linkedTab) setActiveTab(linkedTab);
   }, []);
 
-  const [selectedTech, setSelectedTech] = React.useState<string | null>(null);
-  const usesTech = ({ tech }: { tech: string[] }) =>
-    !selectedTech || tech.includes(selectedTech);
-  const matchCount = techOptions.find(
-    ({ name }) => name === selectedTech
-  )?.count;
+  const [selectedTech, setSelectedTech] = React.useState<string[]>([]);
+  const isFiltering = selectedTech.length > 0;
+  /** A project must use everything that is selected. */
+  const hasSelected = (tech: string[]) =>
+    selectedTech.every((name) => tech.includes(name));
+  const usesTech = ({ tech }: { tech: string[] }) => hasSelected(tech);
+  const matchingLists = allTechLists.filter(hasSelected);
+  // Options that would leave no projects are not offered.
+  const techOptions = techNames
+    .map((name) => ({
+      name,
+      count: matchingLists.filter((list) => list.includes(name)).length,
+    }))
+    .filter(({ count }) => count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
   const tabId = React.useId();
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
@@ -132,7 +137,7 @@ export default function Project() {
   return (
     <section className='w-full mt-40'>
       <motion.h1
-        className='text-4xl font-bold mb-8'
+        className='text-4xl font-medium mb-8'
         initial={{ opacity: 0, x: -50 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
@@ -140,12 +145,31 @@ export default function Project() {
         My Projects
       </motion.h1>
       <div className='mb-8 flex flex-col-reverse items-start gap-4 lg:flex-row lg:items-center lg:justify-between'>
-        {selectedTech ? (
-          <p role='status' className='text-neutral-400'>
-            <span className='font-medium text-white'>{matchCount}</span>{' '}
-            {matchCount === 1 ? 'project uses' : 'projects use'}{' '}
-            <span className='font-medium text-white'>{selectedTech}</span>
-          </p>
+        {isFiltering ? (
+          <div className='flex flex-wrap items-center gap-2 text-neutral-400'>
+            <p role='status' className='mr-1'>
+              <span className='font-medium text-white'>
+                {matchingLists.length}
+              </span>{' '}
+              {matchingLists.length === 1 ? 'project uses' : 'projects use'}{' '}
+              <span className='sr-only'>{selectedTech.join(' and ')}</span>
+            </p>
+            {selectedTech.map((name) => (
+              <Button
+                key={name}
+                variant='outline'
+                size='sm'
+                aria-label={`Remove ${name}`}
+                onClick={() =>
+                  setSelectedTech(selectedTech.filter((item) => item !== name))
+                }
+                className='rounded-full border-highlight/40 bg-highlight/10 text-white hover:bg-highlight/20 hover:text-white'
+              >
+                {name}
+                <X aria-hidden='true' />
+              </Button>
+            ))}
+          </div>
         ) : (
           <div
             role='tablist'
@@ -183,33 +207,33 @@ export default function Project() {
           onChange={setSelectedTech}
         />
       </div>
-      <div className={selectedTech ? 'space-y-6' : undefined}>
+      <div className={isFiltering ? 'space-y-6' : undefined}>
         {tabs.map((tab) => (
           <div
             key={tab}
-            role={selectedTech ? undefined : 'tabpanel'}
+            role={isFiltering ? undefined : 'tabpanel'}
             id={`${tabId}-${tab}-panel`}
-            aria-labelledby={selectedTech ? undefined : `${tabId}-${tab}-tab`}
+            aria-labelledby={isFiltering ? undefined : `${tabId}-${tab}-tab`}
             hidden={
-              selectedTech
-                ? !techLists[tab].some((list) => list.includes(selectedTech))
+              isFiltering
+                ? !techLists[tab].some(hasSelected)
                 : activeTab !== tab
             }
-            tabIndex={selectedTech ? undefined : 0}
+            tabIndex={isFiltering ? undefined : 0}
           >
             <div className='space-y-6'>
               {tab === 'Internship' &&
                 internshipProjects.filter(usesTech).map((project) => (
                   <Card
                     key={project.name}
-                    className='grid gap-8 border-neutral-800 bg-black p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
+                    className='grid gap-8 border-neutral-800 bg-background p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
                   >
                     <div className='flex min-w-0 flex-col gap-6'>
                       <div className='space-y-3'>
                         <Badge className='border-neutral-700 bg-neutral-900 text-neutral-300'>
                           Internship
                         </Badge>
-                        <h2 className='text-lg font-bold md:text-2xl'>
+                        <h2 className='text-lg font-medium md:text-2xl'>
                           {project.name}
                         </h2>
                         <p className='text-sm text-neutral-400'>
@@ -242,14 +266,14 @@ export default function Project() {
                 projects.filter(usesTech).map((project) => (
                   <Card
                     key={project.name}
-                    className='grid gap-8 border-neutral-800 bg-black p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
+                    className='grid gap-8 border-neutral-800 bg-background p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
                   >
                     <div className='flex min-w-0 flex-col gap-6'>
                       <div className='space-y-3'>
                         <Badge className='border-neutral-700 bg-neutral-900 text-neutral-300'>
                           Contributor
                         </Badge>
-                        <h2 className='text-lg font-bold md:text-2xl'>
+                        <h2 className='text-lg font-medium md:text-2xl'>
                           {project.name}
                         </h2>
                       </div>
@@ -302,14 +326,14 @@ export default function Project() {
                 .map((project) => (
                   <Card
                     key={project.name}
-                    className='grid gap-8 border-neutral-800 bg-black p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
+                    className='grid gap-8 border-neutral-800 bg-background p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center'
                   >
                     <div className='flex min-w-0 flex-col gap-6'>
                       <div className='space-y-3'>
                         <Badge className='border-neutral-700 bg-neutral-900 text-neutral-300'>
                           {tab}
                         </Badge>
-                        <h2 className='text-lg font-bold md:text-2xl'>
+                        <h2 className='text-lg font-medium md:text-2xl'>
                           {project.name}
                         </h2>
                       </div>
@@ -333,7 +357,7 @@ export default function Project() {
                           <Button
                             asChild
                             variant='outline'
-                            className='w-fit border-neutral-700 bg-black hover:bg-neutral-900 hover:text-white'
+                            className='w-fit border-neutral-700 bg-background hover:bg-neutral-900 hover:text-white'
                           >
                             <a
                               aria-label={`View ${project.name} on GitHub${
@@ -352,7 +376,7 @@ export default function Project() {
                           <Button
                             asChild
                             variant='outline'
-                            className='w-fit border-neutral-700 bg-black hover:bg-neutral-900 hover:text-white'
+                            className='w-fit border-neutral-700 bg-background hover:bg-neutral-900 hover:text-white'
                           >
                             <a
                               href={project.website}
