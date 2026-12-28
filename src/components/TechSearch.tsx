@@ -21,9 +21,10 @@ import {
 } from '@/components/ui/popover';
 
 type TechSearchProps = {
+  /** The count is the number of projects left after adding that option. */
   options: { name: string; count: number }[];
-  value: string | null;
-  onChange: (tech: string | null) => void;
+  value: string[];
+  onChange: (tech: string[]) => void;
 };
 
 // "nextjs", "next js", and "Next.js" should all find the same option.
@@ -76,15 +77,20 @@ export default function TechSearch({
             role='combobox'
             aria-expanded={open}
             aria-label={
-              value
-                ? `Tool or skill: ${value}. Change it`
+              value.length > 0
+                ? `Tools or skills: ${value.join(', ')}. Change them`
                 : 'Search projects by tool or skill'
             }
             className='h-11 scroll-mt-20 min-w-0 flex-1 justify-start rounded-xl border-neutral-800 bg-neutral-900 font-normal sm:w-72 sm:flex-none'
           >
             <Search className='opacity-50' aria-hidden='true' />
-            <span className={cn('truncate', !value && 'text-muted-foreground')}>
-              {value ?? 'Search by tool or skill'}
+            <span
+              className={cn(
+                'truncate',
+                value.length === 0 && 'text-muted-foreground'
+              )}
+            >
+              {value.join(', ') || 'Search by tool or skill'}
             </span>
             <ChevronsUpDown className='ml-auto opacity-50' aria-hidden='true' />
           </Button>
@@ -103,22 +109,36 @@ export default function TechSearch({
               placeholder='Try Power BI or Next.js'
             />
             <CommandList className='max-h-48 sm:max-h-72'>
-              <CommandEmpty>No project uses that yet.</CommandEmpty>
+              <CommandEmpty>
+                {value.length > 0
+                  ? 'No project combines these yet.'
+                  : 'No project uses that yet.'}
+              </CommandEmpty>
               <CommandGroup>
                 {matches.map(({ name, count }) => (
                   <CommandItem
                     key={name}
                     value={name}
                     onSelect={() => {
-                      onChange(name === value ? null : name);
-                      setOpen(false);
+                      // The list stays open, so more can be added.
+                      onChange(
+                        value.includes(name)
+                          ? value.filter((item) => item !== name)
+                          : [...value, name]
+                      );
+                      setSearch('');
                     }}
                   >
                     <Check
                       aria-hidden='true'
-                      className={name === value ? 'opacity-100' : 'opacity-0'}
+                      className={
+                        value.includes(name) ? 'opacity-100' : 'opacity-0'
+                      }
                     />
                     {name}
+                    {value.includes(name) && (
+                      <span className='sr-only'>, selected</span>
+                    )}
                     <span className='ml-auto text-xs text-muted-foreground'>
                       {count} {count === 1 ? 'project' : 'projects'}
                     </span>
@@ -129,12 +149,12 @@ export default function TechSearch({
           </Command>
         </PopoverContent>
       </Popover>
-      {value && (
+      {value.length > 0 && (
         <Button
           variant='ghost'
           size='icon'
           aria-label='Clear the search'
-          onClick={() => onChange(null)}
+          onClick={() => onChange([])}
           className='h-11 w-11 shrink-0 rounded-xl'
         >
           <X aria-hidden='true' />

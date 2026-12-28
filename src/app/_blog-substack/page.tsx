@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { getSubstackNotes } from '@/lib/substack';
 
 import Footer from '@/components/Footer';
-import Navbar from '@/components/Navbar';
 import NotesArchive from '@/components/NotesArchive';
 import StarField from '@/components/StarField';
 
@@ -32,8 +31,7 @@ export default async function NotesPage() {
 
   return (
     <>
-      <Navbar />
-      <main lang='en' className='relative min-h-screen overflow-hidden'>
+      <main lang='en' className='relative isolate min-h-screen overflow-hidden'>
         <StarField />
         <div className='relative mx-auto max-w-5xl px-6 pb-24 pt-32 sm:px-10 lg:pt-40'>
           <header className='border-b border-neutral-800 pb-12 sm:pb-16'>

@@ -4,7 +4,10 @@ import * as React from 'react';
 
 import '@/styles/globals.css';
 
+import Navbar from '@/components/Navbar';
+
 import { siteConfig } from '@/constant/config';
+import { mainFont } from '@/constant/fonts';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -46,8 +49,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang='en'>
+    <html lang='en' className={mainFont.variable}>
       <body>
+        <Navbar />
         {children}
         <Analytics />
       </body>

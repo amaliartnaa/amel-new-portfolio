@@ -11,6 +11,7 @@ import React, { useRef } from 'react';
 import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 
 import EmailLink from '@/components/EmailLink';
+import { Mountains } from '@/components/NightSky';
 import { Button } from '@/components/ui/button';
 
 import { siteConfig } from '@/constant/config';
@@ -31,9 +32,10 @@ export default function Home() {
       ref={ref}
       className='relative w-full min-h-[85vh] text-white flex flex-col px-6 pb-4 pt-28 md:px-32 md:pt-32'
     >
+      <Mountains id='opening' className='h-[46%]' />
       <motion.div
         style={reduceMotion ? undefined : { opacity, y }}
-        className='my-auto flex flex-col gap-12 md:gap-9'
+        className='relative my-auto flex flex-col gap-12 md:gap-9'
       >
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -41,7 +43,7 @@ export default function Home() {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className='justify-between gap-4'
         >
-          <h1 className='text-5xl md:text-7xl font-bold'>I'm Amel</h1>
+          <h1 className='text-5xl md:text-7xl font-medium'>I'm Amel</h1>
           <p className='mt-4 text-lg'>{siteConfig.intro}</p>
         </motion.div>
         <motion.div
@@ -52,7 +54,7 @@ export default function Home() {
           <Button
             variant='outline'
             size='lg'
-            className='bg-black hover:bg-neutral-950 hover:text-white border-neutral-700 w-36'
+            className='border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 hover:text-white w-36'
             asChild
           >
             <Link href='/about'>More about me</Link>
@@ -95,7 +97,7 @@ export default function Home() {
       </motion.div>
       <motion.div
         style={reduceMotion ? undefined : { opacity, y }}
-        className='pt-12 text-center'
+        className='relative pt-12 text-center'
       >
         <motion.a
           href='#selected-projects'
@@ -108,7 +110,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1, ease: 'easeOut' }}
-          className='inline-flex flex-col items-center gap-2 rounded text-neutral-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
+          className='inline-flex flex-col items-center gap-2 rounded text-neutral-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
         >
           <span
             className={`${signatureFont.className} text-7xl text-white md:text-8xl`}

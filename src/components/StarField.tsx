@@ -64,11 +64,12 @@ const shootingStars = [
   },
 ];
 
+/** Sits behind the content, so the parent needs the `isolate` class. */
 export default function StarField() {
   return (
     <div
       aria-hidden='true'
-      className='pointer-events-none absolute inset-0 overflow-hidden'
+      className='pointer-events-none absolute inset-0 -z-10 overflow-hidden'
     >
       {stars.map((star, index) => (
         <span

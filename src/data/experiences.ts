@@ -10,6 +10,7 @@ type Experience = {
   linkedin?: string;
   instagram?: string;
   website?: string;
+  /** Words between ** and ** are highlighted. */
   descriptions: string[];
   tech: string[];
 };
@@ -26,12 +27,11 @@ export const experiences: Experience[] = [
     logo: '/images/experiences/tmmin.png',
     linkedin: 'https://www.linkedin.com/company/toyota-indonesia-tmmin/home/',
     descriptions: [
-      'Developed the Quality Intelligent Dashboard (QID) in Power BI, consolidating 7+ separate dashboards into a single landing page with 25 live KPI cards for Quality Division management',
-      'Built semantic models and DAX measures, and automated data integration from Excel and SharePoint using Power Query, cutting report update time from ~60 to ~5 minutes (estimated)',
-      "Worked with section heads and data owners to define KPIs, validate dashboard values against source data, and embed QID in the division's SharePoint portal",
-      'Cleaned, validated, and migrated 1,400+ quality records from Excel to SharePoint, and integrated 650+ training records to monitor employee training completion',
-      'Built Power Apps CVE checksheet features for 2 evaluation types, Door Closing Speed and Pedal Spec, including vehicle data transfer and evaluation-based screen navigation',
-      'Led hands-on Power Apps training for 16 participants from 6 suppliers on digital Henkaten (change point) management, guiding 1 supplier to pilot implementation and 5 to the trial phase',
+      "Developed the **Quality Intelligent Dashboard (QID)** in Power BI, consolidating **7+ separate dashboards into 1** landing page on the division's SharePoint portal with **25 live KPI cards**, cutting management KPI check time **from ~30 to ~5 minutes** (estimated)",
+      'Automated data integration from Excel and SharePoint using Power Query, semantic models, and DAX measures, replacing manual Excel/PowerPoint reporting with dashboards that **auto-refresh every 4 hours**',
+      'Cleaned, validated, and migrated **1,400+ quality records** from Excel to SharePoint, and integrated **650+ training records** to monitor employee training completion',
+      'Built **Power Apps CVE checksheet** features for 2 evaluation types, Door Closing Speed and Pedal Spec, including vehicle data transfer and evaluation-based screen navigation',
+      'Led hands-on Power Apps training for **16 participants from 6 suppliers** on digital Henkaten (change point) management, with 1 supplier now in **pilot implementation** and 5 in trial',
     ],
     tech: [
       'Microsoft Power BI',
@@ -53,10 +53,9 @@ export const experiences: Experience[] = [
     logo: '/images/experiences/satoria.png',
     linkedin: 'https://www.linkedin.com/company/89793617/',
     descriptions: [
-      'Developed a full-stack Satoria Career Website using Next.js, TypeScript, and Laravel, covering the end-to-end recruitment workflow across 7 HRD process stages, from candidate registration and screening to multi-stage evaluation and employee data synchronization with the company’s HRMS.',
-      'Designed and implemented responsive and user-friendly interfaces while integrating frontend components with backend APIs to support recruitment data processing and workflow management.',
-      'Collaborated with stakeholders throughout a 4-month agile development cycle, participating in regular sprint activities, progress reviews, and stakeholder demonstrations to ensure alignment with business requirements.',
-      'Successfully delivered the project with a final supervisor evaluation score of 91/100, covering both academic and non-academic competencies.',
+      'Developed a **full-stack career website** using Next.js, TypeScript, and Laravel, enabling candidates to register with email verification, complete a 5-step profile, search and apply for open positions, and track their application status',
+      "Built the **HR recruitment dashboard** covering **7 recruitment stages**, with applicant filtering, pre-screening questions, test scheduling, email invitations, and automatic sync of accepted candidates to the company's HRMS",
+      'Delivered the project over 3 months through regular demos with HR and IT stakeholders, achieving a final supervisor evaluation score of **91/100**',
     ],
     tech: ['Next.js', 'TypeScript', 'Laravel'],
   },
@@ -73,10 +72,8 @@ export const experiences: Experience[] = [
     instagram: 'https://www.instagram.com/avalonai.org_/',
     website: 'https://avalon-ai.org/',
     descriptions: [
-      'Developed and shipped key frontend components for AURA, an AI-powered fashion recommendation platform developed in partnership with Matahari Tunjungan Plaza.',
-      'Implemented responsive and interactive user interfaces to support the end-to-end fashion recommendation experience across different user interactions.',
-      'Collaborated with Machine Learning engineers to define API contracts, integrate model outputs, and handle recommendation responses on the client side.',
-      'Contributed to the integration between the frontend application and AI recommendation services, ensuring that model-generated results could be presented clearly and consistently to users.',
+      'Contributed to **AURA, an AI-powered fashion recommender** in partnership with **Matahari Tunjungan Plaza**, by building and shipping key frontend components within a team',
+      'Coordinated with ML engineers to define API contracts and handle model responses on the client side for a smooth recommendation experience',
     ],
     tech: [
       'Android Development',
@@ -100,10 +97,7 @@ export const experiences: Experience[] = [
     linkedin: 'https://www.linkedin.com/company/99302296/',
     instagram: 'https://www.instagram.com/betafor.u/',
     descriptions: [
-      'Developed core frontend features for Anjemin, a student-focused delivery platform, and Conation, a coffee e-commerce platform connecting local farmers with buyers.',
-      'Built responsive interfaces and reusable frontend components with a focus on usability, intuitive navigation, and consistent user experience across different screen sizes.',
-      'Collaborated closely with backend developers to define API requirements and implement structured API integrations for reliable data exchange between frontend and backend services.',
-      'Contributed to feature development and iteration throughout the development process, helping maintain scalable and maintainable frontend codebases.',
+      'Contributed to core features for **Anjemin** and **Conation** as part of a team, focusing on responsive layout and intuitive UX, and worked with the backend team to implement structured APIs',
     ],
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
   },

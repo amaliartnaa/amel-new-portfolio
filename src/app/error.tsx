@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect } from 'react';
 
+import { SkyGlow } from '@/components/NightSky';
 import StarField from '@/components/StarField';
 import { Button } from '@/components/ui/button';
 
@@ -19,13 +20,14 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <main className='relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24 text-center'>
+    <main className='relative isolate flex min-h-screen items-center justify-center overflow-hidden px-6 py-24 text-center'>
+      <SkyGlow />
       <StarField />
       <div className='relative max-w-xl space-y-6'>
         <p className='text-sm font-medium uppercase tracking-[0.3em] text-neutral-500'>
           A small interruption
         </p>
-        <h1 className='text-4xl font-bold sm:text-6xl'>
+        <h1 className='text-4xl font-medium sm:text-6xl'>
           Let’s give that another try.
         </h1>
         <p className='leading-relaxed text-neutral-400'>

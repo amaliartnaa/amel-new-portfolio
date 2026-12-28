@@ -22,7 +22,7 @@ const components: Components = {
       <a
         href={href}
         {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
-        className='text-white underline decoration-neutral-600 underline-offset-4 hover:decoration-white'
+        className='text-highlight underline decoration-highlight/40 underline-offset-4 hover:decoration-highlight'
       >
         {children}
       </a>
