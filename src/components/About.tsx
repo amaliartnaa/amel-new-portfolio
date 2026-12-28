@@ -106,10 +106,13 @@ export default function About() {
             >
               <p>
                 Hello! You can call me{' '}
-                <span className='font-medium text-white'>Amel</span>. I
-                graduated in 2026 with a degree in Information Systems from
-                Institut Teknologi Sepuluh Nopember (ITS) in Surabaya,
-                Indonesia.
+                <span className='font-medium text-white'>Amel</span>, a{' '}
+                <span className='font-medium text-white'>
+                  software engineer
+                </span>{' '}
+                with a growing focus on data analytics. I graduated in 2026 with
+                a degree in Information Systems from Institut Teknologi Sepuluh
+                Nopember (ITS) in Surabaya, Indonesia.
               </p>
               <p>
                 I started by making websites for student committees, and that
